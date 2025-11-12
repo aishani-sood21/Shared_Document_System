@@ -709,3 +709,1275 @@
 2025-11-12 22:20:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
 2025-11-12 22:20:23 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:58370 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"c1.txt","word_count":1,"char_count":5}
 2025-11-12 22:20:23 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:04:33 | NameServer | INFO | ====================================
+2025-11-12 23:04:33 | NameServer | INFO | NameServer starting...
+2025-11-12 23:04:33 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:04:33 | NameServer | INFO | ====================================
+2025-11-12 23:04:33 | NameServer | INFO | Loaded 44 files into index
+2025-11-12 23:04:58 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:35678 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:04:58 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:04:58 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:05:23 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:47560 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:05:23 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:05:35 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:50002 | user=alice | {"action":"CREATE","username":"alice","filename":"test1.txt"}
+2025-11-12 23:05:35 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:05:48 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:49380 | user=alice | {"action":"VIEW","username":"alice","flags":""}
+2025-11-12 23:05:48 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:06:17 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:47234 | user=alice | {"action":"VIEW","username":"alice","flags":"-l"}
+2025-11-12 23:06:17 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:06:25 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:48010 | user=alice | {"action":"GET_LOCATION","filename":"test.txt","username":"alice"}
+2025-11-12 23:06:25 | NameServer | INFO | ✓ Location provided: test.txt -> store1
+2025-11-12 23:06:25 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:06:35 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:46524 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"mytest.txt"}
+2025-11-12 23:06:35 | NameServer | INFO | RESPONSE | CREATE | status=error | code=101 | to 127.0.0.1
+2025-11-12 23:07:01 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40200 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test.txt","username":"alice"}
+2025-11-12 23:07:01 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:07:01 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:40214 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test.txt","word_count":3,"char_count":17}
+2025-11-12 23:07:01 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:07:49 | NameServer | INFO | ====================================
+2025-11-12 23:07:49 | NameServer | INFO | NameServer starting...
+2025-11-12 23:07:49 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:07:49 | NameServer | INFO | ====================================
+2025-11-12 23:07:49 | NameServer | INFO | Loaded 44 files into index
+2025-11-12 23:07:50 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:56886 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:07:50 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:07:50 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:08:07 | NameServer | INFO | ====================================
+2025-11-12 23:08:07 | NameServer | INFO | NameServer starting...
+2025-11-12 23:08:07 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:08:07 | NameServer | INFO | ====================================
+2025-11-12 23:08:07 | NameServer | INFO | Loaded 44 files into index
+2025-11-12 23:08:22 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:54168 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:08:22 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:08:22 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:08:34 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:52880 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:08:34 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:32 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:35450 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:09:32 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:32 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:35462 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:09:32 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:32 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:35476 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:09:32 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:32 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:35490 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_owner_A"}
+2025-11-12 23:09:32 | NameServer | INFO | ✓ File created: file_owner_A by OwnerA
+2025-11-12 23:09:32 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:32 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:35492 | user=UserB | {"action":"CREATE","username":"UserB","filename":"file_userb"}
+2025-11-12 23:09:32 | NameServer | INFO | ✓ File created: file_userb by UserB
+2025-11-12 23:09:32 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:32 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:35506 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_owner_A"}
+2025-11-12 23:09:32 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:09:33 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:35508 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:09:33 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:33 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:35522 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:09:33 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:33 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:35526 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:09:33 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:33 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:35534 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-al"}
+2025-11-12 23:09:33 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:35548 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test.txt","username":"alice"}
+2025-11-12 23:09:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:35556 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test.txt","word_count":2,"char_count":11}
+2025-11-12 23:09:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:09:44 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:57564 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:09:44 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:17 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:47958 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-al"}
+2025-11-12 23:10:17 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:44 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:43798 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-la"}
+2025-11-12 23:10:44 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:58796 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:58808 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:58822 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:58828 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_owner_A"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:58842 | user=UserB | {"action":"CREATE","username":"UserB","filename":"file_userb"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:58854 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_owner_A"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:58866 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:58870 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:58874 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:58876 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-al"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:58892 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test.txt","username":"alice"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:58902 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test.txt","word_count":2,"char_count":11}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:58910 | user=alice | {"action":"GET_LOCATION","filename":"test.txt","username":"alice"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Location provided: test.txt -> store1
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:58926 | user=OwnerA | {"action":"INFO","filename":"file_owner_A","username":"OwnerA"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:58938 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_owner_A","target":"UserB","mode":"R"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Access granted: file_owner_A -> UserB (R)
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:58940 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_owner_A","target":"UserC","mode":"W"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Access granted: file_owner_A -> UserC (W)
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:58956 | user=UserB | {"action":"GET_LOCATION","filename":"file_owner_A","username":"UserB"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Location provided: file_owner_A -> store1
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:58964 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_owner_A","username":"OwnerA"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:58978 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_owner_A","word_count":0,"char_count":0}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:58992 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_userb","username":"OwnerA"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:58994 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_owner_A","target":"UserB"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Access removed: file_owner_A <- UserB
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:59002 | user=UserB | {"action":"DELETE","username":"UserB","filename":"file_userb"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:59016 | user=alice | {"action":"CREATE","username":"alice","filename":"edge_test_file"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ File created: edge_test_file by alice
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59020 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"edge_test_file","username":"alice"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:59022 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"edge_test_file","word_count":4,"char_count":18}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:59024 | user=alice | {"action":"GET_LOCATION","filename":"edge_test_file","username":"alice"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Location provided: edge_test_file -> store1
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:59034 | user=alice | {"action":"CREATE","username":"alice","filename":"stream_test"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ File created: stream_test by alice
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59038 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"stream_test","username":"alice"}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:59048 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"stream_test","word_count":3,"char_count":17}
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:57 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:59064 | user=alice | {"action":"GET_LOCATION","filename":"stream_test","username":"alice"}
+2025-11-12 23:10:57 | NameServer | INFO | ✓ Location provided: stream_test -> store1
+2025-11-12 23:10:57 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:59078 | user=alice | {"action":"CREATE","username":"alice","filename":"exec_test"}
+2025-11-12 23:10:58 | NameServer | INFO | ✓ File created: exec_test by alice
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59088 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"exec_test","username":"alice"}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:59098 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"exec_test","word_count":2,"char_count":10}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:59104 | user=alice | {"action":"GET_FILE_FOR_EXEC","filename":"exec_test","username":"alice"}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:59108 | user=alice | {"action":"CREATE","username":"alice","filename":"undo_test_file"}
+2025-11-12 23:10:58 | NameServer | INFO | ✓ File created: undo_test_file by alice
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59112 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"undo_test_file","username":"alice"}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:59118 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"undo_test_file","word_count":1,"char_count":8}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59124 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"undo_test_file","username":"alice"}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:59132 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"undo_test_file","word_count":1,"char_count":8}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59146 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"undo_test_file","username":"alice"}
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:10:58 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:59158 | user=alice | {"action":"GET_LOCATION","filename":"undo_test_file","username":"alice"}
+2025-11-12 23:10:58 | NameServer | INFO | ✓ Location provided: undo_test_file -> store1
+2025-11-12 23:10:58 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:11:34 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:52198 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_owner_A","username":"OwnerA"}
+2025-11-12 23:11:34 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:11:34 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:52206 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_owner_A","word_count":2,"char_count":12}
+2025-11-12 23:11:34 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:11:47 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33154 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_owner_A","username":"OwnerA"}
+2025-11-12 23:11:47 | NameServer | INFO | ✓ Location provided: file_owner_A -> store1
+2025-11-12 23:11:47 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:42 | NameServer | INFO | ====================================
+2025-11-12 23:14:42 | NameServer | INFO | NameServer starting...
+2025-11-12 23:14:42 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:14:42 | NameServer | INFO | ====================================
+2025-11-12 23:14:42 | NameServer | INFO | Loaded 49 files into index
+2025-11-12 23:14:42 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:40032 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:14:42 | NameServer | INFO | Storage server registered: store2 at 127.0.0.1:9000
+2025-11-12 23:14:42 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:42 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:40044 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:14:42 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:44 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:40050 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"demo_file.txt"}
+2025-11-12 23:14:44 | NameServer | INFO | ✓ File created: demo_file.txt by OwnerA
+2025-11-12 23:14:44 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:46 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:40052 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:14:46 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:46 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:40064 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:14:46 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:46 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:40076 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:14:46 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:46 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40092 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:46 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:46 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:40102 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"demo_file.txt","word_count":6,"char_count":28}
+2025-11-12 23:14:46 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:47 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40106 | user=OwnerA | {"action":"GET_LOCATION","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:47 | NameServer | INFO | ✓ Location provided: demo_file.txt -> store1
+2025-11-12 23:14:47 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:47 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:40112 | user=OwnerA | {"action":"INFO","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:47 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:47 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:40126 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"demo_file.txt","target":"UserB","mode":"R"}
+2025-11-12 23:14:47 | NameServer | INFO | ✓ Access granted: demo_file.txt -> UserB (R)
+2025-11-12 23:14:47 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:47 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:40138 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"demo_file.txt","target":"UserC","mode":"W"}
+2025-11-12 23:14:47 | NameServer | INFO | ✓ Access granted: demo_file.txt -> UserC (W)
+2025-11-12 23:14:47 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:48 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40154 | user=UserB | {"action":"GET_LOCATION","filename":"demo_file.txt","username":"UserB"}
+2025-11-12 23:14:48 | NameServer | INFO | ✓ Location provided: demo_file.txt -> store1
+2025-11-12 23:14:48 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:48 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40164 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"demo_file.txt","username":"UserC"}
+2025-11-12 23:14:48 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:48 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:40170 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"demo_file.txt","word_count":5,"char_count":26}
+2025-11-12 23:14:48 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:48 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40178 | user=OwnerA | {"action":"GET_LOCATION","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:48 | NameServer | INFO | ✓ Location provided: demo_file.txt -> store1
+2025-11-12 23:14:48 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:48 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40192 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:48 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:48 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40208 | user=OwnerA | {"action":"GET_LOCATION","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:48 | NameServer | INFO | ✓ Location provided: demo_file.txt -> store1
+2025-11-12 23:14:48 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40216 | user=OwnerA | {"action":"GET_LOCATION","filename":"demo_file.txt","username":"OwnerA"}
+2025-11-12 23:14:49 | NameServer | INFO | ✓ Location provided: demo_file.txt -> store1
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:40224 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"exec_demo.txt"}
+2025-11-12 23:14:49 | NameServer | INFO | ✓ File created: exec_demo.txt by OwnerA
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40228 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"exec_demo.txt","username":"OwnerA"}
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:40240 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"exec_demo.txt","word_count":4,"char_count":21}
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:40254 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"exec_demo.txt","username":"OwnerA"}
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:40270 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"demo_file.txt","target":"UserB"}
+2025-11-12 23:14:49 | NameServer | INFO | ✓ Access removed: demo_file.txt <- UserB
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40280 | user=UserB | {"action":"GET_LOCATION","filename":"demo_file.txt","username":"UserB"}
+2025-11-12 23:14:49 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> demo_file.txt
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:14:49 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:40286 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"demo_file.txt"}
+2025-11-12 23:14:49 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:40288 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"edge_demo.txt"}
+2025-11-12 23:14:50 | NameServer | INFO | ✓ File created: edge_demo.txt by OwnerA
+2025-11-12 23:14:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40292 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"edge_demo.txt","username":"OwnerA"}
+2025-11-12 23:14:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:40298 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"edge_demo.txt","word_count":4,"char_count":21}
+2025-11-12 23:14:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:14:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40304 | user=OwnerA | {"action":"GET_LOCATION","filename":"edge_demo.txt","username":"OwnerA"}
+2025-11-12 23:14:50 | NameServer | INFO | ✓ Location provided: edge_demo.txt -> store1
+2025-11-12 23:14:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:19:31 | NameServer | INFO | ====================================
+2025-11-12 23:19:31 | NameServer | INFO | NameServer starting...
+2025-11-12 23:19:31 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:19:31 | NameServer | INFO | ====================================
+2025-11-12 23:19:31 | NameServer | INFO | Loaded 51 files into index
+2025-11-12 23:19:54 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:43564 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:19:54 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:19:54 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33552 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test1.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33560 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33570 | user=OwnerA | {"action":"GET_LOCATION","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> test1.txt
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33586 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test2.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33590 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33594 | user=OwnerA | {"action":"GET_LOCATION","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> test2.txt
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33596 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test3.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33600 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33602 | user=OwnerA | {"action":"GET_LOCATION","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> test3.txt
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33604 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileA.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33606 | user=OwnerA | {"action":"GET_LOCATION","filename":"fileA.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> fileA.txt
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33620 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | ✓ File created: fileD.txt by OwnerA
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:33624 | user=OwnerA | {"action":"INFO","filename":"fileD.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:33628 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:33642 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:33646 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:33648 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33658 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_conc.txt"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33666 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33680 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:21:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:11 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33686 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:21:11 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36766 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36780 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> file_conc.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:36794 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:36804 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36812 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36818 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36822 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> file_undo.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36826 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36834 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> file_undo.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:36838 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36854 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36856 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:36872 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36874 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:36884 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36900 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36914 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:36916 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36922 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36926 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserC -> file_access.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:36934 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | REMACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36940 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:36948 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36960 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36964 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: OwnerA -> file_stream.txt
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:36976 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:21:13 | NameServer | INFO | ✓ File created: file_exec.txt by OwnerA
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36978 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:36990 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_exec.txt","word_count":4,"char_count":20}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:37006 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:37016 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:21:13 | NameServer | INFO | ✓ File created: file_exec_private.txt by OwnerA
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:37028 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:21:13 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:37030 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:21:13 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:23:51 | NameServer | INFO | ====================================
+2025-11-12 23:23:51 | NameServer | INFO | NameServer starting...
+2025-11-12 23:23:51 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:23:51 | NameServer | INFO | ====================================
+2025-11-12 23:24:23 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:45752 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:24:23 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:24:23 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41744 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test1.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ File created: test1.txt by OwnerA
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41752 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41758 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test1.txt","word_count":6,"char_count":28}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41764 | user=OwnerA | {"action":"GET_LOCATION","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ Location provided: test1.txt -> store1
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41770 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test2.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ File created: test2.txt by OwnerA
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41782 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41798 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test2.txt","word_count":5,"char_count":20}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41804 | user=OwnerA | {"action":"GET_LOCATION","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ Location provided: test2.txt -> store1
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41810 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test3.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ File created: test3.txt by OwnerA
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41818 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41826 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test3.txt","word_count":1,"char_count":17}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41832 | user=OwnerA | {"action":"GET_LOCATION","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ Location provided: test3.txt -> store1
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41840 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileA.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ File created: fileA.txt by OwnerA
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41844 | user=OwnerA | {"action":"GET_LOCATION","filename":"fileA.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ Location provided: fileA.txt -> store1
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41860 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ File created: fileD.txt by OwnerA
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:41862 | user=OwnerA | {"action":"INFO","filename":"fileD.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:41878 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:41882 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:41892 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:41898 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41908 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_conc.txt"}
+2025-11-12 23:24:50 | NameServer | INFO | ✓ File created: file_conc.txt by OwnerA
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41920 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41922 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41934 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:24:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:51 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41940 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:24:51 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45602 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45608 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45624 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":3,"char_count":23}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45638 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Location provided: file_conc.txt -> store1
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:45652 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Access granted: file_conc.txt -> UserB (W)
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45658 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ File created: file_undo.txt by OwnerA
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45664 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45668 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45672 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45678 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45690 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45700 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45708 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:45710 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Access granted: file_undo.txt -> UserB (W)
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45720 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45736 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":13}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45750 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45760 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ File created: file_access.txt by OwnerA
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45766 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45774 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":15}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:45778 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserB (R)
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45788 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45796 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:45798 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserC (W)
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45808 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45810 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":13}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45822 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:45830 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Access removed: file_access.txt <- UserB
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45840 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:24:53 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45848 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ File created: file_stream.txt by OwnerA
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45862 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45876 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_stream.txt","word_count":3,"char_count":17}
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45880 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:24:53 | NameServer | INFO | ✓ Location provided: file_stream.txt -> store1
+2025-11-12 23:24:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45884 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:24:54 | NameServer | INFO | ✓ File created: file_exec.txt by OwnerA
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45890 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45892 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_exec.txt","word_count":4,"char_count":20}
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:45900 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45904 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:24:54 | NameServer | INFO | ✓ File created: file_exec_private.txt by OwnerA
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:45906 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:24:54 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:45912 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:24:54 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:25:34 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:42256 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:25:34 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:26:23 | NameServer | INFO | ====================================
+2025-11-12 23:26:23 | NameServer | INFO | NameServer starting...
+2025-11-12 23:26:23 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:26:23 | NameServer | INFO | ====================================
+2025-11-12 23:26:41 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:40032 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:26:41 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:26:41 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:50986 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test1.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ File created: test1.txt by OwnerA
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:50990 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51006 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test1.txt","word_count":6,"char_count":28}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51008 | user=OwnerA | {"action":"GET_LOCATION","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ Location provided: test1.txt -> store1
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51022 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test2.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ File created: test2.txt by OwnerA
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51026 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51042 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test2.txt","word_count":5,"char_count":20}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51046 | user=OwnerA | {"action":"GET_LOCATION","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ Location provided: test2.txt -> store1
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51052 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test3.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ File created: test3.txt by OwnerA
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51058 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51068 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test3.txt","word_count":1,"char_count":17}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51072 | user=OwnerA | {"action":"GET_LOCATION","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ Location provided: test3.txt -> store1
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51084 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileA.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ File created: fileA.txt by OwnerA
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51088 | user=OwnerA | {"action":"GET_LOCATION","filename":"fileA.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ Location provided: fileA.txt -> store1
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51100 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ File created: fileD.txt by OwnerA
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:51116 | user=OwnerA | {"action":"INFO","filename":"fileD.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:51124 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:51134 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:51148 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:51150 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51164 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_conc.txt"}
+2025-11-12 23:27:06 | NameServer | INFO | ✓ File created: file_conc.txt by OwnerA
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51180 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51194 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:06 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51208 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:27:06 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:07 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51218 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:27:07 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51220 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51230 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51234 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":3,"char_count":23}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51238 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Location provided: file_conc.txt -> store1
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:51252 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Access granted: file_conc.txt -> UserB (W)
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51260 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ File created: file_undo.txt by OwnerA
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51272 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51278 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51284 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51294 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51304 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51320 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51328 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:51334 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Access granted: file_undo.txt -> UserB (W)
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51350 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51354 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":13}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51360 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51376 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ File created: file_access.txt by OwnerA
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51392 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51400 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":15}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:51412 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserB (R)
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51414 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51426 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:51432 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserC (W)
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51438 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51442 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":13}
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51454 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:09 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:51458 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:27:09 | NameServer | INFO | ✓ Access removed: file_access.txt <- UserB
+2025-11-12 23:27:09 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51464 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:27:10 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51466 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:27:10 | NameServer | INFO | ✓ File created: file_stream.txt by OwnerA
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51468 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51476 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_stream.txt","word_count":3,"char_count":17}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51482 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:27:10 | NameServer | INFO | ✓ Location provided: file_stream.txt -> store1
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51488 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:27:10 | NameServer | INFO | ✓ File created: file_exec.txt by OwnerA
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51500 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:51504 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_exec.txt","word_count":4,"char_count":20}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:51510 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:51522 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:27:10 | NameServer | INFO | ✓ File created: file_exec_private.txt by OwnerA
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:51528 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:27:10 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:51536 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:27:10 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33598 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test1.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33610 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:33626 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test1.txt","word_count":6,"char_count":28}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33638 | user=OwnerA | {"action":"GET_LOCATION","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | ✓ Location provided: test1.txt -> store1
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33650 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test2.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33664 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:33676 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test2.txt","word_count":5,"char_count":20}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33690 | user=OwnerA | {"action":"GET_LOCATION","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | ✓ Location provided: test2.txt -> store1
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33704 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test3.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33716 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:33720 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test3.txt","word_count":1,"char_count":17}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33736 | user=OwnerA | {"action":"GET_LOCATION","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | ✓ Location provided: test3.txt -> store1
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33748 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileA.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33756 | user=OwnerA | {"action":"GET_LOCATION","filename":"fileA.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | ✓ Location provided: fileA.txt -> store1
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33770 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | ✓ File created: fileD.txt by OwnerA
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:33772 | user=OwnerA | {"action":"INFO","filename":"fileD.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:33780 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:33794 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:33808 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:33814 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33824 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_conc.txt"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33838 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:33850 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:30 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33854 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:29:30 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:31 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33856 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:29:31 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34556 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34558 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34562 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":3,"char_count":23}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34570 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Location provided: file_conc.txt -> store1
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:34578 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Access granted: file_conc.txt -> UserB (W)
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:34586 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34602 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34606 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34610 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34624 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34638 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34652 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34654 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:34658 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Access granted: file_undo.txt -> UserB (W)
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34666 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34674 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":13}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34684 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:34694 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34706 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34708 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":15}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:34714 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserB (R)
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34726 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34738 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:34746 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserC (W)
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34758 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34766 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":13}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34774 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:34788 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Access removed: file_access.txt <- UserB
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34802 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:29:33 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:34812 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34824 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34828 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_stream.txt","word_count":3,"char_count":17}
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:33 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34836 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:29:33 | NameServer | INFO | ✓ Location provided: file_stream.txt -> store1
+2025-11-12 23:29:33 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:34846 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34860 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34876 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_exec.txt","word_count":4,"char_count":20}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:34882 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:34890 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:34892 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:29:34 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:34908 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:29:34 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:29:49 | NameServer | INFO | ====================================
+2025-11-12 23:29:49 | NameServer | INFO | NameServer starting...
+2025-11-12 23:29:49 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:29:49 | NameServer | INFO | ====================================
+2025-11-12 23:29:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:39558 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:29:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33262 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33276 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_conc.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:33278 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33292 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33304 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33320 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33334 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_undo.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33350 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33360 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_undo.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:33376 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33386 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33392 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:33402 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserC","mode":"W"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33418 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33432 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_undo.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33434 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33436 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:33446 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33458 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_access.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33466 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:33468 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | ADDACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33480 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33492 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_access.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:33500 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | REMACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33502 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_access.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33516 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33518 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:33526 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | ERROR | GET_LOCATION | code=201 | File not found: file_stream.txt
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33532 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33544 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:33546 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33556 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:33572 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=201 | to 127.0.0.1
+2025-11-12 23:29:52 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:33574 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:29:52 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:16 | NameServer | INFO | ====================================
+2025-11-12 23:30:16 | NameServer | INFO | NameServer starting...
+2025-11-12 23:30:16 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:30:16 | NameServer | INFO | ====================================
+2025-11-12 23:30:33 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:50514 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:30:33 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:30:33 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44392 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test1.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ File created: test1.txt by OwnerA
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44400 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44412 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test1.txt","word_count":6,"char_count":28}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44428 | user=OwnerA | {"action":"GET_LOCATION","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ Location provided: test1.txt -> store1
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44442 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test2.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ File created: test2.txt by OwnerA
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44450 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44466 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test2.txt","word_count":5,"char_count":20}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44468 | user=OwnerA | {"action":"GET_LOCATION","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ Location provided: test2.txt -> store1
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44482 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test3.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ File created: test3.txt by OwnerA
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44496 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44508 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test3.txt","word_count":1,"char_count":17}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44514 | user=OwnerA | {"action":"GET_LOCATION","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ Location provided: test3.txt -> store1
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44524 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileA.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ File created: fileA.txt by OwnerA
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44526 | user=OwnerA | {"action":"GET_LOCATION","filename":"fileA.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ Location provided: fileA.txt -> store1
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44538 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ File created: fileD.txt by OwnerA
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:44544 | user=OwnerA | {"action":"INFO","filename":"fileD.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:44560 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:44574 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:44582 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:44590 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44602 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_conc.txt"}
+2025-11-12 23:30:46 | NameServer | INFO | ✓ File created: file_conc.txt by OwnerA
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44610 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44624 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:46 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44634 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:30:46 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:47 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44648 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:30:47 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44660 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44672 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44686 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":3,"char_count":23}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44694 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | ✓ Location provided: file_conc.txt -> store1
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:44696 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:30:49 | NameServer | INFO | ✓ Access granted: file_conc.txt -> UserB (W)
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44704 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:30:49 | NameServer | INFO | ✓ File created: file_undo.txt by OwnerA
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44720 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44736 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44746 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44758 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44772 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44788 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44796 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:30:49 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:30:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:44812 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Access granted: file_undo.txt -> UserB (W)
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44822 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44838 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":13}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44850 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44858 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ File created: file_access.txt by OwnerA
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44870 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44884 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":15}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:44900 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserB (R)
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44914 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44930 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:44938 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserC (W)
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44944 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44960 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":13}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44968 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:44970 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Access removed: file_access.txt <- UserB
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44972 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:30:50 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:44984 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ File created: file_stream.txt by OwnerA
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:44988 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:44998 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_stream.txt","word_count":3,"char_count":17}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:45012 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ Location provided: file_stream.txt -> store1
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45026 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ File created: file_exec.txt by OwnerA
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45030 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:45032 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_exec.txt","word_count":4,"char_count":20}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:45040 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45052 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:30:50 | NameServer | INFO | ✓ File created: file_exec_private.txt by OwnerA
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:45064 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:30:50 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:45074 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:30:50 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:36 | NameServer | INFO | ====================================
+2025-11-12 23:31:36 | NameServer | INFO | NameServer starting...
+2025-11-12 23:31:36 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 23:31:36 | NameServer | INFO | ====================================
+2025-11-12 23:31:37 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:59944 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9000}
+2025-11-12 23:31:37 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9000
+2025-11-12 23:31:37 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:40 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:59958 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:31:40 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:49868 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test1.txt"}
+2025-11-12 23:31:49 | NameServer | INFO | ✓ File created: test1.txt by OwnerA
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:49880 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:49890 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test1.txt","word_count":6,"char_count":28}
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49906 | user=OwnerA | {"action":"GET_LOCATION","filename":"test1.txt","username":"OwnerA"}
+2025-11-12 23:31:49 | NameServer | INFO | ✓ Location provided: test1.txt -> store1
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:49908 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test2.txt"}
+2025-11-12 23:31:49 | NameServer | INFO | ✓ File created: test2.txt by OwnerA
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:49924 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:49926 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test2.txt","word_count":5,"char_count":20}
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49934 | user=OwnerA | {"action":"GET_LOCATION","filename":"test2.txt","username":"OwnerA"}
+2025-11-12 23:31:49 | NameServer | INFO | ✓ Location provided: test2.txt -> store1
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:49 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:49936 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"test3.txt"}
+2025-11-12 23:31:49 | NameServer | INFO | ✓ File created: test3.txt by OwnerA
+2025-11-12 23:31:49 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:49944 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:49952 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test3.txt","word_count":1,"char_count":17}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49956 | user=OwnerA | {"action":"GET_LOCATION","filename":"test3.txt","username":"OwnerA"}
+2025-11-12 23:31:50 | NameServer | INFO | ✓ Location provided: test3.txt -> store1
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:49972 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileA.txt"}
+2025-11-12 23:31:50 | NameServer | INFO | ✓ File created: fileA.txt by OwnerA
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49978 | user=OwnerA | {"action":"GET_LOCATION","filename":"fileA.txt","username":"OwnerA"}
+2025-11-12 23:31:50 | NameServer | INFO | ✓ Location provided: fileA.txt -> store1
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:49986 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:31:50 | NameServer | INFO | ✓ File created: fileD.txt by OwnerA
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:49990 | user=OwnerA | {"action":"INFO","filename":"fileD.txt","username":"OwnerA"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:50004 | user=OwnerA | {"action":"DELETE","username":"OwnerA","filename":"fileD.txt"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | DELETE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:50010 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":""}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:50012 | user=UserB | {"action":"VIEW","username":"UserB","flags":"-a"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:50014 | user=OwnerA | {"action":"VIEW","username":"OwnerA","flags":"-l"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:50018 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_conc.txt"}
+2025-11-12 23:31:50 | NameServer | INFO | ✓ File created: file_conc.txt by OwnerA
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:50022 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:50034 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:50 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:50038 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:31:50 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:51 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:50040 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"UserB"}
+2025-11-12 23:31:51 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41828 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":4,"char_count":27}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41832 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41842 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_conc.txt","word_count":3,"char_count":23}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41856 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_conc.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Location provided: file_conc.txt -> store1
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:41862 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_conc.txt","target":"UserB","mode":"W"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Access granted: file_conc.txt -> UserB (W)
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41872 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_undo.txt"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ File created: file_undo.txt by OwnerA
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41888 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41894 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41908 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41912 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":17}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41924 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41930 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41932 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_undo.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Location provided: file_undo.txt -> store1
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:41948 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_undo.txt","target":"UserB","mode":"W"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Access granted: file_undo.txt -> UserB (W)
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41954 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserB"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41958 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_undo.txt","word_count":2,"char_count":13}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41960 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_undo.txt","username":"UserC"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41962 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_access.txt"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ File created: file_access.txt by OwnerA
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41974 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:41978 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":15}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:41992 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB","mode":"R"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserB (R)
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:42008 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:42014 | user=UserB | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | ADDACCESS | from 127.0.0.1:42030 | user=OwnerA | {"action":"ADDACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserC","mode":"W"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Access granted: file_access.txt -> UserC (W)
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | ADDACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:42032 | user=UserC | {"action":"CHECK_WRITE_ACCESS","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:42044 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_access.txt","word_count":2,"char_count":13}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:42058 | user=UserC | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserC"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Location provided: file_access.txt -> store1
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | REMACCESS | from 127.0.0.1:42062 | user=OwnerA | {"action":"REMACCESS","username":"OwnerA","filename":"file_access.txt","target":"UserB"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Access removed: file_access.txt <- UserB
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | REMACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:42078 | user=UserB | {"action":"GET_LOCATION","filename":"file_access.txt","username":"UserB"}
+2025-11-12 23:31:53 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: UserB -> file_access.txt
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:42082 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_stream.txt"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ File created: file_stream.txt by OwnerA
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:42086 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:42088 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_stream.txt","word_count":3,"char_count":17}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:42092 | user=OwnerA | {"action":"GET_LOCATION","filename":"file_stream.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ Location provided: file_stream.txt -> store1
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:42108 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec.txt"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ File created: file_exec.txt by OwnerA
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:42122 | user=OwnerA | {"action":"CHECK_WRITE_ACCESS","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:42130 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"file_exec.txt","word_count":4,"char_count":20}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:42136 | user=OwnerA | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec.txt","username":"OwnerA"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:42146 | user=OwnerA | {"action":"CREATE","username":"OwnerA","filename":"file_exec_private.txt"}
+2025-11-12 23:31:53 | NameServer | INFO | ✓ File created: file_exec_private.txt by OwnerA
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | GET_FILE_FOR_EXEC | from 127.0.0.1:42158 | user=UserB | {"action":"GET_FILE_FOR_EXEC","filename":"file_exec_private.txt","username":"UserB"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
+2025-11-12 23:31:53 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:42170 | user=unknown | {"action":"LIST_USERS"}
+2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
