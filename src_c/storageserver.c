@@ -1,0 +1,759 @@
+#include "../include/storageserver.h"
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <dirent.h>
+
+// Helper: Get file path
+static void get_file_path(const char* filename, char* path, size_t size) {
+    snprintf(path, size, "%s/%s", DATA_DIR, filename);
+}
+
+// Helper: Free undo node
+static void free_undo_node(void* ptr) {
+    UndoNode* node = (UndoNode*)ptr;
+    while (node) {
+        UndoNode* next = node->next;
+        free(node->content);
+        free(node);
+        node = next;
+    }
+}
+
+// Helper: Free sentence lock
+static void free_sentence_lock(void* ptr) {
+    SentenceLock* lock = (SentenceLock*)ptr;
+    if (lock) {
+        if (lock->username) free(lock->username);
+        free(lock);
+    }
+}
+
+// Helper: Free pending edit
+static void free_pending_edit(void* ptr) {
+    PendingEdit* edit = (PendingEdit*)ptr;
+    if (edit) {
+        free_string_array(edit->words);
+        free(edit);
+    }
+}
+
+// Create storage server
+StorageServer* create_storageserver(const char* host, int port, const char* ns_host, int ns_port) {
+    StorageServer* ss = (StorageServer*)malloc(sizeof(StorageServer));
+    ss->host = strdup(host);
+    ss->port = port;
+    ss->logger = create_logger("StorageServer", SS_LOG_FILE);
+    ss->nameserver_host = strdup(ns_host);
+    ss->nameserver_port = ns_port;
+    ss->locks = create_hashmap(128);
+    ss->undo_stack = create_hashmap(128);
+    ss->pending_edits = create_hashmap(128);
+    pthread_mutex_init(&ss->lock, NULL);
+    
+    // Create directories
+    mkdir(DATA_DIR, 0755);
+    mkdir(HISTORY_DIR, 0755);
+    
+    char msg[256];
+    sprintf(msg, "Listening on %s:%d", host, port);
+    log_event(ss->logger, msg);
+    log_event(ss->logger, "====================================");
+    
+    return ss;
+}
+
+// Register with nameserver
+int register_with_nameserver(StorageServer* ss) {
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) {
+        perror("socket");
+        return -1;
+    }
+    
+    struct sockaddr_in ns_addr;
+    ns_addr.sin_family = AF_INET;
+    ns_addr.sin_port = htons(ss->nameserver_port);
+    inet_pton(AF_INET, ss->nameserver_host, &ns_addr.sin_addr);
+    
+    if (connect(sock, (struct sockaddr*)&ns_addr, sizeof(ns_addr)) < 0) {
+        perror("connect to nameserver");
+        close(sock);
+        return -1;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "REGISTER_STORAGE");
+    cJSON_AddStringToObject(request, "host", ss->host);
+    cJSON_AddNumberToObject(request, "port", ss->port);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    
+    if (response) {
+        cJSON* storage_id = cJSON_GetObjectItem(response, "storage_id");
+        if (storage_id) {
+            printf("Registered storage: %s\n", storage_id->valuestring);
+        }
+        cJSON_Delete(response);
+        close(sock);
+        return 0;
+    }
+    
+    close(sock);
+    return -1;
+}
+
+// Handle CREATE_FILE
+void handle_create_file(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing filename");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
+    FILE* fp = fopen(filepath, "w");
+    if (!fp) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot create file");
+        cJSON_AddNumberToObject(response, "error_code", FILE_CREATION_FAILED);
+        return;
+    }
+    fclose(fp);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ File created: %s", filename);
+    log_event(ss->logger, msg);
+}
+
+// Handle DELETE_FILE
+void handle_delete_file(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing filename");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
+    if (unlink(filepath) != 0) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot delete file");
+        cJSON_AddNumberToObject(response, "error_code", FILE_DELETION_FAILED);
+        return;
+    }
+    
+    // Clean up locks and undo stack
+    pthread_mutex_lock(&ss->lock);
+    hashmap_remove(ss->locks, filename);
+    hashmap_remove(ss->undo_stack, filename);
+    hashmap_remove(ss->pending_edits, filename);
+    pthread_mutex_unlock(&ss->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ File deleted: %s", filename);
+    log_event(ss->logger, msg);
+}
+
+// Handle READ
+void handle_read(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing filename");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
+    char* content = read_file_content(filepath);
+    if (!content) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot read file");
+        cJSON_AddNumberToObject(response, "error_code", FILE_READ_ERROR);
+        return;
+    }
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddStringToObject(response, "content", content);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "File read: %s (%zu chars)", filename, strlen(content));
+    log_event(ss->logger, msg);
+    
+    free(content);
+}
+
+// Handle LOCK_SENTENCE
+void handle_lock_sentence(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* sentence_json = cJSON_GetObjectItem(request, "sentence");
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    
+    if (!filename_json || !sentence_json || !username_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    int sentence = sentence_json->valueint;
+    const char* username = username_json->valuestring;
+    
+    pthread_mutex_lock(&ss->lock);
+    
+    // Get or create file locks
+    HashMap* file_locks = (HashMap*)hashmap_get(ss->locks, filename);
+    if (!file_locks) {
+        file_locks = create_hashmap(32);
+        hashmap_put(ss->locks, filename, file_locks);
+    }
+    
+    // Check if sentence is locked
+    char sent_key[32];
+    sprintf(sent_key, "%d", sentence);
+    
+    SentenceLock* lock = (SentenceLock*)hashmap_get(file_locks, sent_key);
+    if (lock && lock->locked) {
+        pthread_mutex_unlock(&ss->lock);
+        cJSON_AddStringToObject(response, "status", "locked");
+        cJSON_AddNumberToObject(response, "error_code", SENTENCE_LOCKED);
+        
+        char msg[256];
+        sprintf(msg, "✗ Lock denied: %s sent=%d (already locked)", filename, sentence);
+        log_event(ss->logger, msg);
+        return;
+    }
+    
+    // Create lock
+    if (!lock) {
+        lock = (SentenceLock*)malloc(sizeof(SentenceLock));
+        lock->username = NULL;
+        hashmap_put(file_locks, sent_key, lock);
+    }
+    
+    lock->locked = 1;
+    if (lock->username) free(lock->username);
+    lock->username = strdup(username);
+    
+    // Save current content for undo
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    char* content = read_file_content(filepath);
+    if (content) {
+        UndoNode* node = (UndoNode*)malloc(sizeof(UndoNode));
+        node->content = content;
+        node->next = (UndoNode*)hashmap_get(ss->undo_stack, filename);
+        hashmap_put(ss->undo_stack, filename, node);
+    }
+    
+    // Initialize pending edits
+    HashMap* file_pending = (HashMap*)hashmap_get(ss->pending_edits, filename);
+    if (!file_pending) {
+        file_pending = create_hashmap(32);
+        hashmap_put(ss->pending_edits, filename, file_pending);
+    }
+    
+    PendingEdit* edit = (PendingEdit*)hashmap_get(file_pending, sent_key);
+    if (!edit) {
+        edit = (PendingEdit*)malloc(sizeof(PendingEdit));
+        edit->words = create_string_array(10);
+        edit->leading = 1;
+        hashmap_put(file_pending, sent_key, edit);
+    }
+    
+    pthread_mutex_unlock(&ss->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ Lock acquired: %s sent=%d by %s", filename, sentence, username);
+    log_event(ss->logger, msg);
+}
+
+// Handle UPDATE_WORD
+void handle_update_word(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* sentence_json = cJSON_GetObjectItem(request, "sentence");
+    cJSON* word_index_json = cJSON_GetObjectItem(request, "word_index");
+    cJSON* content_json = cJSON_GetObjectItem(request, "content");
+    
+    if (!filename_json || !sentence_json || !word_index_json || !content_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    int sentence = sentence_json->valueint;
+    int word_index = word_index_json->valueint;
+    const char* content = content_json->valuestring;
+    
+    pthread_mutex_lock(&ss->lock);
+    
+    HashMap* file_pending = (HashMap*)hashmap_get(ss->pending_edits, filename);
+    if (!file_pending) {
+        pthread_mutex_unlock(&ss->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "no pending edits");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_REQUEST);
+        return;
+    }
+    
+    char sent_key[32];
+    sprintf(sent_key, "%d", sentence);
+    
+    PendingEdit* edit = (PendingEdit*)hashmap_get(file_pending, sent_key);
+    if (!edit) {
+        pthread_mutex_unlock(&ss->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "sentence not locked");
+        cJSON_AddNumberToObject(response, "error_code", SENTENCE_LOCKED);
+        return;
+    }
+    
+    // Expand words array if needed
+    while (word_index >= edit->words->count) {
+        add_string(edit->words, "");
+    }
+    
+    // Update word
+    if (edit->words->items[word_index]) {
+        free(edit->words->items[word_index]);
+    }
+    edit->words->items[word_index] = strdup(content);
+    
+    pthread_mutex_unlock(&ss->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle UNLOCK_SENTENCE
+void handle_unlock_sentence(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* sentence_json = cJSON_GetObjectItem(request, "sentence");
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    
+    if (!filename_json || !sentence_json || !username_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    int sentence = sentence_json->valueint;
+    const char* username = username_json->valuestring;
+    
+    pthread_mutex_lock(&ss->lock);
+    
+    // Read current file
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    char* content = read_file_content(filepath);
+    if (!content) content = strdup("");
+    
+    StringArray* sentences = split_sentences(content);
+    free(content);
+    
+    // Get pending edits
+    HashMap* file_pending = (HashMap*)hashmap_get(ss->pending_edits, filename);
+    if (file_pending) {
+        char sent_key[32];
+        sprintf(sent_key, "%d", sentence);
+        
+        PendingEdit* edit = (PendingEdit*)hashmap_get(file_pending, sent_key);
+        if (edit && edit->words->count > 0) {
+            // Apply pending edits
+            char new_sentence[4096] = {0};
+            for (int i = 0; i < edit->words->count; i++) {
+                if (i > 0) strcat(new_sentence, " ");
+                strcat(new_sentence, edit->words->items[i]);
+            }
+            
+            // Replace sentence
+            if (sentence < sentences->count) {
+                free(sentences->items[sentence]);
+                sentences->items[sentence] = strdup(new_sentence);
+            } else {
+                // Append new sentence
+                add_string(sentences, new_sentence);
+            }
+        }
+        
+        hashmap_remove(file_pending, sent_key);
+    }
+    
+    // Write back
+    char* new_content = join_sentences(sentences);
+    write_file_content(filepath, new_content);
+    free(new_content);
+    free_string_array(sentences);
+    
+    // Update file stats in nameserver
+    int word_count = 0;
+    int char_count = 0;
+    char* final_content = read_file_content(filepath);
+    if (final_content) {
+        char_count = strlen(final_content);
+        // Count words
+        int in_word = 0;
+        for (int i = 0; final_content[i]; i++) {
+            if (final_content[i] != ' ' && final_content[i] != '\n' && final_content[i] != '\t') {
+                if (!in_word) {
+                    word_count++;
+                    in_word = 1;
+                }
+            } else {
+                in_word = 0;
+            }
+        }
+        free(final_content);
+    }
+    
+    // Notify nameserver
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock >= 0) {
+        struct sockaddr_in ns_addr;
+        ns_addr.sin_family = AF_INET;
+        ns_addr.sin_port = htons(ss->nameserver_port);
+        inet_pton(AF_INET, ss->nameserver_host, &ns_addr.sin_addr);
+        
+        if (connect(sock, (struct sockaddr*)&ns_addr, sizeof(ns_addr)) == 0) {
+            cJSON* update_req = cJSON_CreateObject();
+            cJSON_AddStringToObject(update_req, "action", "UPDATE_FILE_STATS");
+            cJSON_AddStringToObject(update_req, "filename", filename);
+            cJSON_AddNumberToObject(update_req, "word_count", word_count);
+            cJSON_AddNumberToObject(update_req, "char_count", char_count);
+            
+            send_json(sock, update_req);
+            cJSON* update_resp = recv_json(sock);
+            
+            cJSON_Delete(update_req);
+            if (update_resp) cJSON_Delete(update_resp);
+        }
+        close(sock);
+    }
+    
+    // Release lock
+    HashMap* file_locks = (HashMap*)hashmap_get(ss->locks, filename);
+    if (file_locks) {
+        char sent_key[32];
+        sprintf(sent_key, "%d", sentence);
+        
+        SentenceLock* lock = (SentenceLock*)hashmap_get(file_locks, sent_key);
+        if (lock) {
+            lock->locked = 0;
+        }
+    }
+    
+    pthread_mutex_unlock(&ss->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ Lock released: %s sent=%d by %s", filename, sentence, username);
+    log_event(ss->logger, msg);
+}
+
+// Handle UNDO
+void handle_undo(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing filename");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    
+    pthread_mutex_lock(&ss->lock);
+    
+    UndoNode* node = (UndoNode*)hashmap_get(ss->undo_stack, filename);
+    if (!node) {
+        pthread_mutex_unlock(&ss->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "no undo history");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_REQUEST);
+        return;
+    }
+    
+    // Restore content
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    write_file_content(filepath, node->content);
+    
+    // Pop from stack
+    hashmap_put(ss->undo_stack, filename, node->next);
+    free(node->content);
+    free(node);
+    
+    pthread_mutex_unlock(&ss->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ Undo performed: %s", filename);
+    log_event(ss->logger, msg);
+}
+
+// Handle STREAM
+void handle_stream(StorageServer* ss, cJSON* request, int client_sock) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON* error_resp = cJSON_CreateObject();
+        cJSON_AddStringToObject(error_resp, "status", "error");
+        cJSON_AddStringToObject(error_resp, "reason", "missing filename");
+        send_json(client_sock, error_resp);
+        cJSON_Delete(error_resp);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
+    char* content = read_file_content(filepath);
+    if (!content) {
+        cJSON* error_resp = cJSON_CreateObject();
+        cJSON_AddStringToObject(error_resp, "status", "error");
+        cJSON_AddStringToObject(error_resp, "reason", "cannot read file");
+        send_json(client_sock, error_resp);
+        cJSON_Delete(error_resp);
+        return;
+    }
+    
+    char msg[256];
+    sprintf(msg, "Streaming: %s", filename);
+    log_event(ss->logger, msg);
+    
+    // Stream words
+    char* token = strtok(content, " \t\n");
+    while (token) {
+        cJSON* word_resp = cJSON_CreateObject();
+        cJSON_AddStringToObject(word_resp, "word", token);
+        send_json(client_sock, word_resp);
+        cJSON_Delete(word_resp);
+        
+        usleep(100000);  // 0.1 second delay
+        token = strtok(NULL, " \t\n");
+    }
+    
+    // Send done marker
+    cJSON* done_resp = cJSON_CreateObject();
+    cJSON_AddBoolToObject(done_resp, "done", 1);
+    send_json(client_sock, done_resp);
+    cJSON_Delete(done_resp);
+    
+    free(content);
+    
+    sprintf(msg, "✓ Stream completed: %s", filename);
+    log_event(ss->logger, msg);
+}
+
+// Thread handler for client
+void* storage_client_thread(void* arg) {
+    int* args = (int*)arg;
+    int client_sock = args[0];
+    StorageServer* ss = (StorageServer*)(void*)(intptr_t)args[1];
+    struct sockaddr_in client_addr;
+    memcpy(&client_addr, &args[2], sizeof(client_addr));
+    free(args);
+    
+    handle_client(ss, client_sock, client_addr);
+    close(client_sock);
+    
+    return NULL;
+}
+
+// Handle client connection
+void handle_client(StorageServer* ss, int client_sock, struct sockaddr_in client_addr) {
+    char client_ip[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &client_addr.sin_addr, client_ip, INET_ADDRSTRLEN);
+    int client_port = ntohs(client_addr.sin_port);
+    
+    // Handle multiple requests on same connection
+    while (1) {
+        cJSON* request = recv_json(client_sock);
+        if (!request) break;
+        
+        cJSON* action_json = cJSON_GetObjectItem(request, "action");
+        if (!action_json) {
+            cJSON_Delete(request);
+            break;
+        }
+        
+        const char* action = action_json->valuestring;
+        cJSON* username_json = cJSON_GetObjectItem(request, "username");
+        const char* username = username_json ? username_json->valuestring : "N/A";
+        
+        // Log request
+        char* request_str = cJSON_PrintUnformatted(request);
+        log_request(ss->logger, action, client_ip, client_port, username, request_str);
+        free(request_str);
+        
+        cJSON* response = cJSON_CreateObject();
+        
+        // Route to appropriate handler
+        if (strcmp(action, "CREATE_FILE") == 0) {
+            handle_create_file(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "DELETE_FILE") == 0) {
+            handle_delete_file(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "GET_CONTENT") == 0 || strcmp(action, "READ") == 0) {
+            handle_read(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "LOCK_SENTENCE") == 0) {
+            handle_lock_sentence(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "UNLOCK_SENTENCE") == 0) {
+            handle_unlock_sentence(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "UPDATE_WORD") == 0) {
+            handle_update_word(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "UNDO") == 0) {
+            handle_undo(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "STREAM") == 0) {
+            handle_stream(ss, request, client_sock);
+            cJSON_Delete(response);
+            cJSON_Delete(request);
+            continue;  // Don't delete response again
+        } else {
+            cJSON_AddStringToObject(response, "status", "error");
+            cJSON_AddStringToObject(response, "reason", "unknown action");
+            cJSON_AddNumberToObject(response, "error_code", INVALID_ACTION);
+            send_json(client_sock, response);
+        }
+        
+        cJSON_Delete(response);
+        cJSON_Delete(request);
+    }
+}
+
+// Start storage server
+void start_storageserver(StorageServer* ss) {
+    ss->sockfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (ss->sockfd < 0) {
+        perror("socket");
+        exit(1);
+    }
+    
+    int opt = 1;
+    setsockopt(ss->sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+    
+    struct sockaddr_in server_addr;
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_addr.s_addr = INADDR_ANY;
+    server_addr.sin_port = htons(ss->port);
+    
+    if (bind(ss->sockfd, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+        perror("bind");
+        exit(1);
+    }
+    
+    if (listen(ss->sockfd, 10) < 0) {
+        perror("listen");
+        exit(1);
+    }
+    
+    printf("StorageServer listening on port %d\n", ss->port);
+    
+    while (1) {
+        struct sockaddr_in client_addr;
+        socklen_t client_len = sizeof(client_addr);
+        int client_sock = accept(ss->sockfd, (struct sockaddr*)&client_addr, &client_len);
+        
+        if (client_sock < 0) {
+            perror("accept");
+            continue;
+        }
+        
+        // Create thread to handle client
+        pthread_t thread;
+        int* args = (int*)malloc(sizeof(int) * 10);
+        args[0] = client_sock;
+        args[1] = (int)(intptr_t)(void*)ss;
+        memcpy(&args[2], &client_addr, sizeof(client_addr));
+        
+        pthread_create(&thread, NULL, storage_client_thread, args);
+        pthread_detach(thread);
+    }
+}
+
+// Destroy storage server
+void destroy_storageserver(StorageServer* ss) {
+    if (!ss) return;
+    
+    close(ss->sockfd);
+    destroy_hashmap(ss->locks, (void(*)(void*))destroy_hashmap);
+    destroy_hashmap(ss->undo_stack, free_undo_node);
+    destroy_hashmap(ss->pending_edits, (void(*)(void*))destroy_hashmap);
+    destroy_logger(ss->logger);
+    free(ss->nameserver_host);
+    pthread_mutex_destroy(&ss->lock);
+    free(ss);
+}
+
+// Main function
+int main(int argc, char* argv[]) {
+    if (argc < 6) {
+        fprintf(stderr, "Usage: %s <storage_id> <host> <port> <nameserver_host> <nameserver_port>\n", argv[0]);
+        return 1;
+    }
+    
+    //char* storage_id = argv[1];  // Not used yet but available
+    char* host = argv[2];
+    int port = atoi(argv[3]);
+    char* ns_host = argv[4];
+    int ns_port = atoi(argv[5]);
+    
+    StorageServer* ss = create_storageserver(host, port, ns_host, ns_port);
+    
+    if (register_with_nameserver(ss) < 0) {
+        fprintf(stderr, "Failed to register with nameserver\n");
+        destroy_storageserver(ss);
+        return 1;
+    }
+    
+    start_storageserver(ss);
+    destroy_storageserver(ss);
+    
+    return 0;
+}
