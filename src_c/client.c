@@ -56,21 +56,31 @@ Client* create_client(const char* username, const char* ns_host, int ns_port) {
 // Handle VIEW
 void handle_view(Client* client, char* args) {
     int sock = connect_to_nameserver(client);
-    if (sock < 0) return;
+    if (sock < 0) {
+        printf("Error: could not connect to nameserver. Is it running?\n");
+        return;
+    }
     
     cJSON* request = cJSON_CreateObject();
     cJSON_AddStringToObject(request, "action", "VIEW");
     cJSON_AddStringToObject(request, "username", client->username);
     cJSON_AddStringToObject(request, "flags", args ? args : "");
     
-    send_json(sock, request);
+    if (send_json(sock, request) < 0) {
+        printf("Error: failed to send request to nameserver\n");
+        cJSON_Delete(request);
+        close(sock);
+        return;
+    }
+    
     cJSON* response = recv_json(sock);
     
     cJSON_Delete(request);
     close(sock);
     
     if (!response) {
-        printf("Error: no response from server\n");
+        printf("Error: no response from server (timeout or disconnected)\n");
+        printf("Make sure nameserver is running on %s:%d\n", client->ns_host, client->ns_port);
         return;
     }
     
@@ -79,23 +89,32 @@ void handle_view(Client* client, char* args) {
         cJSON* files = cJSON_GetObjectItem(response, "files");
         if (files && cJSON_IsArray(files)) {
             int size = cJSON_GetArraySize(files);
+            if (size == 0) {
+                printf("No files found\n");
+            }
             for (int i = 0; i < size; i++) {
                 cJSON* file = cJSON_GetArrayItem(files, i);
                 cJSON* filename = cJSON_GetObjectItem(file, "filename");
-                printf("%s\n", filename->valuestring);
                 
                 // Show details if present
                 cJSON* owner = cJSON_GetObjectItem(file, "owner");
                 if (owner) {
+                    // Detailed view with -l flag
                     cJSON* wc = cJSON_GetObjectItem(file, "word_count");
                     cJSON* cc = cJSON_GetObjectItem(file, "char_count");
                     cJSON* la = cJSON_GetObjectItem(file, "last_access");
                     cJSON* lm = cJSON_GetObjectItem(file, "last_modified");
                     
-                    printf("  Owner: %s\n", owner->valuestring);
-                    printf("  Words: %d, Chars: %d\n", wc->valueint, cc->valueint);
-                    printf("  Last Access: %s\n", la->valuestring);
-                    printf("  Last Modified: %s\n", lm->valuestring);
+                    // Format: -rw- owner filename size words date
+                    printf("-rw-  %-12s %-20s %4d bytes  %4d words  %s\n", 
+                           owner->valuestring,
+                           filename->valuestring,
+                           cc ? cc->valueint : 0,
+                           wc ? wc->valueint : 0,
+                           la ? la->valuestring : "unknown");
+                } else {
+                    // Simple view without -l flag
+                    printf("%s\n", filename->valuestring);
                 }
             }
         }
@@ -289,7 +308,12 @@ void handle_write(Client* client, char* args) {
     status = cJSON_GetObjectItem(lock_resp, "status");
     if (!status || strcmp(status->valuestring, "ok") != 0) {
         cJSON* reason = cJSON_GetObjectItem(lock_resp, "reason");
-        printf("Error: %s\n", reason ? reason->valuestring : "sentence is already locked by someone else");
+        const char* status_str = status ? status->valuestring : "error";
+        if (strcmp(status_str, "locked") == 0) {
+            printf("Error: sentence is already locked by another user\n");
+        } else {
+            printf("Error: %s\n", reason ? reason->valuestring : "unknown error");
+        }
         cJSON_Delete(lock_resp);
         close(ss_sock);
         return;
@@ -301,7 +325,10 @@ void handle_write(Client* client, char* args) {
     // Read updates
     char line[1024];
     while (1) {
-        if (!fgets(line, sizeof(line), stdin)) break;
+        if (!fgets(line, sizeof(line), stdin)) {
+            printf("Error: failed to read input\n");
+            break;
+        }
         
         // Remove newline
         line[strcspn(line, "\n")] = 0;
@@ -340,8 +367,8 @@ void handle_write(Client* client, char* args) {
     if (unlock_resp) cJSON_Delete(unlock_resp);
     
     close(ss_sock);
-    
     printf("Unlocked and update complete\n");
+    fflush(stdout);
 }
 
 // Handle UNDO
@@ -788,7 +815,10 @@ void run_client(Client* client) {
         printf("> ");
         fflush(stdout);
         
-        if (!fgets(line, sizeof(line), stdin)) break;
+        if (!fgets(line, sizeof(line), stdin)) {
+            printf("\nEnd of input or error reading from stdin. Exiting.\n");
+            break;
+        }
         
         // Remove newline
         line[strcspn(line, "\n")] = 0;

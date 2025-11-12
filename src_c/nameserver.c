@@ -1012,14 +1012,20 @@ void handle_exec(NameServer* ns, cJSON* request, cJSON* response) {
     free(stdout_content);
 }
 
+// Thread argument structure
+typedef struct {
+    int client_sock;
+    NameServer* ns;
+    struct sockaddr_in client_addr;
+} ThreadArgs;
+
 // Thread handler for client
 void* client_thread(void* arg) {
-    int* args = (int*)arg;
-    int client_sock = args[0];
-    NameServer* ns = (NameServer*)(void*)(intptr_t)args[1];
-    struct sockaddr_in client_addr;
-    memcpy(&client_addr, &args[2], sizeof(client_addr));
-    free(args);
+    ThreadArgs* thread_args = (ThreadArgs*)arg;
+    int client_sock = thread_args->client_sock;
+    NameServer* ns = thread_args->ns;
+    struct sockaddr_in client_addr = thread_args->client_addr;
+    free(thread_args);
     
     handle_client(ns, client_sock, client_addr);
     close(client_sock);
@@ -1137,12 +1143,12 @@ void start_nameserver(NameServer* ns) {
         
         // Create thread to handle client
         pthread_t thread;
-        int* args = (int*)malloc(sizeof(int) * 10);
-        args[0] = client_sock;
-        args[1] = (int)(intptr_t)(void*)ns;
-        memcpy(&args[2], &client_addr, sizeof(client_addr));
+        ThreadArgs* thread_args = (ThreadArgs*)malloc(sizeof(ThreadArgs));
+        thread_args->client_sock = client_sock;
+        thread_args->ns = ns;
+        thread_args->client_addr = client_addr;
         
-        pthread_create(&thread, NULL, client_thread, args);
+        pthread_create(&thread, NULL, client_thread, thread_args);
         pthread_detach(thread);
     }
 }

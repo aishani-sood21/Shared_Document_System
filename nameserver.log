@@ -422,3 +422,290 @@
 2025-11-12 19:54:21 | NameServer | INFO | Listening on 0.0.0.0:8000
 2025-11-12 19:54:21 | NameServer | INFO | ====================================
 2025-11-12 19:54:21 | NameServer | INFO | Loaded 28 files into index
+2025-11-12 20:23:04 | NameServer | INFO | ====================================
+2025-11-12 20:23:04 | NameServer | INFO | NameServer starting...
+2025-11-12 20:23:04 | NameServer | INFO | Listening on 0.0.0.0:0
+2025-11-12 20:23:04 | NameServer | INFO | ====================================
+2025-11-12 20:23:04 | NameServer | INFO | Loaded 28 files into index
+2025-11-12 20:28:38 | NameServer | INFO | ====================================
+2025-11-12 20:28:38 | NameServer | INFO | NameServer starting...
+2025-11-12 20:28:38 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 20:28:38 | NameServer | INFO | ====================================
+2025-11-12 20:28:38 | NameServer | INFO | Loaded 28 files into index
+2025-11-12 20:33:38 | NameServer | INFO | ====================================
+2025-11-12 20:33:38 | NameServer | INFO | NameServer starting...
+2025-11-12 20:33:38 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 20:33:38 | NameServer | INFO | ====================================
+2025-11-12 20:33:38 | NameServer | INFO | Loaded 28 files into index
+2025-11-12 20:40:16 | NameServer | INFO | ====================================
+2025-11-12 20:40:16 | NameServer | INFO | NameServer starting...
+2025-11-12 20:40:16 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 20:40:16 | NameServer | INFO | ====================================
+2025-11-12 20:40:16 | NameServer | INFO | Loaded 28 files into index
+2025-11-12 20:40:53 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:42378 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 20:40:53 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 20:40:53 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:41:41 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:55762 | user=alice | {"action":"CREATE","username":"alice","filename":"myfile.txt"}
+2025-11-12 20:41:41 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 20:45:56 | NameServer | INFO | ====================================
+2025-11-12 20:45:56 | NameServer | INFO | NameServer starting...
+2025-11-12 20:45:56 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 20:45:56 | NameServer | INFO | ====================================
+2025-11-12 20:45:56 | NameServer | INFO | Loaded 28 files into index
+2025-11-12 20:46:07 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:46882 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 20:46:07 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 20:46:07 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:46:21 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:37606 | user=alice | {"action":"CREATE","username":"alice","filename":"demo.txt"}
+2025-11-12 20:46:21 | NameServer | INFO | ✓ File created: demo.txt by alice
+2025-11-12 20:46:21 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:46:49 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:58118 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"demo.txt","username":"alice"}
+2025-11-12 20:46:49 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:47:26 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:38274 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"demo.txt","word_count":14,"char_count":72}
+2025-11-12 20:47:26 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:47:53 | NameServer | INFO | REQUEST | INFO | from 127.0.0.1:40830 | user=alice | {"action":"INFO","filename":"demo.txt","username":"alice"}
+2025-11-12 20:47:53 | NameServer | INFO | RESPONSE | INFO | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:48:22 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40466 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-12 20:48:22 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-12 20:48:22 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:55:48 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:56506 | user=alice | {"action":"VIEW","username":"alice","flags":""}
+2025-11-12 20:55:48 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:56:21 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:43558 | user=alice | {"action":"VIEW","username":"alice","flags":"-a"}
+2025-11-12 20:56:21 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 20:56:38 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:34914 | user=alice | {"action":"VIEW","username":"alice","flags":"-l"}
+2025-11-12 20:56:38 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:00:43 | NameServer | INFO | ====================================
+2025-11-12 21:00:43 | NameServer | INFO | NameServer starting...
+2025-11-12 21:00:43 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:00:43 | NameServer | INFO | ====================================
+2025-11-12 21:00:43 | NameServer | INFO | Loaded 29 files into index
+2025-11-12 21:00:52 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:52032 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:00:52 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:00:52 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:01:18 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:48678 | user=alice | {"action":"VIEW","username":"alice","flags":"-l"}
+2025-11-12 21:01:18 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:04:13 | NameServer | INFO | ====================================
+2025-11-12 21:04:13 | NameServer | INFO | NameServer starting...
+2025-11-12 21:04:13 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:04:13 | NameServer | INFO | ====================================
+2025-11-12 21:04:13 | NameServer | INFO | Loaded 29 files into index
+2025-11-12 21:04:17 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:49058 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:04:17 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:04:17 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:04:32 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:40982 | user=alice | {"action":"VIEW","username":"alice","flags":"-l"}
+2025-11-12 21:04:32 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:06:38 | NameServer | INFO | ====================================
+2025-11-12 21:06:38 | NameServer | INFO | NameServer starting...
+2025-11-12 21:06:38 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:06:38 | NameServer | INFO | ====================================
+2025-11-12 21:06:38 | NameServer | INFO | Loaded 29 files into index
+2025-11-12 21:06:44 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:56606 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:06:44 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:06:44 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:06:52 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:55932 | user=alice | {"action":"VIEW","username":"alice","flags":"-l"}
+2025-11-12 21:06:52 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:07:49 | NameServer | INFO | REQUEST | VIEW | from 127.0.0.1:53638 | user=alice | {"action":"VIEW","username":"alice","flags":"-la"}
+2025-11-12 21:07:49 | NameServer | INFO | RESPONSE | VIEW | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:09:47 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34668 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-12 21:09:47 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-12 21:09:47 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:10:15 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:57918 | user=alice | {"action":"GET_LOCATION","filename":"edge4.txt","username":"alice"}
+2025-11-12 21:10:15 | NameServer | INFO | ✓ Location provided: edge4.txt -> store1
+2025-11-12 21:10:15 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:11:18 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:60112 | user=jenny | {"action":"CREATE","username":"jenny","filename":"demo1.txt"}
+2025-11-12 21:11:18 | NameServer | INFO | RESPONSE | CREATE | status=error | code=101 | to 127.0.0.1
+2025-11-12 21:12:19 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41888 | user=alice | {"action":"CREATE","username":"alice","filename":"demo.txt"}
+2025-11-12 21:12:19 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 21:16:07 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45416 | user=bob | {"action":"CREATE","username":"bob","filename":"demo1.txt"}
+2025-11-12 21:16:07 | NameServer | INFO | ✓ File created: demo1.txt by bob
+2025-11-12 21:16:07 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:16:21 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49574 | user=alice | {"action":"GET_LOCATION","filename":"demo1.txt","username":"alice"}
+2025-11-12 21:16:21 | NameServer | ERROR | GET_LOCATION | code=102 | Access denied: alice -> demo1.txt
+2025-11-12 21:16:21 | NameServer | INFO | RESPONSE | GET_LOCATION | status=error | code=102 | to 127.0.0.1
+2025-11-12 21:17:40 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:46254 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-12 21:17:40 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-12 21:17:40 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:17:45 | NameServer | INFO | REQUEST | DELETE | from 127.0.0.1:46262 | user=bob | {"action":"DELETE","username":"bob","filename":"demo.txt"}
+2025-11-12 21:17:45 | NameServer | INFO | RESPONSE | DELETE | status=error | code=102 | to 127.0.0.1
+2025-11-12 21:18:14 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45818 | user=alice | {"action":"CREATE","username":"alice","filename":"my file!.txt"}
+2025-11-12 21:18:14 | NameServer | INFO | ✓ File created: my file!.txt by alice
+2025-11-12 21:18:14 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:18:31 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41426 | user=alice | {"action":"CREATE","username":"alice","filename":"data.txt"}
+2025-11-12 21:18:31 | NameServer | INFO | ✓ File created: data.txt by alice
+2025-11-12 21:18:31 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:19:54 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:35624 | user=alice | {"action":"CREATE","username":"alice","filename":"testfolder.txt"}
+2025-11-12 21:19:54 | NameServer | INFO | ✓ File created: testfolder.txt by alice
+2025-11-12 21:19:54 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:20:01 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:40718 | user=alice | {"action":"CREATE","username":"alice","filename":"testfolder"}
+2025-11-12 21:20:01 | NameServer | INFO | ✓ File created: testfolder by alice
+2025-11-12 21:20:01 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:20:55 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:35130 | user=alice | {"action":"CREATE","username":"alice","filename":"data1.txt"}
+2025-11-12 21:20:55 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-12 21:21:37 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:34372 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:21:37 | NameServer | INFO | Storage server registered: store2 at 0.0.0.0:9000
+2025-11-12 21:21:37 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:23:16 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:49052 | user=alice | {"action":"CREATE","username":"alice","filename":"write_test.txt"}
+2025-11-12 21:23:16 | NameServer | INFO | ✓ File created: write_test.txt by alice
+2025-11-12 21:23:16 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:23:32 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33284 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:23:32 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:24:40 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51364 | user=alice | {"action":"GET_LOCATION","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:24:40 | NameServer | INFO | ✓ Location provided: write_test.txt -> store1
+2025-11-12 21:24:40 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:26:56 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:48572 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:26:56 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:27:35 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34050 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:27:35 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:30:33 | NameServer | INFO | ====================================
+2025-11-12 21:30:33 | NameServer | INFO | NameServer starting...
+2025-11-12 21:30:33 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:30:33 | NameServer | INFO | ====================================
+2025-11-12 21:30:33 | NameServer | INFO | Loaded 36 files into index
+2025-11-12 21:30:38 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:60440 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:30:38 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:30:38 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:31:02 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:36780 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:31:02 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:35:44 | NameServer | INFO | ====================================
+2025-11-12 21:35:44 | NameServer | INFO | NameServer starting...
+2025-11-12 21:35:44 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:35:44 | NameServer | INFO | ====================================
+2025-11-12 21:35:44 | NameServer | INFO | Loaded 36 files into index
+2025-11-12 21:35:50 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:36380 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:35:50 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:35:50 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:36:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:34614 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:36:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:39:56 | NameServer | INFO | ====================================
+2025-11-12 21:39:56 | NameServer | INFO | NameServer starting...
+2025-11-12 21:39:56 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:39:56 | NameServer | INFO | ====================================
+2025-11-12 21:39:56 | NameServer | INFO | Loaded 36 files into index
+2025-11-12 21:40:02 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:57974 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:40:02 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:40:02 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:40:21 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:39546 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:40:21 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:40:34 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:49036 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"write_test.txt","word_count":4,"char_count":14}
+2025-11-12 21:40:34 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:41:38 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40748 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:41:38 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:42:24 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:49260 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:42:24 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:42:37 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:50022 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"write_test.txt","word_count":4,"char_count":22}
+2025-11-12 21:42:37 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:43:40 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33068 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"write_test.txt","username":"alice"}
+2025-11-12 21:43:40 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:47:41 | NameServer | INFO | ====================================
+2025-11-12 21:47:41 | NameServer | INFO | NameServer starting...
+2025-11-12 21:47:41 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 21:47:41 | NameServer | INFO | ====================================
+2025-11-12 21:47:41 | NameServer | INFO | Loaded 36 files into index
+2025-11-12 21:47:46 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:60062 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 21:47:46 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 21:47:46 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:47:59 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:43322 | user=alice | {"action":"CREATE","username":"alice","filename":"test.txt"}
+2025-11-12 21:47:59 | NameServer | INFO | ✓ File created: test.txt by alice
+2025-11-12 21:47:59 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:48:37 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45410 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test.txt","username":"alice"}
+2025-11-12 21:48:37 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:48:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:54780 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test.txt","word_count":2,"char_count":11}
+2025-11-12 21:48:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:48:59 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:41794 | user=alice | {"action":"GET_LOCATION","filename":"test.txt","username":"alice"}
+2025-11-12 21:48:59 | NameServer | INFO | ✓ Location provided: test.txt -> store1
+2025-11-12 21:48:59 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:53:32 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:49292 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test.txt","username":"alice"}
+2025-11-12 21:53:32 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:54:01 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:44280 | user=alice | {"action":"GET_LOCATION","filename":"test.txt","username":"alice"}
+2025-11-12 21:54:01 | NameServer | INFO | ✓ Location provided: test.txt -> store1
+2025-11-12 21:54:01 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 21:54:43 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:51474 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test.txt","username":"alice"}
+2025-11-12 21:54:43 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:00:25 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33914 | user=alice | {"action":"CREATE","username":"alice","filename":"test2.txt"}
+2025-11-12 22:00:25 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 22:00:34 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:39472 | user=alice | {"action":"CREATE","username":"alice","filename":"test1.txt"}
+2025-11-12 22:00:34 | NameServer | INFO | RESPONSE | CREATE | status=error | code=200 | to 127.0.0.1
+2025-11-12 22:00:41 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:35352 | user=alice | {"action":"CREATE","username":"alice","filename":"tf.txt"}
+2025-11-12 22:00:41 | NameServer | INFO | ✓ File created: tf.txt by alice
+2025-11-12 22:00:41 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:01:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:45924 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"tf.txt","username":"alice"}
+2025-11-12 22:01:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:10:23 | NameServer | INFO | ====================================
+2025-11-12 22:10:23 | NameServer | INFO | NameServer starting...
+2025-11-12 22:10:23 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-12 22:10:23 | NameServer | INFO | ====================================
+2025-11-12 22:10:23 | NameServer | INFO | Loaded 38 files into index
+2025-11-12 22:10:29 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:53488 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-12 22:10:29 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-12 22:10:29 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:10:47 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:40822 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"tf.txt","username":"alice"}
+2025-11-12 22:10:47 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:10:56 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:49464 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"tf.txt","word_count":5,"char_count":19}
+2025-11-12 22:10:56 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:13:47 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:53918 | user=alice | {"action":"CREATE","username":"alice","filename":"t1.txt"}
+2025-11-12 22:13:47 | NameServer | INFO | ✓ File created: t1.txt by alice
+2025-11-12 22:13:47 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:13:59 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:35170 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t1.txt","username":"alice"}
+2025-11-12 22:13:59 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:14:09 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:43290 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t1.txt","word_count":1,"char_count":5}
+2025-11-12 22:14:09 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:14:15 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:43306 | user=alice | {"action":"GET_LOCATION","filename":"t1.txt","username":"alice"}
+2025-11-12 22:14:15 | NameServer | INFO | ✓ Location provided: t1.txt -> store1
+2025-11-12 22:14:15 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:14:23 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:33242 | user=alice | {"action":"CREATE","username":"alice","filename":"t2.txt"}
+2025-11-12 22:14:23 | NameServer | INFO | ✓ File created: t2.txt by alice
+2025-11-12 22:14:23 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:14:29 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:58900 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t2.txt","username":"alice"}
+2025-11-12 22:14:29 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:14:49 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:34004 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t2.txt","word_count":4,"char_count":19}
+2025-11-12 22:14:49 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:14:56 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34010 | user=alice | {"action":"GET_LOCATION","filename":"t2.txt","username":"alice"}
+2025-11-12 22:14:56 | NameServer | INFO | ✓ Location provided: t2.txt -> store1
+2025-11-12 22:14:56 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:15:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45524 | user=alice | {"action":"CREATE","username":"alice","filename":"t3.txt"}
+2025-11-12 22:15:13 | NameServer | INFO | ✓ File created: t3.txt by alice
+2025-11-12 22:15:13 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:15:21 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:35302 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t3.txt","username":"alice"}
+2025-11-12 22:15:21 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:15:31 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:36246 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t3.txt","word_count":2,"char_count":12}
+2025-11-12 22:15:31 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:15:35 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:36248 | user=alice | {"action":"GET_LOCATION","filename":"t3.txt","username":"alice"}
+2025-11-12 22:15:35 | NameServer | INFO | ✓ Location provided: t3.txt -> store1
+2025-11-12 22:15:35 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:15:58 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:48928 | user=alice | {"action":"CREATE","username":"alice","filename":"t5.txt"}
+2025-11-12 22:15:58 | NameServer | INFO | ✓ File created: t5.txt by alice
+2025-11-12 22:15:58 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:16:08 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:42300 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t5.txt","username":"alice"}
+2025-11-12 22:16:08 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:16:20 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:58204 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t5.txt","word_count":2,"char_count":13}
+2025-11-12 22:16:20 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:16:26 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:58212 | user=alice | {"action":"GET_LOCATION","filename":"t5.txt","username":"alice"}
+2025-11-12 22:16:26 | NameServer | INFO | ✓ Location provided: t5.txt -> store1
+2025-11-12 22:16:26 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:16:38 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33220 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t5.txt","username":"alice"}
+2025-11-12 22:16:38 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:16:47 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:57524 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t5.txt","word_count":2,"char_count":13}
+2025-11-12 22:16:47 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:16:53 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:58498 | user=alice | {"action":"GET_LOCATION","filename":"t5.txt","username":"alice"}
+2025-11-12 22:16:53 | NameServer | INFO | ✓ Location provided: t5.txt -> store1
+2025-11-12 22:16:53 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:17:48 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:56060 | user=alice | {"action":"CREATE","username":"alice","filename":"t6.txt"}
+2025-11-12 22:17:48 | NameServer | INFO | ✓ File created: t6.txt by alice
+2025-11-12 22:17:48 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:18:02 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:41030 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t6.txt","username":"alice"}
+2025-11-12 22:18:02 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:18:15 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:57928 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t6.txt","word_count":2,"char_count":15}
+2025-11-12 22:18:15 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:18:23 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33674 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"t6.txt","username":"alice"}
+2025-11-12 22:18:23 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:18:34 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:54626 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"t6.txt","word_count":3,"char_count":31}
+2025-11-12 22:18:34 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:18:40 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49222 | user=alice | {"action":"GET_LOCATION","filename":"t6.txt","username":"alice"}
+2025-11-12 22:18:40 | NameServer | INFO | ✓ Location provided: t6.txt -> store1
+2025-11-12 22:18:40 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:20:02 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:34558 | user=alice | {"action":"CREATE","username":"alice","filename":"c1.txt"}
+2025-11-12 22:20:02 | NameServer | INFO | ✓ File created: c1.txt by alice
+2025-11-12 22:20:02 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:20:09 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:48686 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"c1.txt","username":"alice"}
+2025-11-12 22:20:09 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-12 22:20:23 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:58370 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"c1.txt","word_count":1,"char_count":5}
+2025-11-12 22:20:23 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1

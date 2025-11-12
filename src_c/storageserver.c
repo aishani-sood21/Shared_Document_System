@@ -241,12 +241,27 @@ void handle_lock_sentence(StorageServer* ss, cJSON* request, cJSON* response) {
     
     SentenceLock* lock = (SentenceLock*)hashmap_get(file_locks, sent_key);
     if (lock && lock->locked) {
+        // Check if locked by same user
+        if (lock->username && strcmp(lock->username, username) == 0) {
+            // Same user can re-lock (this shouldn't happen but allow it)
+            // Just reset the lock
+            lock->locked = 1;
+            pthread_mutex_unlock(&ss->lock);
+            cJSON_AddStringToObject(response, "status", "ok");
+            cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+            
+            char msg[256];
+            sprintf(msg, "✓ Lock re-acquired: %s sent=%d by %s (same user)", filename, sentence, username);
+            log_event(ss->logger, msg);
+            return;
+        }
+        
         pthread_mutex_unlock(&ss->lock);
         cJSON_AddStringToObject(response, "status", "locked");
         cJSON_AddNumberToObject(response, "error_code", SENTENCE_LOCKED);
         
         char msg[256];
-        sprintf(msg, "✗ Lock denied: %s sent=%d (already locked)", filename, sentence);
+        sprintf(msg, "✗ Lock denied: %s sent=%d (already locked by %s)", filename, sentence, lock->username);
         log_event(ss->logger, msg);
         return;
     }
@@ -393,14 +408,14 @@ void handle_unlock_sentence(StorageServer* ss, cJSON* request, cJSON* response) 
         
         PendingEdit* edit = (PendingEdit*)hashmap_get(file_pending, sent_key);
         if (edit && edit->words->count > 0) {
-            // Apply pending edits
+            // Apply pending edits - join words
             char new_sentence[4096] = {0};
             for (int i = 0; i < edit->words->count; i++) {
                 if (i > 0) strcat(new_sentence, " ");
                 strcat(new_sentence, edit->words->items[i]);
             }
             
-            // Replace sentence
+            // Replace or append sentence
             if (sentence < sentences->count) {
                 free(sentences->items[sentence]);
                 sentences->items[sentence] = strdup(new_sentence);
@@ -412,6 +427,15 @@ void handle_unlock_sentence(StorageServer* ss, cJSON* request, cJSON* response) 
         
         hashmap_remove(file_pending, sent_key);
     }
+    
+    // Reconstruct content and re-split to handle new sentence delimiters
+    // This ensures that if a user writes "Hello. World!" it creates separate sentences
+    char* temp_content = join_sentences(sentences);
+    free_string_array(sentences);
+    
+    // Re-split to properly handle sentence delimiters in the updated content
+    sentences = split_sentences(temp_content);
+    free(temp_content);
     
     // Write back
     char* new_content = join_sentences(sentences);
@@ -585,14 +609,20 @@ void handle_stream(StorageServer* ss, cJSON* request, int client_sock) {
     log_event(ss->logger, msg);
 }
 
+// Structure for storage server thread arguments
+typedef struct {
+    int client_sock;
+    StorageServer* ss;
+    struct sockaddr_in client_addr;
+} SSThreadArgs;
+
 // Thread handler for client
 void* storage_client_thread(void* arg) {
-    int* args = (int*)arg;
-    int client_sock = args[0];
-    StorageServer* ss = (StorageServer*)(void*)(intptr_t)args[1];
-    struct sockaddr_in client_addr;
-    memcpy(&client_addr, &args[2], sizeof(client_addr));
-    free(args);
+    SSThreadArgs* thread_args = (SSThreadArgs*)arg;
+    int client_sock = thread_args->client_sock;
+    StorageServer* ss = thread_args->ss;
+    struct sockaddr_in client_addr = thread_args->client_addr;
+    free(thread_args);
     
     handle_client(ss, client_sock, client_addr);
     close(client_sock);
@@ -707,12 +737,12 @@ void start_storageserver(StorageServer* ss) {
         
         // Create thread to handle client
         pthread_t thread;
-        int* args = (int*)malloc(sizeof(int) * 10);
-        args[0] = client_sock;
-        args[1] = (int)(intptr_t)(void*)ss;
-        memcpy(&args[2], &client_addr, sizeof(client_addr));
+        SSThreadArgs* thread_args = (SSThreadArgs*)malloc(sizeof(SSThreadArgs));
+        thread_args->client_sock = client_sock;
+        thread_args->ss = ss;
+        thread_args->client_addr = client_addr;
         
-        pthread_create(&thread, NULL, storage_client_thread, args);
+        pthread_create(&thread, NULL, storage_client_thread, thread_args);
         pthread_detach(thread);
     }
 }

@@ -50,13 +50,38 @@ int send_json(int sockfd, cJSON* json) {
 
 // Receive JSON from socket
 cJSON* recv_json(int sockfd) {
-    char buffer[BUFFER_SIZE];
+    // Allocate dynamic buffer for large responses
+    int buffer_capacity = BUFFER_SIZE;
+    char* buffer = (char*)malloc(buffer_capacity);
     int total = 0;
     
-    while (total < BUFFER_SIZE - 1) {
+    // Set socket timeout to avoid indefinite blocking
+    struct timeval tv;
+    tv.tv_sec = 10;  // 10 second timeout for large responses
+    tv.tv_usec = 0;
+    setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
+    
+    while (1) {
+        // Expand buffer if needed
+        if (total >= buffer_capacity - 1) {
+            buffer_capacity *= 2;
+            buffer = (char*)realloc(buffer, buffer_capacity);
+            if (!buffer) {
+                fprintf(stderr, "Failed to allocate memory for JSON\n");
+                return NULL;
+            }
+        }
+        
         int received = recv(sockfd, buffer + total, 1, 0);
         if (received <= 0) {
-            if (total == 0) return NULL;
+            if (received < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                // Timeout occurred
+                if (total > 0) break;  // Return what we have
+            }
+            if (total == 0) {
+                free(buffer);
+                return NULL;
+            }
             break;
         }
         if (buffer[total] == '\n') {
@@ -67,9 +92,21 @@ cJSON* recv_json(int sockfd) {
     
     buffer[total] = '\0';
     
-    if (total == 0) return NULL;
+    if (total == 0) {
+        free(buffer);
+        return NULL;
+    }
     
     cJSON* json = cJSON_Parse(buffer);
+    if (!json) {
+        // Only print first 200 chars to avoid flooding terminal
+        char preview[201];
+        strncpy(preview, buffer, 200);
+        preview[200] = '\0';
+        fprintf(stderr, "Failed to parse JSON (first 200 chars): %s...\n", preview);
+    }
+    
+    free(buffer);
     return json;
 }
 

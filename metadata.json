@@ -1,1 +1,810 @@
-{"test1.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953955.344953, "last_modified": 1762953955.2054513, "word_count": 0, "char_count": 0}, "test2.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953955.7551334, "last_modified": 1762953955.6298842, "word_count": 0, "char_count": 0}, "test3.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953956.1595087, "last_modified": 1762953956.0309598, "word_count": 0, "char_count": 0}, "fileA.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953956.4223092, "last_modified": 1762953956.2944264, "word_count": 0, "char_count": 0}, "file_conc.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953957.7726529, "last_modified": 1762953957.65753, "word_count": 0, "char_count": 0}, "file_undo.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}, "bob": {"r": true, "w": true}}, "last_access": 1762953959.227101, "last_modified": 1762953959.1104653, "word_count": 2, "char_count": 17}, "file_access.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953960.0112214, "last_modified": 1762953959.528916, "word_count": 0, "char_count": 0}, "file_stream.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953960.5757542, "last_modified": 1762953960.4625585, "word_count": 0, "char_count": 0}, "file_exec.sh": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953961.1055844, "last_modified": 1762953961.2230096, "word_count": 0, "char_count": 0}, "file_exec_private.sh": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953961.4522073, "last_modified": 1762953961.5667953, "word_count": 0, "char_count": 0}, "lock_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953971.779784, "last_modified": 1762953971.769537, "word_count": 0, "char_count": 0}, "concurrent_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}, "bob": {"r": true, "w": true}}, "last_access": 1762953971.9665282, "last_modified": 1762953971.794547, "word_count": 0, "char_count": 0}, "edge_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953972.1335144, "last_modified": 1762953972.127439, "word_count": 0, "char_count": 0}, "nospace_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953972.1527586, "last_modified": 1762953972.1461904, "word_count": 0, "char_count": 0}, "undo_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}, "bob": {"r": true, "w": true}}, "last_access": 1762953972.1736033, "last_modified": 1762953972.1860523, "word_count": 0, "char_count": 0}, "req_view1.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953983.6588335, "last_modified": 1762953983.539894, "word_count": 0, "char_count": 0}, "req_view2.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953982.7162886, "last_modified": 1762953982.716289, "word_count": 0, "char_count": 0}, "req_view3.txt": {"owner": "bob", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"bob": {"r": true, "w": true}}, "last_access": 1762953982.845472, "last_modified": 1762953982.8454728, "word_count": 0, "char_count": 0}, "req_create_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953984.2427285, "last_modified": 1762953984.12503, "word_count": 0, "char_count": 0}, "req_delimiter_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953984.6419258, "last_modified": 1762953984.4905405, "word_count": 0, "char_count": 0}, "req_undo_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953985.6191661, "last_modified": 1762953985.4926398, "word_count": 2, "char_count": 14}, "req_stream_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953986.5308099, "last_modified": 1762953986.3891733, "word_count": 0, "char_count": 0}, "req_access_test.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953987.7617545, "last_modified": 1762953987.1899657, "word_count": 0, "char_count": 0}, "req_exec_test.sh": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953988.105427, "last_modified": 1762953988.228485, "word_count": 0, "char_count": 0}, "req_exec_private.sh": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953988.4921763, "last_modified": 1762953988.6144836, "word_count": 0, "char_count": 0}, "edge1.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953989.1162796, "last_modified": 1762953988.9834344, "word_count": 0, "char_count": 0}, "edge3.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}, "bob": {"r": true, "w": true}}, "last_access": 1762953990.067306, "last_modified": 1762953989.9455009, "word_count": 2, "char_count": 13}, "edge4.txt": {"owner": "alice", "storage": {"id": "store1", "host": "0.0.0.0", "port": 9000}, "access": {"alice": {"r": true, "w": true}}, "last_access": 1762953990.3298876, "last_modified": 1762953990.192286, "word_count": 0, "char_count": 0}}
+{
+	"testfolder":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962601,
+		"last_modified":	1762962601
+	},
+	"test1.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953955,
+		"last_modified":	1762953955
+	},
+	"test2.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953955,
+		"last_modified":	1762953955
+	},
+	"req_view1.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953983,
+		"last_modified":	1762953983
+	},
+	"test3.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953956,
+		"last_modified":	1762953956
+	},
+	"c1.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	1,
+		"char_count":	5,
+		"last_access":	1762966202,
+		"last_modified":	1762966223
+	},
+	"req_view2.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953982,
+		"last_modified":	1762953982
+	},
+	"req_view3.txt":	{
+		"owner":	"bob",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"bob":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953982,
+		"last_modified":	1762953982
+	},
+	"undo_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			},
+			"bob":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953972,
+		"last_modified":	1762953972
+	},
+	"file_undo.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			},
+			"bob":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	2,
+		"char_count":	17,
+		"last_access":	1762953959,
+		"last_modified":	1762953959
+	},
+	"file_exec_private.sh":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953961,
+		"last_modified":	1762953961
+	},
+	"file_exec.sh":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953961,
+		"last_modified":	1762953961
+	},
+	"edge1.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953989,
+		"last_modified":	1762953988
+	},
+	"edge3.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			},
+			"bob":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	2,
+		"char_count":	13,
+		"last_access":	1762953990,
+		"last_modified":	1762953989
+	},
+	"nospace_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953972,
+		"last_modified":	1762953972
+	},
+	"lock_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953971,
+		"last_modified":	1762953971
+	},
+	"edge4.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962015,
+		"last_modified":	1762953990
+	},
+	"edge_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953972,
+		"last_modified":	1762953972
+	},
+	"data.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962511,
+		"last_modified":	1762962511
+	},
+	"req_undo_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	2,
+		"char_count":	14,
+		"last_access":	1762953985,
+		"last_modified":	1762953985
+	},
+	"test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	2,
+		"char_count":	11,
+		"last_access":	1762964641,
+		"last_modified":	1762964330
+	},
+	"req_exec_private.sh":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953988,
+		"last_modified":	1762953988
+	},
+	"file_conc.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953957,
+		"last_modified":	1762953957
+	},
+	"t1.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	1,
+		"char_count":	5,
+		"last_access":	1762965855,
+		"last_modified":	1762965849
+	},
+	"t2.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	4,
+		"char_count":	19,
+		"last_access":	1762965896,
+		"last_modified":	1762965889
+	},
+	"req_exec_test.sh":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953988,
+		"last_modified":	1762953988
+	},
+	"t3.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	2,
+		"char_count":	12,
+		"last_access":	1762965935,
+		"last_modified":	1762965931
+	},
+	"my file!.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962494,
+		"last_modified":	1762962494
+	},
+	"t5.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	2,
+		"char_count":	13,
+		"last_access":	1762966013,
+		"last_modified":	1762966007
+	},
+	"t6.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	3,
+		"char_count":	31,
+		"last_access":	1762966120,
+		"last_modified":	1762966114
+	},
+	"data1.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962655,
+		"last_modified":	1762962655
+	},
+	"file_access.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953960,
+		"last_modified":	1762953959
+	},
+	"demo1.txt":	{
+		"owner":	"bob",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"bob":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962367,
+		"last_modified":	1762962367
+	},
+	"req_create_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953984,
+		"last_modified":	1762953984
+	},
+	"testfolder.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762962594,
+		"last_modified":	1762962594
+	},
+	"fileA.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953956,
+		"last_modified":	1762953956
+	},
+	"concurrent_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			},
+			"bob":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953971,
+		"last_modified":	1762953971
+	},
+	"demo.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	14,
+		"char_count":	72,
+		"last_access":	1762962460,
+		"last_modified":	1762960646
+	},
+	"write_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	4,
+		"char_count":	22,
+		"last_access":	1762962880,
+		"last_modified":	1762963957
+	},
+	"req_stream_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953986,
+		"last_modified":	1762953986
+	},
+	"req_access_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953987,
+		"last_modified":	1762953987
+	},
+	"tf.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	5,
+		"char_count":	19,
+		"last_access":	1762965041,
+		"last_modified":	1762965656
+	},
+	"req_delimiter_test.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953984,
+		"last_modified":	1762953984
+	},
+	"file_stream.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1762953960,
+		"last_modified":	1762953960
+	}
+}

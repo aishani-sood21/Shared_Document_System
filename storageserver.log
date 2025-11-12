@@ -409,3 +409,206 @@ orageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:41726 | user=N/A | {
 2025-11-12 19:41:55 | StorageServer | INFO | StorageServer starting...
 2025-11-12 19:41:55 | StorageServer | INFO | Listening on 127.0.0.1:9000
 2025-11-12 19:41:55 | StorageServer | INFO | ====================================
+2025-11-12 20:32:59 | StorageServer | INFO | ====================================
+2025-11-12 20:32:59 | StorageServer | INFO | StorageServer starting...
+2025-11-12 20:32:59 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 20:32:59 | StorageServer | INFO | ====================================
+2025-11-12 20:33:52 | StorageServer | INFO | ====================================
+2025-11-12 20:33:52 | StorageServer | INFO | StorageServer starting...
+2025-11-12 20:33:52 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 20:33:52 | StorageServer | INFO | ====================================
+2025-11-12 20:40:53 | StorageServer | INFO | ====================================
+2025-11-12 20:40:53 | StorageServer | INFO | StorageServer starting...
+2025-11-12 20:40:53 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 20:40:53 | StorageServer | INFO | ====================================
+2025-11-12 20:46:07 | StorageServer | INFO | ====================================
+2025-11-12 20:46:07 | StorageServer | INFO | StorageServer starting...
+2025-11-12 20:46:07 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 20:46:07 | StorageServer | INFO | ====================================
+2025-11-12 20:46:21 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:46400 | user=N/A | {"action":"CREATE_FILE","filename":"demo.txt"}
+2025-11-12 20:46:21 | StorageServer | INFO | ✓ File created: demo.txt
+2025-11-12 20:46:49 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:45064 | user=alice | {"action":"LOCK_SENTENCE","filename":"demo.txt","sentence":1,"username":"alice"}
+2025-11-12 20:46:49 | StorageServer | INFO | ✓ Lock acquired: demo.txt sent=1 by alice
+2025-11-12 20:47:04 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:45064 | user=N/A | {"action":"UPDATE_WORD","filename":"demo.txt","sentence":1,"word_index":1,"content":"hello world I am learning OSN"}
+2025-11-12 20:47:22 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:45064 | user=N/A | {"action":"UPDATE_WORD","filename":"demo.txt","sentence":1,"word_index":2,"content":"I am working on a distributed file system"}
+2025-11-12 20:47:26 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:45064 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"demo.txt","sentence":1,"username":"alice"}
+2025-11-12 20:47:26 | StorageServer | INFO | ✓ Lock released: demo.txt sent=1 by alice
+2025-11-12 20:48:22 | StorageServer | INFO | REQUEST | STREAM | from 127.0.0.1:36748 | user=N/A | {"action":"STREAM","filename":"demo.txt"}
+2025-11-12 20:48:22 | StorageServer | INFO | Streaming: demo.txt
+2025-11-12 20:48:23 | StorageServer | INFO | ✓ Stream completed: demo.txt
+2025-11-12 21:00:52 | StorageServer | INFO | ====================================
+2025-11-12 21:00:52 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:00:52 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:00:52 | StorageServer | INFO | ====================================
+2025-11-12 21:04:17 | StorageServer | INFO | ====================================
+2025-11-12 21:04:17 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:04:17 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:04:17 | StorageServer | INFO | ====================================
+2025-11-12 21:06:44 | StorageServer | INFO | ====================================
+2025-11-12 21:06:44 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:06:44 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:06:44 | StorageServer | INFO | ====================================
+2025-11-12 21:09:47 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:47048 | user=N/A | {"action":"READ","filename":"demo.txt"}
+2025-11-12 21:09:47 | StorageServer | INFO | File read: demo.txt (72 chars)
+2025-11-12 21:10:15 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:60886 | user=N/A | {"action":"READ","filename":"edge4.txt"}
+2025-11-12 21:10:15 | StorageServer | INFO | File read: edge4.txt (0 chars)
+2025-11-12 21:16:07 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:55310 | user=N/A | {"action":"CREATE_FILE","filename":"demo1.txt"}
+2025-11-12 21:16:07 | StorageServer | INFO | ✓ File created: demo1.txt
+2025-11-12 21:17:40 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:34482 | user=N/A | {"action":"READ","filename":"demo.txt"}
+2025-11-12 21:17:40 | StorageServer | INFO | File read: demo.txt (72 chars)
+2025-11-12 21:18:14 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:41354 | user=N/A | {"action":"CREATE_FILE","filename":"my file!.txt"}
+2025-11-12 21:18:14 | StorageServer | INFO | ✓ File created: my file!.txt
+2025-11-12 21:18:31 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:51438 | user=N/A | {"action":"CREATE_FILE","filename":"data.txt"}
+2025-11-12 21:18:31 | StorageServer | INFO | ✓ File created: data.txt
+2025-11-12 21:19:54 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:33388 | user=N/A | {"action":"CREATE_FILE","filename":"testfolder.txt"}
+2025-11-12 21:19:54 | StorageServer | INFO | ✓ File created: testfolder.txt
+2025-11-12 21:20:01 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:57364 | user=N/A | {"action":"CREATE_FILE","filename":"testfolder"}
+2025-11-12 21:21:37 | StorageServer | INFO | ====================================
+2025-11-12 21:21:37 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:21:37 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:21:37 | StorageServer | INFO | ====================================
+2025-11-12 21:23:16 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:42340 | user=N/A | {"action":"CREATE_FILE","filename":"write_test.txt"}
+2025-11-12 21:23:16 | StorageServer | INFO | ✓ File created: write_test.txt
+2025-11-12 21:23:32 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:53928 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:23:32 | StorageServer | INFO | ✓ Lock acquired: write_test.txt sent=0 by alice
+2025-11-12 21:24:40 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:42228 | user=N/A | {"action":"READ","filename":"write_test.txt"}
+2025-11-12 21:24:40 | StorageServer | INFO | File read: write_test.txt (0 chars)
+2025-11-12 21:26:56 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:37314 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:26:56 | StorageServer | INFO | ✗ Lock denied: write_test.txt sent=0 (already locked)
+2025-11-12 21:27:35 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:54552 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:27:35 | StorageServer | INFO | ✗ Lock denied: write_test.txt sent=0 (already locked)
+2025-11-12 21:30:38 | StorageServer | INFO | ====================================
+2025-11-12 21:30:38 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:30:38 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:30:38 | StorageServer | INFO | ====================================
+2025-11-12 21:31:02 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:54804 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:31:02 | StorageServer | INFO | ✓ Lock acquired: write_test.txt sent=0 by alice
+2025-11-12 21:35:50 | StorageServer | INFO | ====================================
+2025-11-12 21:35:50 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:35:50 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:35:50 | StorageServer | INFO | ====================================
+2025-11-12 21:36:09 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:59434 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:36:09 | StorageServer | INFO | ✓ Lock acquired: write_test.txt sent=0 by alice
+2025-11-12 21:40:02 | StorageServer | INFO | ====================================
+2025-11-12 21:40:02 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:40:02 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:40:02 | StorageServer | INFO | ====================================
+2025-11-12 21:40:21 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:55132 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:40:21 | StorageServer | INFO | ✓ Lock acquired: write_test.txt sent=0 by alice
+2025-11-12 21:40:29 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:55132 | user=N/A | {"action":"UPDATE_WORD","filename":"write_test.txt","sentence":0,"word_index":1,"content":"I am a mouse."}
+2025-11-12 21:40:34 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:55132 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:40:34 | StorageServer | INFO | ✓ Lock released: write_test.txt sent=0 by alice
+2025-11-12 21:41:38 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:48538 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:41:38 | StorageServer | INFO | ✓ Lock acquired: write_test.txt sent=0 by alice
+2025-11-12 21:42:24 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:40784 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:42:24 | StorageServer | INFO | ✓ Lock re-acquired: write_test.txt sent=0 by alice (same user)
+2025-11-12 21:42:34 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:40784 | user=N/A | {"action":"UPDATE_WORD","filename":"write_test.txt","sentence":0,"word_index":1,"content":"This is new sentence."}
+2025-11-12 21:42:37 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:40784 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"write_test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:42:37 | StorageServer | INFO | ✓ Lock released: write_test.txt sent=0 by alice
+2025-11-12 21:43:40 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:50916 | user=alice | {"action":"LOCK_SENTENCE","filename":"write_test.txt","sentence":1,"username":"alice"}
+2025-11-12 21:43:40 | StorageServer | INFO | ✓ Lock acquired: write_test.txt sent=1 by alice
+2025-11-12 21:47:46 | StorageServer | INFO | ====================================
+2025-11-12 21:47:46 | StorageServer | INFO | StorageServer starting...
+2025-11-12 21:47:46 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 21:47:46 | StorageServer | INFO | ====================================
+2025-11-12 21:47:59 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:38674 | user=N/A | {"action":"CREATE_FILE","filename":"test.txt"}
+2025-11-12 21:47:59 | StorageServer | INFO | ✓ File created: test.txt
+2025-11-12 21:48:37 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:52436 | user=alice | {"action":"LOCK_SENTENCE","filename":"test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:48:37 | StorageServer | INFO | ✓ Lock acquired: test.txt sent=0 by alice
+2025-11-12 21:48:42 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:52436 | user=N/A | {"action":"UPDATE_WORD","filename":"test.txt","sentence":0,"word_index":0,"content":"Hello"}
+2025-11-12 21:48:46 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:52436 | user=N/A | {"action":"UPDATE_WORD","filename":"test.txt","sentence":0,"word_index":1,"content":"World"}
+2025-11-12 21:48:50 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:52436 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:48:50 | StorageServer | INFO | ✓ Lock released: test.txt sent=0 by alice
+2025-11-12 21:48:59 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:43030 | user=N/A | {"action":"READ","filename":"test.txt"}
+2025-11-12 21:48:59 | StorageServer | INFO | File read: test.txt (11 chars)
+2025-11-12 21:53:32 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:39992 | user=alice | {"action":"LOCK_SENTENCE","filename":"test.txt","sentence":1,"username":"alice"}
+2025-11-12 21:53:32 | StorageServer | INFO | ✓ Lock acquired: test.txt sent=1 by alice
+2025-11-12 21:54:01 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:45110 | user=N/A | {"action":"READ","filename":"test.txt"}
+2025-11-12 21:54:01 | StorageServer | INFO | File read: test.txt (11 chars)
+2025-11-12 21:54:43 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:45402 | user=alice | {"action":"LOCK_SENTENCE","filename":"test.txt","sentence":0,"username":"alice"}
+2025-11-12 21:54:43 | StorageServer | INFO | ✓ Lock acquired: test.txt sent=0 by alice
+2025-11-12 22:00:41 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:60684 | user=N/A | {"action":"CREATE_FILE","filename":"tf.txt"}
+2025-11-12 22:00:41 | StorageServer | INFO | ✓ File created: tf.txt
+2025-11-12 22:01:09 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:33600 | user=alice | {"action":"LOCK_SENTENCE","filename":"tf.txt","sentence":0,"username":"alice"}
+2025-11-12 22:01:09 | StorageServer | INFO | ✓ Lock acquired: tf.txt sent=0 by alice
+2025-11-12 22:10:29 | StorageServer | INFO | ====================================
+2025-11-12 22:10:29 | StorageServer | INFO | StorageServer starting...
+2025-11-12 22:10:29 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-12 22:10:29 | StorageServer | INFO | ====================================
+2025-11-12 22:10:47 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:58586 | user=alice | {"action":"LOCK_SENTENCE","filename":"tf.txt","sentence":0,"username":"alice"}
+2025-11-12 22:10:47 | StorageServer | INFO | ✓ Lock acquired: tf.txt sent=0 by alice
+2025-11-12 22:10:52 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:58586 | user=N/A | {"action":"UPDATE_WORD","filename":"tf.txt","sentence":0,"word_index":1,"content":"I am just a mouse."}
+2025-11-12 22:10:56 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:58586 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"tf.txt","sentence":0,"username":"alice"}
+2025-11-12 22:10:56 | StorageServer | INFO | ✓ Lock released: tf.txt sent=0 by alice
+2025-11-12 22:13:47 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:60386 | user=N/A | {"action":"CREATE_FILE","filename":"t1.txt"}
+2025-11-12 22:13:47 | StorageServer | INFO | ✓ File created: t1.txt
+2025-11-12 22:13:59 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:55400 | user=alice | {"action":"LOCK_SENTENCE","filename":"t1.txt","sentence":0,"username":"alice"}
+2025-11-12 22:13:59 | StorageServer | INFO | ✓ Lock acquired: t1.txt sent=0 by alice
+2025-11-12 22:14:06 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:55400 | user=N/A | {"action":"UPDATE_WORD","filename":"t1.txt","sentence":0,"word_index":0,"content":"hello"}
+2025-11-12 22:14:09 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:55400 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t1.txt","sentence":0,"username":"alice"}
+2025-11-12 22:14:09 | StorageServer | INFO | ✓ Lock released: t1.txt sent=0 by alice
+2025-11-12 22:14:15 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:39394 | user=N/A | {"action":"READ","filename":"t1.txt"}
+2025-11-12 22:14:15 | StorageServer | INFO | File read: t1.txt (5 chars)
+2025-11-12 22:14:23 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:51440 | user=N/A | {"action":"CREATE_FILE","filename":"t2.txt"}
+2025-11-12 22:14:23 | StorageServer | INFO | ✓ File created: t2.txt
+2025-11-12 22:14:29 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:58168 | user=alice | {"action":"LOCK_SENTENCE","filename":"t2.txt","sentence":0,"username":"alice"}
+2025-11-12 22:14:29 | StorageServer | INFO | ✓ Lock acquired: t2.txt sent=0 by alice
+2025-11-12 22:14:34 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:58168 | user=N/A | {"action":"UPDATE_WORD","filename":"t2.txt","sentence":0,"word_index":0,"content":"Hello"}
+2025-11-12 22:14:37 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:58168 | user=N/A | {"action":"UPDATE_WORD","filename":"t2.txt","sentence":0,"word_index":1,"content":"World"}
+2025-11-12 22:14:42 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:58168 | user=N/A | {"action":"UPDATE_WORD","filename":"t2.txt","sentence":0,"word_index":2,"content":"this"}
+2025-11-12 22:14:45 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:58168 | user=N/A | {"action":"UPDATE_WORD","filename":"t2.txt","sentence":0,"word_index":3,"content":"is"}
+2025-11-12 22:14:49 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:58168 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t2.txt","sentence":0,"username":"alice"}
+2025-11-12 22:14:49 | StorageServer | INFO | ✓ Lock released: t2.txt sent=0 by alice
+2025-11-12 22:14:56 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:39408 | user=N/A | {"action":"READ","filename":"t2.txt"}
+2025-11-12 22:14:56 | StorageServer | INFO | File read: t2.txt (19 chars)
+2025-11-12 22:15:13 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:59068 | user=N/A | {"action":"CREATE_FILE","filename":"t3.txt"}
+2025-11-12 22:15:13 | StorageServer | INFO | ✓ File created: t3.txt
+2025-11-12 22:15:21 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:41920 | user=alice | {"action":"LOCK_SENTENCE","filename":"t3.txt","sentence":0,"username":"alice"}
+2025-11-12 22:15:21 | StorageServer | INFO | ✓ Lock acquired: t3.txt sent=0 by alice
+2025-11-12 22:15:24 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:41920 | user=N/A | {"action":"UPDATE_WORD","filename":"t3.txt","sentence":0,"word_index":0,"content":"Hello"}
+2025-11-12 22:15:27 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:41920 | user=N/A | {"action":"UPDATE_WORD","filename":"t3.txt","sentence":0,"word_index":1,"content":"World."}
+2025-11-12 22:15:31 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:41920 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t3.txt","sentence":0,"username":"alice"}
+2025-11-12 22:15:31 | StorageServer | INFO | ✓ Lock released: t3.txt sent=0 by alice
+2025-11-12 22:15:35 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:50132 | user=N/A | {"action":"READ","filename":"t3.txt"}
+2025-11-12 22:15:35 | StorageServer | INFO | File read: t3.txt (12 chars)
+2025-11-12 22:15:58 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:55366 | user=N/A | {"action":"CREATE_FILE","filename":"t5.txt"}
+2025-11-12 22:15:58 | StorageServer | INFO | ✓ File created: t5.txt
+2025-11-12 22:16:08 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:44830 | user=alice | {"action":"LOCK_SENTENCE","filename":"t5.txt","sentence":0,"username":"alice"}
+2025-11-12 22:16:08 | StorageServer | INFO | ✓ Lock acquired: t5.txt sent=0 by alice
+2025-11-12 22:16:15 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:44830 | user=N/A | {"action":"UPDATE_WORD","filename":"t5.txt","sentence":0,"word_index":0,"content":"Original"}
+2025-11-12 22:16:17 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:44830 | user=N/A | {"action":"UPDATE_WORD","filename":"t5.txt","sentence":0,"word_index":1,"content":"text"}
+2025-11-12 22:16:20 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:44830 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t5.txt","sentence":0,"username":"alice"}
+2025-11-12 22:16:20 | StorageServer | INFO | ✓ Lock released: t5.txt sent=0 by alice
+2025-11-12 22:16:26 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:44606 | user=N/A | {"action":"READ","filename":"t5.txt"}
+2025-11-12 22:16:26 | StorageServer | INFO | File read: t5.txt (13 chars)
+2025-11-12 22:16:38 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:36792 | user=alice | {"action":"LOCK_SENTENCE","filename":"t5.txt","sentence":0,"username":"alice"}
+2025-11-12 22:16:38 | StorageServer | INFO | ✓ Lock acquired: t5.txt sent=0 by alice
+2025-11-12 22:16:42 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:36792 | user=N/A | {"action":"UPDATE_WORD","filename":"t5.txt","sentence":0,"word_index":0,"content":"Modified"}
+2025-11-12 22:16:44 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:36792 | user=N/A | {"action":"UPDATE_WORD","filename":"t5.txt","sentence":0,"word_index":1,"content":"text"}
+2025-11-12 22:16:47 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:36792 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t5.txt","sentence":0,"username":"alice"}
+2025-11-12 22:16:47 | StorageServer | INFO | ✓ Lock released: t5.txt sent=0 by alice
+2025-11-12 22:16:53 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:47506 | user=N/A | {"action":"READ","filename":"t5.txt"}
+2025-11-12 22:16:53 | StorageServer | INFO | File read: t5.txt (13 chars)
+2025-11-12 22:17:48 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:56298 | user=N/A | {"action":"CREATE_FILE","filename":"t6.txt"}
+2025-11-12 22:17:48 | StorageServer | INFO | ✓ File created: t6.txt
+2025-11-12 22:18:02 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:34740 | user=alice | {"action":"LOCK_SENTENCE","filename":"t6.txt","sentence":0,"username":"alice"}
+2025-11-12 22:18:02 | StorageServer | INFO | ✓ Lock acquired: t6.txt sent=0 by alice
+2025-11-12 22:18:05 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:34740 | user=N/A | {"action":"UPDATE_WORD","filename":"t6.txt","sentence":0,"word_index":0,"content":"First"}
+2025-11-12 22:18:10 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:34740 | user=N/A | {"action":"UPDATE_WORD","filename":"t6.txt","sentence":0,"word_index":1,"content":"Sentence."}
+2025-11-12 22:18:15 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:34740 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t6.txt","sentence":0,"username":"alice"}
+2025-11-12 22:18:15 | StorageServer | INFO | ✓ Lock released: t6.txt sent=0 by alice
+2025-11-12 22:18:23 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:57882 | user=alice | {"action":"LOCK_SENTENCE","filename":"t6.txt","sentence":1,"username":"alice"}
+2025-11-12 22:18:23 | StorageServer | INFO | ✓ Lock acquired: t6.txt sent=1 by alice
+2025-11-12 22:18:27 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:57882 | user=N/A | {"action":"UPDATE_WORD","filename":"t6.txt","sentence":1,"word_index":0,"content":"Second"}
+2025-11-12 22:18:31 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:57882 | user=N/A | {"action":"UPDATE_WORD","filename":"t6.txt","sentence":1,"word_index":1,"content":"Sentence."}
+2025-11-12 22:18:34 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:57882 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"t6.txt","sentence":1,"username":"alice"}
+2025-11-12 22:18:34 | StorageServer | INFO | ✓ Lock released: t6.txt sent=1 by alice
+2025-11-12 22:18:40 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:44840 | user=N/A | {"action":"READ","filename":"t6.txt"}
+2025-11-12 22:18:40 | StorageServer | INFO | File read: t6.txt (31 chars)
+2025-11-12 22:20:02 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:44052 | user=N/A | {"action":"CREATE_FILE","filename":"c1.txt"}
+2025-11-12 22:20:02 | StorageServer | INFO | ✓ File created: c1.txt
+2025-11-12 22:20:09 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:41604 | user=alice | {"action":"LOCK_SENTENCE","filename":"c1.txt","sentence":0,"username":"alice"}
+2025-11-12 22:20:09 | StorageServer | INFO | ✓ Lock acquired: c1.txt sent=0 by alice
+2025-11-12 22:20:17 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:41604 | user=N/A | {"action":"UPDATE_WORD","filename":"c1.txt","sentence":0,"word_index":0,"content":"First"}
+2025-11-12 22:20:23 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:41604 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"c1.txt","sentence":0,"username":"alice"}
+2025-11-12 22:20:23 | StorageServer | INFO | ✓ Lock released: c1.txt sent=0 by alice

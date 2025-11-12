@@ -1,0 +1,142 @@
+════════════════════════════════════════════════════════════════
+   📋 DOCS++ MANUAL TESTING - QUICK REFERENCE
+════════════════════════════════════════════════════════════════
+
+🔴 YOUR NAMESERVER IS CURRENTLY RUNNING!
+   Keep Terminal 1 open - it's showing connection logs.
+
+════════════════════════════════════════════════════════════════
+   STEP 1: Open TWO more terminals
+════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────┐
+│ TERMINAL 1 (Current - ALREADY RUNNING!)                     │
+│                                                              │
+│ $ ./bin/nameserver 8000                                     │
+│   Name Server starting...                                   │
+│   Listening on 0.0.0.0:8000                                │
+│   ✅ KEEP THIS RUNNING!                                     │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ TERMINAL 2 (NEW - Open now!)                               │
+│                                                              │
+│ $ cd /home/aishani-sood/Desktop/Monsoon25/OSN/C_Proj/      │
+│       course-project-the-context-switchers                  │
+│ $ ./bin/storageserver store1 0.0.0.0 9000 127.0.0.1 8000   │
+│                                                              │
+│   Storage server starting...                                │
+│   Listening on 0.0.0.0:9000                                │
+│   Registered storage: store1                                │
+│   ✅ KEEP THIS RUNNING TOO!                                 │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ TERMINAL 3 (NEW - Open now!)                               │
+│                                                              │
+│ $ cd /home/aishani-sood/Desktop/Monsoon25/OSN/C_Proj/      │
+│       course-project-the-context-switchers                  │
+│                                                              │
+│ # Now run client commands here!                            │
+│ $ ./bin/client alice CREATE test.txt                       │
+│ $ ./bin/client alice WRITE test.txt 0                      │
+│ $ ./bin/client alice READ test.txt                         │
+└─────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════
+   QUICK TEST COMMANDS (Run in Terminal 3)
+════════════════════════════════════════════════════════════════
+
+Test 1: Create and Write a File
+───────────────────────────────
+./bin/client alice CREATE myfile.txt
+./bin/client alice WRITE myfile.txt 0
+    Type: 0 Hello
+    Type: 1 world.
+    Type: ETIRW
+./bin/client alice READ myfile.txt
+✅ You should see "Hello world."
+
+Test 2: Access Control (Permission Denied)
+──────────────────────────────────────────
+./bin/client alice CREATE secret.txt
+./bin/client bob READ secret.txt
+❌ Error: "no read access" (code 103)
+
+./bin/client alice ADDACCESS secret.txt bob -R
+./bin/client bob READ secret.txt
+✅ Now bob can read!
+
+Test 3: View Files
+──────────────────
+./bin/client alice VIEW          # Your files
+./bin/client alice VIEW -a       # All files
+./bin/client alice VIEW -al      # All files with details
+
+Test 4: File Info
+─────────────────
+./bin/client alice INFO myfile.txt
+✅ Shows owner, permissions, timestamps, word count
+
+Test 5: Delete File
+───────────────────
+./bin/client alice CREATE temp.txt
+./bin/client alice DELETE temp.txt
+✅ File removed
+
+════════════════════════════════════════════════════════════════
+   VERIFY SYSTEM REQUIREMENTS
+════════════════════════════════════════════════════════════════
+
+Open a 4th terminal to check (or after testing):
+
+1️⃣ Data Persistence:
+   $ ls data/                    # See stored files
+   $ cat metadata.json           # See metadata
+   
+2️⃣ Access Control:
+   $ cat metadata.json | python3 -m json.tool | grep -A 5 "access"
+   
+3️⃣ Logging:
+   $ tail -30 nameserver.log     # See request/response logs
+   $ tail -30 storageserver.log
+   
+4️⃣ Error Handling:
+   $ grep "error_code" nameserver.log | head -10
+   
+5️⃣ Efficient Search:
+   # File lookups are instant (O(1) HashMap)
+   $ time ./bin/client alice INFO myfile.txt
+
+════════════════════════════════════════════════════════════════
+   STOP SERVERS
+════════════════════════════════════════════════════════════════
+
+In Terminal 1 & 2: Press Ctrl+C
+
+Or use:
+$ killall nameserver storageserver
+
+════════════════════════════════════════════════════════════════
+   TROUBLESHOOTING
+════════════════════════════════════════════════════════════════
+
+❌ "Address already in use"
+   $ killall nameserver storageserver
+   $ lsof -i :8000
+   $ kill <PID>
+
+❌ "Connection refused"
+   Make sure nameserver (Terminal 1) started first!
+
+❌ Command not found
+   $ make clean && make
+   $ ls -la bin/
+
+════════════════════════════════════════════════════════════════
+
+📖 For detailed testing: See MANUAL_TESTING_GUIDE.md
+
+🎯 Your nameserver is RUNNING - open 2 more terminals now! 🚀
+
+════════════════════════════════════════════════════════════════
