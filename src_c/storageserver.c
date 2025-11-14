@@ -609,6 +609,198 @@ void handle_stream(StorageServer* ss, cJSON* request, int client_sock) {
     log_event(ss->logger, msg);
 }
 
+// Handle CHECKPOINT
+void handle_checkpoint(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* tag_json = cJSON_GetObjectItem(request, "checkpoint_tag");
+    
+    if (!filename_json || !tag_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    const char* tag = tag_json->valuestring;
+    
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
+    // Read current content
+    char* content = read_file_content(filepath);
+    if (!content) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot read file");
+        cJSON_AddNumberToObject(response, "error_code", FILE_READ_ERROR);
+        return;
+    }
+    
+    // Create checkpoint directory if it doesn't exist
+    char checkpoint_dir[512];
+    snprintf(checkpoint_dir, sizeof(checkpoint_dir), "checkpoints/%s", filename);
+    mkdir("checkpoints", 0755);
+    mkdir(checkpoint_dir, 0755);
+    
+    // Save checkpoint
+    char checkpoint_path[512];
+    snprintf(checkpoint_path, sizeof(checkpoint_path), "checkpoints/%s/%s", filename, tag);
+    
+    if (write_file_content(checkpoint_path, content) < 0) {
+        free(content);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot write checkpoint");
+        cJSON_AddNumberToObject(response, "error_code", FILE_WRITE_ERROR);
+        return;
+    }
+    
+    free(content);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ Checkpoint created: %s [%s]", filename, tag);
+    log_event(ss->logger, msg);
+}
+
+// Handle VIEWCHECKPOINT
+void handle_viewcheckpoint(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* tag_json = cJSON_GetObjectItem(request, "checkpoint_tag");
+    
+    if (!filename_json || !tag_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    const char* tag = tag_json->valuestring;
+    
+    // Read checkpoint
+    char checkpoint_path[512];
+    snprintf(checkpoint_path, sizeof(checkpoint_path), "checkpoints/%s/%s", filename, tag);
+    
+    char* content = read_file_content(checkpoint_path);
+    if (!content) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "checkpoint not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddStringToObject(response, "content", content);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    free(content);
+    
+    char msg[256];
+    sprintf(msg, "✓ Viewed checkpoint: %s [%s]", filename, tag);
+    log_event(ss->logger, msg);
+}
+
+// Handle REVERT
+void handle_revert(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* tag_json = cJSON_GetObjectItem(request, "checkpoint_tag");
+    
+    if (!filename_json || !tag_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    const char* tag = tag_json->valuestring;
+    
+    // Read checkpoint
+    char checkpoint_path[512];
+    snprintf(checkpoint_path, sizeof(checkpoint_path), "checkpoints/%s/%s", filename, tag);
+    
+    char* content = read_file_content(checkpoint_path);
+    if (!content) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "checkpoint not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Save current content to undo stack
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    char* current_content = read_file_content(filepath);
+    
+    if (current_content) {
+        pthread_mutex_lock(&ss->lock);
+        UndoNode* node = (UndoNode*)malloc(sizeof(UndoNode));
+        node->content = current_content;
+        node->next = (UndoNode*)hashmap_get(ss->undo_stack, filename);
+        hashmap_put(ss->undo_stack, filename, node);
+        pthread_mutex_unlock(&ss->lock);
+    }
+    
+    // Restore checkpoint content
+    if (write_file_content(filepath, content) < 0) {
+        free(content);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot restore checkpoint");
+        cJSON_AddNumberToObject(response, "error_code", FILE_WRITE_ERROR);
+        return;
+    }
+    
+    free(content);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ Reverted to checkpoint: %s [%s]", filename, tag);
+    log_event(ss->logger, msg);
+}
+
+// Handle LISTCHECKPOINTS
+void handle_listcheckpoints(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing filename");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    
+    // List checkpoints directory
+    char checkpoint_dir[512];
+    snprintf(checkpoint_dir, sizeof(checkpoint_dir), "checkpoints/%s", filename);
+    
+    cJSON* checkpoints_array = cJSON_CreateArray();
+    
+    DIR* dir = opendir(checkpoint_dir);
+    if (dir) {
+        struct dirent* entry;
+        while ((entry = readdir(dir)) != NULL) {
+            if (entry->d_name[0] != '.') {
+                cJSON_AddItemToArray(checkpoints_array, cJSON_CreateString(entry->d_name));
+            }
+        }
+        closedir(dir);
+    }
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddItemToObject(response, "checkpoints", checkpoints_array);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "✓ Listed checkpoints: %s", filename);
+    log_event(ss->logger, msg);
+}
+
 // Structure for storage server thread arguments
 typedef struct {
     int client_sock;
@@ -685,6 +877,18 @@ void handle_client(StorageServer* ss, int client_sock, struct sockaddr_in client
             cJSON_Delete(response);
             cJSON_Delete(request);
             continue;  // Don't delete response again
+        } else if (strcmp(action, "CHECKPOINT") == 0) {
+            handle_checkpoint(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "VIEWCHECKPOINT") == 0) {
+            handle_viewcheckpoint(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "REVERT") == 0) {
+            handle_revert(ss, request, response);
+            send_json(client_sock, response);
+        } else if (strcmp(action, "LISTCHECKPOINTS") == 0) {
+            handle_listcheckpoints(ss, request, response);
+            send_json(client_sock, response);
         } else {
             cJSON_AddStringToObject(response, "status", "error");
             cJSON_AddStringToObject(response, "reason", "unknown action");

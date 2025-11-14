@@ -1479,3 +1479,76 @@ orageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:41726 | user=N/A | {
 2025-11-12 23:31:53 | StorageServer | INFO | File read: file_exec.txt (20 chars)
 2025-11-12 23:31:53 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:60500 | user=N/A | {"action":"CREATE_FILE","filename":"file_exec_private.txt"}
 2025-11-12 23:31:53 | StorageServer | INFO | ✓ File created: file_exec_private.txt
+2025-11-14 22:02:15 | StorageServer | INFO | ====================================
+2025-11-14 22:02:15 | StorageServer | INFO | StorageServer starting...
+2025-11-14 22:02:15 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-14 22:02:15 | StorageServer | INFO | ====================================
+2025-11-14 22:03:02 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:49702 | user=N/A | {"action":"CREATE_FILE","filename":"demo.txt"}
+2025-11-14 22:03:02 | StorageServer | INFO | ✓ File created: demo.txt
+2025-11-14 22:03:10 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:51510 | user=alice | {"action":"LOCK_SENTENCE","filename":"demo.txt","sentence":0,"username":"alice"}
+2025-11-14 22:03:10 | StorageServer | INFO | ✓ Lock acquired: demo.txt sent=0 by alice
+2025-11-14 22:03:18 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:51510 | user=N/A | {"action":"UPDATE_WORD","filename":"demo.txt","sentence":0,"word_index":0,"content":"Hello World."}
+2025-11-14 22:03:23 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:51510 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"demo.txt","sentence":0,"username":"alice"}
+2025-11-14 22:03:23 | StorageServer | INFO | ✓ Lock released: demo.txt sent=0 by alice
+2025-11-14 22:03:28 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:54730 | user=N/A | {"action":"READ","filename":"demo.txt"}
+2025-11-14 22:03:28 | StorageServer | INFO | File read: demo.txt (12 chars)
+2025-11-14 22:03:41 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:39978 | user=alice | {"action":"LOCK_SENTENCE","filename":"demo.txt","sentence":1,"username":"alice"}
+2025-11-14 22:03:41 | StorageServer | INFO | ✓ Lock acquired: demo.txt sent=1 by alice
+2025-11-14 22:04:25 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:47518 | user=alice | {"action":"LOCK_SENTENCE","filename":"demo.txt","sentence":0,"username":"alice"}
+2025-11-14 22:04:25 | StorageServer | INFO | ✓ Lock acquired: demo.txt sent=0 by alice
+2025-11-14 22:04:34 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:47518 | user=N/A | {"action":"UPDATE_WORD","filename":"demo.txt","sentence":0,"word_index":0,"content":"I am learning OSN."}
+2025-11-14 22:04:36 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:47518 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"demo.txt","sentence":0,"username":"alice"}
+2025-11-14 22:04:36 | StorageServer | INFO | ✓ Lock released: demo.txt sent=0 by alice
+2025-11-14 22:05:37 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:34106 | user=alice | {"action":"LOCK_SENTENCE","filename":"demo.txt","sentence":0,"username":"alice"}
+2025-11-14 22:05:37 | StorageServer | INFO | ✓ Lock acquired: demo.txt sent=0 by alice
+2025-11-14 22:05:47 | StorageServer | INFO | REQUEST | UPDATE_WORD | from 127.0.0.1:34106 | user=N/A | {"action":"UPDATE_WORD","filename":"demo.txt","sentence":0,"word_index":1,"content":"Every thing is good."}
+2025-11-14 22:05:50 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:34106 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"demo.txt","sentence":0,"username":"alice"}
+2025-11-14 22:05:50 | StorageServer | INFO | ✓ Lock released: demo.txt sent=0 by alice
+2025-11-14 22:28:04 | StorageServer | INFO | ====================================
+2025-11-14 22:28:04 | StorageServer | INFO | StorageServer starting...
+2025-11-14 22:28:04 | StorageServer | INFO | Listening on 0.0.0.0:9000
+2025-11-14 22:28:04 | StorageServer | INFO | ====================================
+2025-11-14 22:28:13 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:60202 | user=N/A | {"action":"CREATE_FILE","filename":"file.txt"}
+2025-11-14 22:28:13 | StorageServer | INFO | ✓ File created: file.txt
+2025-11-14 22:38:52 | StorageServer | INFO | ====================================
+2025-11-14 22:38:52 | StorageServer | INFO | StorageServer starting...
+2025-11-14 22:38:52 | StorageServer | INFO | Listening on 127.0.0.1:9001
+2025-11-14 22:38:52 | StorageServer | INFO | ====================================
+2025-11-14 22:39:12 | StorageServer | INFO | ====================================
+2025-11-14 22:39:12 | StorageServer | INFO | StorageServer starting...
+2025-11-14 22:39:12 | StorageServer | INFO | Listening on 127.0.0.1:9001
+2025-11-14 22:39:12 | StorageServer | INFO | ====================================
+2025-11-14 22:48:53 | StorageServer | INFO | ====================================
+2025-11-14 22:48:53 | StorageServer | INFO | StorageServer starting...
+2025-11-14 22:48:53 | StorageServer | INFO | Listening on 127.0.0.1:9001
+2025-11-14 22:48:53 | StorageServer | INFO | ====================================
+2025-11-14 22:49:33 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:33970 | user=N/A | {"action":"CREATE_FILE","filename":"test_checkpoint.txt"}
+2025-11-14 22:49:33 | StorageServer | INFO | ✓ File created: test_checkpoint.txt
+2025-11-14 22:49:47 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:46198 | user=N/A | {"action":"READ","filename":"test_checkpoint.txt"}
+2025-11-14 22:49:47 | StorageServer | INFO | File read: test_checkpoint.txt (0 chars)
+2025-11-14 22:49:58 | StorageServer | INFO | REQUEST | LOCK_SENTENCE | from 127.0.0.1:54342 | user=alice | {"action":"LOCK_SENTENCE","filename":"test_checkpoint.txt","sentence":0,"username":"alice"}
+2025-11-14 22:49:58 | StorageServer | INFO | ✓ Lock acquired: test_checkpoint.txt sent=0 by alice
+2025-11-14 22:49:58 | StorageServer | INFO | REQUEST | UNLOCK_SENTENCE | from 127.0.0.1:54342 | user=alice | {"action":"UNLOCK_SENTENCE","filename":"test_checkpoint.txt","sentence":0,"username":"alice"}
+2025-11-14 22:49:58 | StorageServer | INFO | ✓ Lock released: test_checkpoint.txt sent=0 by alice
+2025-11-14 22:50:16 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:59754 | user=N/A | {"action":"READ","filename":"test_checkpoint.txt"}
+2025-11-14 22:50:16 | StorageServer | INFO | File read: test_checkpoint.txt (52 chars)
+2025-11-14 22:50:29 | StorageServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:56684 | user=N/A | {"action":"CHECKPOINT","filename":"test_checkpoint.txt","checkpoint_tag":"version1"}
+2025-11-14 22:50:29 | StorageServer | INFO | ✓ Checkpoint created: test_checkpoint.txt [version1]
+2025-11-14 22:50:46 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:44194 | user=N/A | {"action":"READ","filename":"test_checkpoint.txt"}
+2025-11-14 22:50:46 | StorageServer | INFO | File read: test_checkpoint.txt (38 chars)
+2025-11-14 22:50:59 | StorageServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:38976 | user=N/A | {"action":"CHECKPOINT","filename":"test_checkpoint.txt","checkpoint_tag":"version2"}
+2025-11-14 22:50:59 | StorageServer | INFO | ✓ Checkpoint created: test_checkpoint.txt [version2]
+2025-11-14 22:51:17 | StorageServer | INFO | REQUEST | VIEWCHECKPOINT | from 127.0.0.1:50886 | user=N/A | {"action":"VIEWCHECKPOINT","filename":"test_checkpoint.txt","checkpoint_tag":"version1"}
+2025-11-14 22:51:17 | StorageServer | INFO | ✓ Viewed checkpoint: test_checkpoint.txt [version1]
+2025-11-14 22:52:19 | StorageServer | INFO | REQUEST | VIEWCHECKPOINT | from 127.0.0.1:38798 | user=N/A | {"action":"VIEWCHECKPOINT","filename":"test_checkpoint.txt","checkpoint_tag":"version1"}
+2025-11-14 22:52:19 | StorageServer | INFO | ✓ Viewed checkpoint: test_checkpoint.txt [version1]
+2025-11-14 22:52:40 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:59872 | user=N/A | {"action":"READ","filename":"test_checkpoint.txt"}
+2025-11-14 22:52:40 | StorageServer | INFO | File read: test_checkpoint.txt (34 chars)
+2025-11-14 22:52:54 | StorageServer | INFO | REQUEST | REVERT | from 127.0.0.1:48248 | user=N/A | {"action":"REVERT","filename":"test_checkpoint.txt","checkpoint_tag":"version1"}
+2025-11-14 22:52:54 | StorageServer | INFO | ✓ Reverted to checkpoint: test_checkpoint.txt [version1]
+2025-11-14 22:53:04 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:58214 | user=N/A | {"action":"READ","filename":"test_checkpoint.txt"}
+2025-11-14 22:53:04 | StorageServer | INFO | File read: test_checkpoint.txt (52 chars)
+2025-11-14 22:53:37 | StorageServer | INFO | REQUEST | UNDO | from 127.0.0.1:58820 | user=N/A | {"action":"UNDO","filename":"test_checkpoint.txt"}
+2025-11-14 22:53:37 | StorageServer | INFO | ✓ Undo performed: test_checkpoint.txt
+2025-11-14 22:53:47 | StorageServer | INFO | REQUEST | READ | from 127.0.0.1:43860 | user=N/A | {"action":"READ","filename":"test_checkpoint.txt"}
+2025-11-14 22:53:47 | StorageServer | INFO | File read: test_checkpoint.txt (34 chars)

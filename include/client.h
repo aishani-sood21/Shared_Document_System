@@ -29,6 +29,13 @@ void handle_list(Client* client);
 void handle_addaccess(Client* client, char* args);
 void handle_remaccess(Client* client, char* args);
 void handle_exec(Client* client, char* filename);
+void handle_createfolder(Client* client, char* foldername);
+void handle_move(Client* client, char* args);
+void handle_viewfolder(Client* client, char* foldername);
+void handle_checkpoint(Client* client, char* args);
+void handle_viewcheckpoint(Client* client, char* args);
+void handle_revert(Client* client, char* args);
+void handle_listcheckpoints(Client* client, char* filename);
 void destroy_client(Client* client);
 
 #endif // CLIENT_H

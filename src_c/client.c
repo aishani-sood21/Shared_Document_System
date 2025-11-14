@@ -804,6 +804,447 @@ void handle_exec(Client* client, char* filename) {
     cJSON_Delete(response);
 }
 
+// Handle CREATEFOLDER
+void handle_createfolder(Client* client, char* foldername) {
+    if (!foldername) {
+        printf("Usage: CREATEFOLDER <foldername>\n");
+        return;
+    }
+    
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        printf("Error: could not connect to nameserver\n");
+        return;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "CREATEFOLDER");
+    cJSON_AddStringToObject(request, "username", client->username);
+    cJSON_AddStringToObject(request, "foldername", foldername);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) {
+        printf("Error: no response from server\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(response, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        printf("Folder created successfully: %s\n", foldername);
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(response, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(response);
+}
+
+// Handle MOVE
+void handle_move(Client* client, char* args) {
+    if (!args) {
+        printf("Usage: MOVE <filename> <foldername>\n");
+        return;
+    }
+    
+    char filename[MAX_FILENAME];
+    char foldername[MAX_FILENAME];
+    
+    if (sscanf(args, "%s %s", filename, foldername) != 2) {
+        printf("Usage: MOVE <filename> <foldername>\n");
+        return;
+    }
+    
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        printf("Error: could not connect to nameserver\n");
+        return;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "MOVE");
+    cJSON_AddStringToObject(request, "username", client->username);
+    cJSON_AddStringToObject(request, "filename", filename);
+    cJSON_AddStringToObject(request, "foldername", foldername);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) {
+        printf("Error: no response from server\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(response, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        printf("File moved successfully: %s -> %s\n", filename, foldername);
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(response, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(response);
+}
+
+// Handle VIEWFOLDER
+void handle_viewfolder(Client* client, char* foldername) {
+    if (!foldername) {
+        printf("Usage: VIEWFOLDER <foldername>\n");
+        return;
+    }
+    
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        printf("Error: could not connect to nameserver\n");
+        return;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "VIEWFOLDER");
+    cJSON_AddStringToObject(request, "username", client->username);
+    cJSON_AddStringToObject(request, "foldername", foldername);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) {
+        printf("Error: no response from server\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(response, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        printf("Contents of folder: %s\n", foldername);
+        printf("======================================\n");
+        
+        // Display subfolders
+        cJSON* subfolders = cJSON_GetObjectItem(response, "subfolders");
+        if (subfolders && cJSON_IsArray(subfolders)) {
+            int subfolder_count = cJSON_GetArraySize(subfolders);
+            if (subfolder_count > 0) {
+                printf("Subfolders:\n");
+                for (int i = 0; i < subfolder_count; i++) {
+                    cJSON* subfolder = cJSON_GetArrayItem(subfolders, i);
+                    cJSON* name = cJSON_GetObjectItem(subfolder, "foldername");
+                    cJSON* owner = cJSON_GetObjectItem(subfolder, "owner");
+                    printf("  [DIR]  %-30s  (owner: %s)\n", 
+                           name->valuestring, owner->valuestring);
+                }
+                printf("\n");
+            }
+        }
+        
+        // Display files
+        cJSON* files = cJSON_GetObjectItem(response, "files");
+        if (files && cJSON_IsArray(files)) {
+            int file_count = cJSON_GetArraySize(files);
+            if (file_count > 0) {
+                printf("Files:\n");
+                for (int i = 0; i < file_count; i++) {
+                    cJSON* file = cJSON_GetArrayItem(files, i);
+                    cJSON* name = cJSON_GetObjectItem(file, "filename");
+                    cJSON* owner = cJSON_GetObjectItem(file, "owner");
+                    cJSON* wc = cJSON_GetObjectItem(file, "word_count");
+                    cJSON* cc = cJSON_GetObjectItem(file, "char_count");
+                    printf("  [FILE] %-30s  %4d bytes  %4d words  (owner: %s)\n", 
+                           name->valuestring, 
+                           cc ? cc->valueint : 0,
+                           wc ? wc->valueint : 0,
+                           owner->valuestring);
+                }
+            } else {
+                printf("No files in this folder\n");
+            }
+        }
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(response, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(response);
+}
+
+// Handle CHECKPOINT
+void handle_checkpoint(Client* client, char* args) {
+    if (!args) {
+        printf("Usage: CHECKPOINT <filename> <checkpoint_tag>\n");
+        return;
+    }
+    
+    char filename[MAX_FILENAME];
+    char tag[MAX_FILENAME];
+    
+    if (sscanf(args, "%s %s", filename, tag) != 2) {
+        printf("Usage: CHECKPOINT <filename> <checkpoint_tag>\n");
+        return;
+    }
+    
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        printf("Error: could not connect to nameserver\n");
+        return;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "CHECKPOINT");
+    cJSON_AddStringToObject(request, "username", client->username);
+    cJSON_AddStringToObject(request, "filename", filename);
+    cJSON_AddStringToObject(request, "checkpoint_tag", tag);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) {
+        printf("Error: no response from server\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(response, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        printf("Checkpoint created successfully: %s [%s]\n", filename, tag);
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(response, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(response);
+}
+
+// Handle VIEWCHECKPOINT
+void handle_viewcheckpoint(Client* client, char* args) {
+    if (!args) {
+        printf("Usage: VIEWCHECKPOINT <filename> <checkpoint_tag>\n");
+        return;
+    }
+    
+    char filename[MAX_FILENAME];
+    char tag[MAX_FILENAME];
+    
+    if (sscanf(args, "%s %s", filename, tag) != 2) {
+        printf("Usage: VIEWCHECKPOINT <filename> <checkpoint_tag>\n");
+        return;
+    }
+    
+    // Get location from nameserver
+    int ns_sock = connect_to_nameserver(client);
+    if (ns_sock < 0) return;
+    
+    cJSON* loc_req = cJSON_CreateObject();
+    cJSON_AddStringToObject(loc_req, "action", "GET_LOCATION");
+    cJSON_AddStringToObject(loc_req, "filename", filename);
+    cJSON_AddStringToObject(loc_req, "username", client->username);
+    
+    send_json(ns_sock, loc_req);
+    cJSON* loc_resp = recv_json(ns_sock);
+    
+    cJSON_Delete(loc_req);
+    close(ns_sock);
+    
+    if (!loc_resp) {
+        printf("Error: no response from nameserver\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(loc_resp, "status");
+    if (!status || strcmp(status->valuestring, "ok") != 0) {
+        cJSON* reason = cJSON_GetObjectItem(loc_resp, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+        cJSON_Delete(loc_resp);
+        return;
+    }
+    
+    cJSON* storage = cJSON_GetObjectItem(loc_resp, "storage");
+    cJSON* host = cJSON_GetObjectItem(storage, "host");
+    cJSON* port = cJSON_GetObjectItem(storage, "port");
+    
+    // Connect to storage
+    int ss_sock = connect_to_storage(host->valuestring, port->valueint);
+    cJSON_Delete(loc_resp);
+    
+    if (ss_sock < 0) return;
+    
+    cJSON* view_req = cJSON_CreateObject();
+    cJSON_AddStringToObject(view_req, "action", "VIEWCHECKPOINT");
+    cJSON_AddStringToObject(view_req, "filename", filename);
+    cJSON_AddStringToObject(view_req, "checkpoint_tag", tag);
+    
+    send_json(ss_sock, view_req);
+    cJSON* view_resp = recv_json(ss_sock);
+    
+    cJSON_Delete(view_req);
+    close(ss_sock);
+    
+    if (!view_resp) {
+        printf("Error: no response from storage\n");
+        return;
+    }
+    
+    status = cJSON_GetObjectItem(view_resp, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        cJSON* content = cJSON_GetObjectItem(view_resp, "content");
+        printf("=== Checkpoint [%s] ===\n", tag);
+        printf("%s\n", content->valuestring);
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(view_resp, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(view_resp);
+}
+
+// Handle REVERT
+void handle_revert(Client* client, char* args) {
+    if (!args) {
+        printf("Usage: REVERT <filename> <checkpoint_tag>\n");
+        return;
+    }
+    
+    char filename[MAX_FILENAME];
+    char tag[MAX_FILENAME];
+    
+    if (sscanf(args, "%s %s", filename, tag) != 2) {
+        printf("Usage: REVERT <filename> <checkpoint_tag>\n");
+        return;
+    }
+    
+    // Get location from nameserver
+    int ns_sock = connect_to_nameserver(client);
+    if (ns_sock < 0) return;
+    
+    cJSON* loc_req = cJSON_CreateObject();
+    cJSON_AddStringToObject(loc_req, "action", "GET_LOCATION");
+    cJSON_AddStringToObject(loc_req, "filename", filename);
+    cJSON_AddStringToObject(loc_req, "username", client->username);
+    
+    send_json(ns_sock, loc_req);
+    cJSON* loc_resp = recv_json(ns_sock);
+    
+    cJSON_Delete(loc_req);
+    close(ns_sock);
+    
+    if (!loc_resp) {
+        printf("Error: no response from nameserver\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(loc_resp, "status");
+    if (!status || strcmp(status->valuestring, "ok") != 0) {
+        cJSON* reason = cJSON_GetObjectItem(loc_resp, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+        cJSON_Delete(loc_resp);
+        return;
+    }
+    
+    cJSON* storage = cJSON_GetObjectItem(loc_resp, "storage");
+    cJSON* host = cJSON_GetObjectItem(storage, "host");
+    cJSON* port = cJSON_GetObjectItem(storage, "port");
+    
+    // Connect to storage
+    int ss_sock = connect_to_storage(host->valuestring, port->valueint);
+    cJSON_Delete(loc_resp);
+    
+    if (ss_sock < 0) return;
+    
+    cJSON* revert_req = cJSON_CreateObject();
+    cJSON_AddStringToObject(revert_req, "action", "REVERT");
+    cJSON_AddStringToObject(revert_req, "filename", filename);
+    cJSON_AddStringToObject(revert_req, "checkpoint_tag", tag);
+    
+    send_json(ss_sock, revert_req);
+    cJSON* revert_resp = recv_json(ss_sock);
+    
+    cJSON_Delete(revert_req);
+    close(ss_sock);
+    
+    if (!revert_resp) {
+        printf("Error: no response from storage\n");
+        return;
+    }
+    
+    status = cJSON_GetObjectItem(revert_resp, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        printf("File reverted to checkpoint [%s] successfully\n", tag);
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(revert_resp, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(revert_resp);
+}
+
+// Handle LISTCHECKPOINTS
+void handle_listcheckpoints(Client* client, char* filename) {
+    if (!filename) {
+        printf("Usage: LISTCHECKPOINTS <filename>\n");
+        return;
+    }
+    
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        printf("Error: could not connect to nameserver\n");
+        return;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "LISTCHECKPOINTS");
+    cJSON_AddStringToObject(request, "username", client->username);
+    cJSON_AddStringToObject(request, "filename", filename);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) {
+        printf("Error: no response from server\n");
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(response, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        cJSON* checkpoints = cJSON_GetObjectItem(response, "checkpoints");
+        if (checkpoints && cJSON_IsArray(checkpoints)) {
+            int count = cJSON_GetArraySize(checkpoints);
+            if (count == 0) {
+                printf("No checkpoints found for %s\n", filename);
+            } else {
+                printf("Checkpoints for %s:\n", filename);
+                printf("======================================\n");
+                for (int i = 0; i < count; i++) {
+                    cJSON* checkpoint = cJSON_GetArrayItem(checkpoints, i);
+                    cJSON* tag = cJSON_GetObjectItem(checkpoint, "tag");
+                    cJSON* timestamp = cJSON_GetObjectItem(checkpoint, "timestamp");
+                    
+                    time_t t = (time_t)timestamp->valuedouble;
+                    char time_str[64];
+                    strftime(time_str, sizeof(time_str), "%Y-%m-%d %H:%M:%S", localtime(&t));
+                    
+                    printf("  [%s]  %s\n", tag->valuestring, time_str);
+                }
+            }
+        }
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(response, "reason");
+        printf("Error: %s\n", reason ? reason->valuestring : "unknown");
+    }
+    
+    cJSON_Delete(response);
+}
+
 // Run client
 void run_client(Client* client) {
     printf("Docs++ Client - User: %s\n", client->username);
@@ -855,6 +1296,13 @@ void run_client(Client* client) {
             printf("  ADDACCESS -R/-W <filename> <username>\n");
             printf("  REMACCESS <filename> <username>\n");
             printf("  EXEC <filename>\n");
+            printf("  CREATEFOLDER <foldername>\n");
+            printf("  MOVE <filename> <foldername>\n");
+            printf("  VIEWFOLDER <foldername>\n");
+            printf("  CHECKPOINT <filename> <checkpoint_tag>\n");
+            printf("  VIEWCHECKPOINT <filename> <checkpoint_tag>\n");
+            printf("  REVERT <filename> <checkpoint_tag>\n");
+            printf("  LISTCHECKPOINTS <filename>\n");
             printf("  EXIT/QUIT\n");
         } else if (strcasecmp(cmd, "VIEW") == 0) {
             handle_view(client, args);
@@ -880,6 +1328,20 @@ void run_client(Client* client) {
             handle_remaccess(client, args);
         } else if (strcasecmp(cmd, "EXEC") == 0) {
             handle_exec(client, args);
+        } else if (strcasecmp(cmd, "CREATEFOLDER") == 0) {
+            handle_createfolder(client, args);
+        } else if (strcasecmp(cmd, "MOVE") == 0) {
+            handle_move(client, args);
+        } else if (strcasecmp(cmd, "VIEWFOLDER") == 0) {
+            handle_viewfolder(client, args);
+        } else if (strcasecmp(cmd, "CHECKPOINT") == 0) {
+            handle_checkpoint(client, args);
+        } else if (strcasecmp(cmd, "VIEWCHECKPOINT") == 0) {
+            handle_viewcheckpoint(client, args);
+        } else if (strcasecmp(cmd, "REVERT") == 0) {
+            handle_revert(client, args);
+        } else if (strcasecmp(cmd, "LISTCHECKPOINTS") == 0) {
+            handle_listcheckpoints(client, args);
         } else {
             printf("Unknown command: %s\n", cmd);
         }

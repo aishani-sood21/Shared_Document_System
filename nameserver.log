@@ -1981,3 +1981,269 @@
 2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | GET_FILE_FOR_EXEC | status=error | code=102 | to 127.0.0.1
 2025-11-12 23:31:53 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:42170 | user=unknown | {"action":"LIST_USERS"}
 2025-11-12 23:31:53 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:01:14 | NameServer | INFO | ====================================
+2025-11-14 22:01:14 | NameServer | INFO | NameServer starting...
+2025-11-14 22:01:14 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:01:14 | NameServer | INFO | ====================================
+2025-11-14 22:01:14 | NameServer | INFO | Loaded 10 files into index
+2025-11-14 22:01:28 | NameServer | INFO | ====================================
+2025-11-14 22:01:28 | NameServer | INFO | NameServer starting...
+2025-11-14 22:01:28 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:01:28 | NameServer | INFO | ====================================
+2025-11-14 22:01:28 | NameServer | INFO | Loaded 10 files into index
+2025-11-14 22:02:02 | NameServer | INFO | ====================================
+2025-11-14 22:02:02 | NameServer | INFO | NameServer starting...
+2025-11-14 22:02:02 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:02:02 | NameServer | INFO | ====================================
+2025-11-14 22:02:02 | NameServer | INFO | Loaded 10 files into index
+2025-11-14 22:02:15 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:58684 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-14 22:02:15 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-14 22:02:15 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:03:02 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:47474 | user=alice | {"action":"CREATE","username":"alice","filename":"demo.txt"}
+2025-11-14 22:03:02 | NameServer | INFO | ✓ File created: demo.txt by alice
+2025-11-14 22:03:02 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:03:10 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:56776 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"demo.txt","username":"alice"}
+2025-11-14 22:03:10 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:03:23 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:48814 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"demo.txt","word_count":2,"char_count":12}
+2025-11-14 22:03:23 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:03:28 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:37312 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:03:28 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:03:28 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:03:41 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:53410 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"demo.txt","username":"alice"}
+2025-11-14 22:03:41 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:04:25 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:58572 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"demo.txt","username":"alice"}
+2025-11-14 22:04:25 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:04:36 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:40526 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"demo.txt","word_count":4,"char_count":18}
+2025-11-14 22:04:36 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:05:37 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:59644 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"demo.txt","username":"alice"}
+2025-11-14 22:05:37 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:05:50 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:36842 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"demo.txt","word_count":4,"char_count":21}
+2025-11-14 22:05:50 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:04 | NameServer | INFO | ====================================
+2025-11-14 22:23:04 | NameServer | INFO | NameServer starting...
+2025-11-14 22:23:04 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:23:04 | NameServer | INFO | ====================================
+2025-11-14 22:23:04 | NameServer | INFO | Loaded 11 files into index
+2025-11-14 22:23:29 | NameServer | INFO | REQUEST | CREATEFOLDER | from 127.0.0.1:41672 | user=alice | {"action":"CREATEFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:23:29 | NameServer | INFO | Folder created: /projects by alice
+2025-11-14 22:23:29 | NameServer | INFO | RESPONSE | CREATEFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:29 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:41688 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:23:29 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:29 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:41702 | user=alice | {"action":"CREATE","username":"alice","filename":"test_file.txt"}
+2025-11-14 22:23:29 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:23:29 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:41704 | user=alice | {"action":"MOVE","username":"alice","filename":"test_file.txt","foldername":"/projects"}
+2025-11-14 22:23:29 | NameServer | INFO | RESPONSE | MOVE | status=error | code=201 | to 127.0.0.1
+2025-11-14 22:23:29 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:41706 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:23:29 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:29 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:41720 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:23:29 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:56 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:45442 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/projects"}
+2025-11-14 22:23:56 | NameServer | INFO | File moved: demo.txt to /projects by alice
+2025-11-14 22:23:56 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:56 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:45454 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:23:56 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:23:56 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:45470 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:23:56 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:26:43 | NameServer | INFO | REQUEST | CREATEFOLDER | from 127.0.0.1:44752 | user=alice | {"action":"CREATEFOLDER","username":"alice","foldername":"assignments"}
+2025-11-14 22:26:43 | NameServer | INFO | Folder created: assignments by alice
+2025-11-14 22:26:43 | NameServer | INFO | RESPONSE | CREATEFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:27:13 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:50730 | user=alice | {"action":"MOVE","username":"alice","filename":"test1.txt","foldername":"assignments"}
+2025-11-14 22:27:13 | NameServer | INFO | RESPONSE | MOVE | status=error | code=102 | to 127.0.0.1
+2025-11-14 22:27:30 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:33146 | user=alice | {"action":"MOVE","username":"alice","filename":"fileA.txt","foldername":"assignments"}
+2025-11-14 22:27:30 | NameServer | INFO | RESPONSE | MOVE | status=error | code=102 | to 127.0.0.1
+2025-11-14 22:27:51 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:56976 | user=alice | {"action":"CREATE","username":"alice","filename":"file.txt"}
+2025-11-14 22:27:51 | NameServer | INFO | RESPONSE | CREATE | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:28:04 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:49312 | user=unknown | {"action":"REGISTER_STORAGE","host":"0.0.0.0","port":9000}
+2025-11-14 22:28:04 | NameServer | INFO | Storage server registered: store1 at 0.0.0.0:9000
+2025-11-14 22:28:04 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:28:13 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:45668 | user=alice | {"action":"CREATE","username":"alice","filename":"file.txt"}
+2025-11-14 22:28:13 | NameServer | INFO | ✓ File created: file.txt by alice
+2025-11-14 22:28:13 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:28:27 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:36112 | user=alice | {"action":"MOVE","username":"alice","filename":"file.txt","foldername":"assignments"}
+2025-11-14 22:28:27 | NameServer | INFO | File moved: file.txt to assignments by alice
+2025-11-14 22:28:27 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:28:37 | NameServer | INFO | REQUEST | LIST_USERS | from 127.0.0.1:33046 | user=unknown | {"action":"LIST_USERS"}
+2025-11-14 22:28:37 | NameServer | INFO | RESPONSE | LIST_USERS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:29:38 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:55156 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"assignments"}
+2025-11-14 22:29:38 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:36:29 | NameServer | INFO | ====================================
+2025-11-14 22:36:29 | NameServer | INFO | NameServer starting...
+2025-11-14 22:36:29 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:36:29 | NameServer | INFO | ====================================
+2025-11-14 22:36:29 | NameServer | INFO | Loaded 12 files into index
+2025-11-14 22:36:29 | NameServer | INFO | Loaded 2 folders into index
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:37646 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:36:52 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:37654 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"demo.txt","checkpoint_tag":"v1"}
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | CHECKPOINT | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:37656 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"demo.txt","username":"alice"}
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:37668 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:36:52 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:37684 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:37694 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:36:52 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:36:52 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:37702 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:36:52 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:36:52 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:37:26 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:34576 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:37:26 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:37:26 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:37:54 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:42630 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:37:54 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:37:54 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:37:54 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:42640 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"demo.txt","checkpoint_tag":"v1"}
+2025-11-14 22:37:54 | NameServer | INFO | RESPONSE | CHECKPOINT | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:37:54 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:42648 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:37:54 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:37:54 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:42650 | user=alice | {"action":"GET_LOCATION","filename":"demo.txt","username":"alice"}
+2025-11-14 22:37:54 | NameServer | INFO | ✓ Location provided: demo.txt -> store1
+2025-11-14 22:37:54 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:06 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:57268 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:38:06 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:06 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:57278 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/"}
+2025-11-14 22:38:06 | NameServer | INFO | File moved: demo.txt to / by alice
+2025-11-14 22:38:06 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:06 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:57292 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:38:06 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:06 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:57308 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:38:06 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:17 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:43234 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:38:17 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:17 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:43244 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/"}
+2025-11-14 22:38:17 | NameServer | INFO | File moved: demo.txt to / by alice
+2025-11-14 22:38:17 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:17 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:43250 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:38:17 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:17 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:43266 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:38:17 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:51 | NameServer | INFO | ====================================
+2025-11-14 22:38:51 | NameServer | INFO | NameServer starting...
+2025-11-14 22:38:51 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:38:51 | NameServer | INFO | ====================================
+2025-11-14 22:38:51 | NameServer | INFO | Loaded 12 files into index
+2025-11-14 22:38:51 | NameServer | INFO | Loaded 2 folders into index
+2025-11-14 22:38:52 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:51780 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9001}
+2025-11-14 22:38:52 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9001
+2025-11-14 22:38:52 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | CREATEFOLDER | from 127.0.0.1:51782 | user=alice | {"action":"CREATEFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | CREATEFOLDER | status=error | code=200 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | CREATEFOLDER | from 127.0.0.1:51788 | user=alice | {"action":"CREATEFOLDER","username":"alice","foldername":"/projects/docs"}
+2025-11-14 22:38:54 | NameServer | INFO | Folder created: /projects/docs by alice
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | CREATEFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:51792 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:51804 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/projects"}
+2025-11-14 22:38:54 | NameServer | INFO | File moved: demo.txt to /projects by alice
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:51814 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:51828 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:51836 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"demo.txt","checkpoint_tag":"v1"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | CHECKPOINT | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:51842 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:51858 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"demo.txt","checkpoint_tag":"v2"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | CHECKPOINT | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:51870 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:51884 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/"}
+2025-11-14 22:38:54 | NameServer | INFO | File moved: demo.txt to / by alice
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:51900 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:38:54 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:51912 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:38:54 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:11 | NameServer | INFO | ====================================
+2025-11-14 22:39:11 | NameServer | INFO | NameServer starting...
+2025-11-14 22:39:11 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:39:11 | NameServer | INFO | ====================================
+2025-11-14 22:39:11 | NameServer | INFO | Loaded 12 files into index
+2025-11-14 22:39:11 | NameServer | INFO | Loaded 3 folders into index
+2025-11-14 22:39:12 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:39412 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9001}
+2025-11-14 22:39:12 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9001
+2025-11-14 22:39:12 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | CREATEFOLDER | from 127.0.0.1:34970 | user=alice | {"action":"CREATEFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | CREATEFOLDER | status=error | code=200 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | CREATEFOLDER | from 127.0.0.1:34976 | user=alice | {"action":"CREATEFOLDER","username":"alice","foldername":"/projects/docs"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | CREATEFOLDER | status=error | code=200 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:34990 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:34994 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/projects"}
+2025-11-14 22:39:14 | NameServer | INFO | File moved: demo.txt to /projects by alice
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:35000 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/projects"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:35002 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:35018 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"demo.txt","checkpoint_tag":"v1"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | CHECKPOINT | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:35024 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:35038 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"demo.txt","checkpoint_tag":"v2"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | CHECKPOINT | status=error | code=401 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:35044 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | MOVE | from 127.0.0.1:35058 | user=alice | {"action":"MOVE","username":"alice","filename":"demo.txt","foldername":"/"}
+2025-11-14 22:39:14 | NameServer | INFO | File moved: demo.txt to / by alice
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | MOVE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:35060 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"demo.txt"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:39:14 | NameServer | INFO | REQUEST | VIEWFOLDER | from 127.0.0.1:35066 | user=alice | {"action":"VIEWFOLDER","username":"alice","foldername":"/"}
+2025-11-14 22:39:14 | NameServer | INFO | RESPONSE | VIEWFOLDER | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:48:41 | NameServer | INFO | ====================================
+2025-11-14 22:48:41 | NameServer | INFO | NameServer starting...
+2025-11-14 22:48:41 | NameServer | INFO | Listening on 0.0.0.0:8000
+2025-11-14 22:48:41 | NameServer | INFO | ====================================
+2025-11-14 22:48:41 | NameServer | INFO | Loaded 12 files into index
+2025-11-14 22:48:41 | NameServer | INFO | Loaded 3 folders into index
+2025-11-14 22:48:53 | NameServer | INFO | REQUEST | REGISTER_STORAGE | from 127.0.0.1:51250 | user=unknown | {"action":"REGISTER_STORAGE","host":"127.0.0.1","port":9001}
+2025-11-14 22:48:53 | NameServer | INFO | Storage server registered: store1 at 127.0.0.1:9001
+2025-11-14 22:48:53 | NameServer | INFO | RESPONSE | REGISTER_STORAGE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:49:33 | NameServer | INFO | REQUEST | CREATE | from 127.0.0.1:38512 | user=alice | {"action":"CREATE","username":"alice","filename":"test_checkpoint.txt"}
+2025-11-14 22:49:33 | NameServer | INFO | ✓ File created: test_checkpoint.txt by alice
+2025-11-14 22:49:33 | NameServer | INFO | RESPONSE | CREATE | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:49:47 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:55170 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:49:47 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:49:47 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:49:58 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:33468 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:49:58 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:49:58 | NameServer | INFO | REQUEST | UPDATE_FILE_STATS | from 127.0.0.1:33474 | user=unknown | {"action":"UPDATE_FILE_STATS","filename":"test_checkpoint.txt","word_count":0,"char_count":0}
+2025-11-14 22:49:58 | NameServer | INFO | RESPONSE | UPDATE_FILE_STATS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:50:16 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:51716 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:50:16 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:50:16 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:50:29 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:52200 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"test_checkpoint.txt","checkpoint_tag":"version1"}
+2025-11-14 22:50:29 | NameServer | INFO | RESPONSE | CHECKPOINT | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:50:46 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:50058 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:50:46 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:50:46 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:50:59 | NameServer | INFO | REQUEST | CHECKPOINT | from 127.0.0.1:49458 | user=alice | {"action":"CHECKPOINT","username":"alice","filename":"test_checkpoint.txt","checkpoint_tag":"version2"}
+2025-11-14 22:50:59 | NameServer | INFO | RESPONSE | CHECKPOINT | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:51:08 | NameServer | INFO | REQUEST | LISTCHECKPOINTS | from 127.0.0.1:35532 | user=alice | {"action":"LISTCHECKPOINTS","username":"alice","filename":"test_checkpoint.txt"}
+2025-11-14 22:51:08 | NameServer | INFO | RESPONSE | LISTCHECKPOINTS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:51:17 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:49502 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:51:17 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:51:17 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:52:19 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:56326 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:52:19 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:52:19 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:52:40 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:35198 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:52:40 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:52:40 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:52:54 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:43574 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:52:54 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:52:54 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:53:04 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:40304 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:53:04 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:53:04 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:53:37 | NameServer | INFO | REQUEST | CHECK_WRITE_ACCESS | from 127.0.0.1:60428 | user=alice | {"action":"CHECK_WRITE_ACCESS","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:53:37 | NameServer | INFO | RESPONSE | CHECK_WRITE_ACCESS | status=ok | code=0 | to 127.0.0.1
+2025-11-14 22:53:47 | NameServer | INFO | REQUEST | GET_LOCATION | from 127.0.0.1:52686 | user=alice | {"action":"GET_LOCATION","filename":"test_checkpoint.txt","username":"alice"}
+2025-11-14 22:53:47 | NameServer | INFO | ✓ Location provided: test_checkpoint.txt -> store1
+2025-11-14 22:53:47 | NameServer | INFO | RESPONSE | GET_LOCATION | status=ok | code=0 | to 127.0.0.1

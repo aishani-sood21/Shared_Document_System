@@ -55,6 +55,10 @@ void handle_unlock_sentence(StorageServer* ss, cJSON* request, cJSON* response);
 void handle_update_word(StorageServer* ss, cJSON* request, cJSON* response);
 void handle_undo(StorageServer* ss, cJSON* request, cJSON* response);
 void handle_stream(StorageServer* ss, cJSON* request, int client_sock);
+void handle_checkpoint(StorageServer* ss, cJSON* request, cJSON* response);
+void handle_viewcheckpoint(StorageServer* ss, cJSON* request, cJSON* response);
+void handle_revert(StorageServer* ss, cJSON* request, cJSON* response);
+void handle_listcheckpoints(StorageServer* ss, cJSON* request, cJSON* response);
 void destroy_storageserver(StorageServer* ss);
 
 #endif // STORAGESERVER_H

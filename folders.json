@@ -1,0 +1,15 @@
+{
+	"assignments":	{
+		"owner":	"alice",
+		"created":	1763139403
+	},
+	"/projects/docs":	{
+		"owner":	"alice",
+		"parent":	"/projects",
+		"created":	1763140134
+	},
+	"/projects":	{
+		"owner":	"alice",
+		"created":	1763139209
+	}
+}

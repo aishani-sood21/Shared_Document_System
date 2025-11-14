@@ -15,7 +15,8 @@
 		"word_count":	6,
 		"char_count":	28,
 		"last_access":	1762970509,
-		"last_modified":	1762970509
+		"last_modified":	1762970509,
+		"folder":	"/"
 	},
 	"test2.txt":	{
 		"owner":	"OwnerA",
@@ -33,7 +34,8 @@
 		"word_count":	5,
 		"char_count":	20,
 		"last_access":	1762970509,
-		"last_modified":	1762970509
+		"last_modified":	1762970509,
+		"folder":	"/"
 	},
 	"test3.txt":	{
 		"owner":	"OwnerA",
@@ -51,7 +53,8 @@
 		"word_count":	1,
 		"char_count":	17,
 		"last_access":	1762970510,
-		"last_modified":	1762970510
+		"last_modified":	1762970510,
+		"folder":	"/"
 	},
 	"file_undo.txt":	{
 		"owner":	"OwnerA",
@@ -73,7 +76,8 @@
 		"word_count":	2,
 		"char_count":	13,
 		"last_access":	1762970513,
-		"last_modified":	1762970513
+		"last_modified":	1762970513,
+		"folder":	"/"
 	},
 	"file_exec.txt":	{
 		"owner":	"OwnerA",
@@ -91,7 +95,8 @@
 		"word_count":	4,
 		"char_count":	20,
 		"last_access":	1762970513,
-		"last_modified":	1762970513
+		"last_modified":	1762970513,
+		"folder":	"/"
 	},
 	"file_conc.txt":	{
 		"owner":	"OwnerA",
@@ -113,7 +118,8 @@
 		"word_count":	3,
 		"char_count":	23,
 		"last_access":	1762970513,
-		"last_modified":	1762970513
+		"last_modified":	1762970513,
+		"folder":	"/"
 	},
 	"file_access.txt":	{
 		"owner":	"OwnerA",
@@ -135,7 +141,8 @@
 		"word_count":	2,
 		"char_count":	13,
 		"last_access":	1762970513,
-		"last_modified":	1762970513
+		"last_modified":	1762970513,
+		"folder":	"/"
 	},
 	"file_exec_private.txt":	{
 		"owner":	"OwnerA",
@@ -153,7 +160,8 @@
 		"word_count":	0,
 		"char_count":	0,
 		"last_access":	1762970513,
-		"last_modified":	1762970513
+		"last_modified":	1762970513,
+		"folder":	"/"
 	},
 	"fileA.txt":	{
 		"owner":	"OwnerA",
@@ -171,7 +179,65 @@
 		"word_count":	0,
 		"char_count":	0,
 		"last_access":	1762970510,
-		"last_modified":	1762970510
+		"last_modified":	1762970510,
+		"folder":	"/"
+	},
+	"demo.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	4,
+		"char_count":	21,
+		"last_access":	1763140074,
+		"last_modified":	1763138150,
+		"folder":	"/"
+	},
+	"test_checkpoint.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"127.0.0.1",
+			"port":	9001
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1763141027,
+		"last_modified":	1763140798,
+		"folder":	"/"
+	},
+	"file.txt":	{
+		"owner":	"alice",
+		"storage":	{
+			"id":	"store1",
+			"host":	"0.0.0.0",
+			"port":	9000
+		},
+		"access":	{
+			"alice":	{
+				"r":	true,
+				"w":	true
+			}
+		},
+		"word_count":	0,
+		"char_count":	0,
+		"last_access":	1763139493,
+		"last_modified":	1763139493,
+		"folder":	"assignments"
 	},
 	"file_stream.txt":	{
 		"owner":	"OwnerA",
@@ -189,6 +255,7 @@
 		"word_count":	3,
 		"char_count":	17,
 		"last_access":	1762970513,
-		"last_modified":	1762970513
+		"last_modified":	1762970513,
+		"folder":	"/"
 	}
 }

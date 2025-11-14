@@ -15,6 +15,8 @@ static FileMetadata* create_file_metadata(const char* filename, const char* owne
     meta->last_modified = time(NULL);
     meta->word_count = 0;
     meta->char_count = 0;
+    meta->folder = strdup("/");  // Default to root folder
+    meta->checkpoints = create_hashmap(16);
     
     // Owner has full access
     int* perms = (int*)malloc(sizeof(int) * 2);  // [read, write]
@@ -25,14 +27,36 @@ static FileMetadata* create_file_metadata(const char* filename, const char* owne
     return meta;
 }
 
+// Helper: Create FolderMetadata
+static FolderMetadata* create_folder_metadata(const char* foldername, const char* owner, const char* parent) {
+    FolderMetadata* meta = (FolderMetadata*)malloc(sizeof(FolderMetadata));
+    meta->foldername = strdup(foldername);
+    meta->owner = strdup(owner);
+    meta->parent = parent ? strdup(parent) : NULL;
+    meta->created = time(NULL);
+    return meta;
+}
+
+// Helper: Free FolderMetadata
+static void free_folder_metadata(void* ptr) {
+    FolderMetadata* meta = (FolderMetadata*)ptr;
+    if (!meta) return;
+    free(meta->foldername);
+    free(meta->owner);
+    if (meta->parent) free(meta->parent);
+    free(meta);
+}
+
 // Helper: Free FileMetadata
 static void free_file_metadata(void* ptr) {
     FileMetadata* meta = (FileMetadata*)ptr;
     if (!meta) return;
     free(meta->filename);
     free(meta->owner);
+    if (meta->folder) free(meta->folder);
     // Don't free storage - it's shared
     destroy_hashmap(meta->access, free);
+    destroy_hashmap(meta->checkpoints, NULL);
     free(meta);
 }
 
@@ -54,6 +78,7 @@ NameServer* create_nameserver(int port) {
     ns->storages = create_hashmap(16);
     ns->file_index = create_hashmap(128);
     ns->users = create_hashmap(64);
+    ns->folders = create_hashmap(64);
     pthread_mutex_init(&ns->lock, NULL);
     ns->next_storage_id = 1;
     
@@ -135,11 +160,16 @@ void load_metadata(NameServer* ns) {
                     cJSON* cc = cJSON_GetObjectItem(file, "char_count");
                     cJSON* la = cJSON_GetObjectItem(file, "last_access");
                     cJSON* lm = cJSON_GetObjectItem(file, "last_modified");
+                    cJSON* folder_json = cJSON_GetObjectItem(file, "folder");
                     
                     if (wc) meta->word_count = wc->valueint;
                     if (cc) meta->char_count = cc->valueint;
                     if (la) meta->last_access = (time_t)la->valuedouble;
                     if (lm) meta->last_modified = (time_t)lm->valuedouble;
+                    if (folder_json) {
+                        if (meta->folder) free(meta->folder);
+                        meta->folder = strdup(folder_json->valuestring);
+                    }
                     
                     hashmap_put(ns->metadata, filename, meta);
                     hashmap_put(ns->file_index, filename, strdup(storage->id));
@@ -152,6 +182,36 @@ void load_metadata(NameServer* ns) {
         }
         cJSON_Delete(meta_json);
         free(meta_content);
+    }
+    
+    // Load folders
+    char* folders_content = read_file_content("folders.json");
+    if (folders_content) {
+        cJSON* folders_json = cJSON_Parse(folders_content);
+        if (folders_json && cJSON_IsObject(folders_json)) {
+            cJSON* folder = NULL;
+            cJSON_ArrayForEach(folder, folders_json) {
+                const char* foldername = folder->string;
+                cJSON* owner_json = cJSON_GetObjectItem(folder, "owner");
+                cJSON* parent_json = cJSON_GetObjectItem(folder, "parent");
+                cJSON* created_json = cJSON_GetObjectItem(folder, "created");
+                
+                if (owner_json) {
+                    const char* parent = parent_json ? parent_json->valuestring : NULL;
+                    FolderMetadata* folder_meta = create_folder_metadata(foldername, owner_json->valuestring, parent);
+                    if (created_json) {
+                        folder_meta->created = (time_t)created_json->valuedouble;
+                    }
+                    hashmap_put(ns->folders, foldername, folder_meta);
+                }
+            }
+            
+            char msg[128];
+            sprintf(msg, "Loaded %d folders into index", hashmap_size(ns->folders));
+            log_event(ns->logger, msg);
+        }
+        cJSON_Delete(folders_json);
+        free(folders_content);
     }
 }
 
@@ -215,6 +275,7 @@ void save_metadata(NameServer* ns) {
         cJSON_AddNumberToObject(file_obj, "char_count", meta->char_count);
         cJSON_AddNumberToObject(file_obj, "last_access", (double)meta->last_access);
         cJSON_AddNumberToObject(file_obj, "last_modified", (double)meta->last_modified);
+        cJSON_AddStringToObject(file_obj, "folder", meta->folder ? meta->folder : "/");
         
         cJSON_AddItemToObject(meta_json, file_keys[i], file_obj);
         free(file_keys[i]);
@@ -225,6 +286,32 @@ void save_metadata(NameServer* ns) {
     write_file_content(METADATA_FILE, meta_str);
     free(meta_str);
     cJSON_Delete(meta_json);
+    
+    // Save folders
+    cJSON* folders_json = cJSON_CreateObject();
+    int folder_count = 0;
+    char** folder_keys = hashmap_keys(ns->folders, &folder_count);
+    
+    for (int i = 0; i < folder_count; i++) {
+        FolderMetadata* folder_meta = (FolderMetadata*)hashmap_get(ns->folders, folder_keys[i]);
+        if (!folder_meta) continue;
+        
+        cJSON* folder_obj = cJSON_CreateObject();
+        cJSON_AddStringToObject(folder_obj, "owner", folder_meta->owner);
+        if (folder_meta->parent) {
+            cJSON_AddStringToObject(folder_obj, "parent", folder_meta->parent);
+        }
+        cJSON_AddNumberToObject(folder_obj, "created", (double)folder_meta->created);
+        
+        cJSON_AddItemToObject(folders_json, folder_keys[i], folder_obj);
+        free(folder_keys[i]);
+    }
+    free(folder_keys);
+    
+    char* folders_str = cJSON_Print(folders_json);
+    write_file_content("folders.json", folders_str);
+    free(folders_str);
+    cJSON_Delete(folders_json);
     
     pthread_mutex_unlock(&ns->lock);
 }
@@ -1012,6 +1099,389 @@ void handle_exec(NameServer* ns, cJSON* request, cJSON* response) {
     free(stdout_content);
 }
 
+// Handle CREATEFOLDER
+void handle_createfolder(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* foldername_json = cJSON_GetObjectItem(request, "foldername");
+    
+    if (!username_json || !foldername_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* foldername = foldername_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if user exists
+    if (!hashmap_contains(ns->users, username)) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "unknown user");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_USERNAME);
+        return;
+    }
+    
+    // Check if folder already exists
+    if (hashmap_contains(ns->folders, foldername)) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "folder exists");
+        cJSON_AddNumberToObject(response, "error_code", FILE_EXISTS);
+        return;
+    }
+    
+    // Extract parent folder path
+    char* parent_path = NULL;
+    char* last_slash = strrchr(foldername, '/');
+    if (last_slash && last_slash != foldername) {
+        int parent_len = last_slash - foldername;
+        parent_path = strndup(foldername, parent_len);
+        
+        // Verify parent exists if it's not root
+        if (strcmp(parent_path, "") != 0 && !hashmap_contains(ns->folders, parent_path)) {
+            free(parent_path);
+            pthread_mutex_unlock(&ns->lock);
+            cJSON_AddStringToObject(response, "status", "error");
+            cJSON_AddStringToObject(response, "reason", "parent folder does not exist");
+            cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+            return;
+        }
+    }
+    
+    // Create folder metadata
+    FolderMetadata* folder_meta = create_folder_metadata(foldername, username, parent_path);
+    hashmap_put(ns->folders, foldername, folder_meta);
+    
+    if (parent_path) free(parent_path);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "Folder created: %s by %s", foldername, username);
+    log_event(ns->logger, msg);
+    
+    save_metadata(ns);
+}
+
+// Handle MOVE
+void handle_move(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* foldername_json = cJSON_GetObjectItem(request, "foldername");
+    
+    if (!username_json || !filename_json || !foldername_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* filename = filename_json->valuestring;
+    const char* foldername = foldername_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if file exists
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (!meta) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "file not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Check ownership or write permission
+    int* perms = (int*)hashmap_get(meta->access, username);
+    if (strcmp(meta->owner, username) != 0 && (!perms || !perms[1])) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "permission denied");
+        cJSON_AddNumberToObject(response, "error_code", PERMISSION_DENIED);
+        return;
+    }
+    
+    // Check if target folder exists (allow "/" for root)
+    if (strcmp(foldername, "/") != 0 && !hashmap_contains(ns->folders, foldername)) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "target folder does not exist");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Update file's folder
+    if (meta->folder) free(meta->folder);
+    meta->folder = strdup(foldername);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+    
+    char msg[256];
+    sprintf(msg, "File moved: %s to %s by %s", filename, foldername, username);
+    log_event(ns->logger, msg);
+    
+    save_metadata(ns);
+}
+
+// Handle VIEWFOLDER
+void handle_viewfolder(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* foldername_json = cJSON_GetObjectItem(request, "foldername");
+    
+    if (!username_json || !foldername_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* foldername = foldername_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if folder exists (allow "/" for root)
+    if (strcmp(foldername, "/") != 0 && !hashmap_contains(ns->folders, foldername)) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "folder not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Collect all files in this folder
+    cJSON* files_array = cJSON_CreateArray();
+    cJSON* subfolders_array = cJSON_CreateArray();
+    
+    int file_count = 0;
+    char** file_keys = hashmap_keys(ns->metadata, &file_count);
+    
+    for (int i = 0; i < file_count; i++) {
+        FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, file_keys[i]);
+        if (!meta) continue;
+        
+        // Check if file is in this folder
+        if (strcmp(meta->folder, foldername) == 0) {
+            // Check if user has access
+            int* perms = (int*)hashmap_get(meta->access, username);
+            if (perms && perms[0]) {
+                cJSON* file_obj = cJSON_CreateObject();
+                cJSON_AddStringToObject(file_obj, "filename", meta->filename);
+                cJSON_AddStringToObject(file_obj, "owner", meta->owner);
+                cJSON_AddNumberToObject(file_obj, "word_count", meta->word_count);
+                cJSON_AddNumberToObject(file_obj, "char_count", meta->char_count);
+                cJSON_AddItemToArray(files_array, file_obj);
+            }
+        }
+        
+        free(file_keys[i]);
+    }
+    free(file_keys);
+    
+    // Collect subfolders
+    int folder_count = 0;
+    char** folder_keys = hashmap_keys(ns->folders, &folder_count);
+    
+    for (int i = 0; i < folder_count; i++) {
+        FolderMetadata* folder_meta = (FolderMetadata*)hashmap_get(ns->folders, folder_keys[i]);
+        if (!folder_meta) continue;
+        
+        // Check if this is a direct subfolder
+        if (folder_meta->parent && strcmp(folder_meta->parent, foldername) == 0) {
+            cJSON* folder_obj = cJSON_CreateObject();
+            cJSON_AddStringToObject(folder_obj, "foldername", folder_meta->foldername);
+            cJSON_AddStringToObject(folder_obj, "owner", folder_meta->owner);
+            cJSON_AddItemToArray(subfolders_array, folder_obj);
+        }
+        
+        free(folder_keys[i]);
+    }
+    free(folder_keys);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddItemToObject(response, "files", files_array);
+    cJSON_AddItemToObject(response, "subfolders", subfolders_array);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle CHECKPOINT
+void handle_checkpoint(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* tag_json = cJSON_GetObjectItem(request, "checkpoint_tag");
+    
+    if (!username_json || !filename_json || !tag_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* filename = filename_json->valuestring;
+    const char* tag = tag_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if file exists
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (!meta) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "file not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Check write permission
+    int* perms = (int*)hashmap_get(meta->access, username);
+    if (!perms || !perms[1]) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "permission denied");
+        cJSON_AddNumberToObject(response, "error_code", PERMISSION_DENIED);
+        return;
+    }
+    
+    // Record checkpoint in nameserver (store timestamp)
+    time_t* checkpoint_time = (time_t*)malloc(sizeof(time_t));
+    *checkpoint_time = time(NULL);
+    hashmap_put(meta->checkpoints, tag, checkpoint_time);
+    
+    // Get storage info
+    StorageInfo* storage = meta->storage;
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    // Forward to storage server
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "socket creation failed");
+        cJSON_AddNumberToObject(response, "error_code", NETWORK_ERROR);
+        return;
+    }
+    
+    struct sockaddr_in storage_addr;
+    storage_addr.sin_family = AF_INET;
+    storage_addr.sin_port = htons(storage->port);
+    inet_pton(AF_INET, storage->host, &storage_addr.sin_addr);
+    
+    if (connect(sock, (struct sockaddr*)&storage_addr, sizeof(storage_addr)) < 0) {
+        close(sock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "cannot connect to storage");
+        cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
+        return;
+    }
+    
+    cJSON* forward_req = cJSON_CreateObject();
+    cJSON_AddStringToObject(forward_req, "action", "CHECKPOINT");
+    cJSON_AddStringToObject(forward_req, "filename", filename);
+    cJSON_AddStringToObject(forward_req, "checkpoint_tag", tag);
+    
+    send_json(sock, forward_req);
+    cJSON* forward_resp = recv_json(sock);
+    
+    close(sock);
+    cJSON_Delete(forward_req);
+    
+    if (!forward_resp) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "no response from storage");
+        cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
+        return;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(forward_resp, "status");
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        cJSON_AddStringToObject(response, "status", "ok");
+        cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+        save_metadata(ns);
+    } else {
+        cJSON* reason = cJSON_GetObjectItem(forward_resp, "reason");
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", reason ? reason->valuestring : "checkpoint failed");
+        cJSON_AddNumberToObject(response, "error_code", SERVER_ERROR);
+    }
+    
+    cJSON_Delete(forward_resp);
+}
+
+// Handle LISTCHECKPOINTS
+void handle_listcheckpoints(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!username_json || !filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* filename = filename_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if file exists
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (!meta) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "file not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Check read permission
+    int* perms = (int*)hashmap_get(meta->access, username);
+    if (!perms || !perms[0]) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "permission denied");
+        cJSON_AddNumberToObject(response, "error_code", PERMISSION_DENIED);
+        return;
+    }
+    
+    // List checkpoints
+    cJSON* checkpoints_array = cJSON_CreateArray();
+    int checkpoint_count = 0;
+    char** checkpoint_keys = hashmap_keys(meta->checkpoints, &checkpoint_count);
+    
+    for (int i = 0; i < checkpoint_count; i++) {
+        time_t* checkpoint_time = (time_t*)hashmap_get(meta->checkpoints, checkpoint_keys[i]);
+        if (checkpoint_time) {
+            cJSON* checkpoint_obj = cJSON_CreateObject();
+            cJSON_AddStringToObject(checkpoint_obj, "tag", checkpoint_keys[i]);
+            cJSON_AddNumberToObject(checkpoint_obj, "timestamp", (double)*checkpoint_time);
+            cJSON_AddItemToArray(checkpoints_array, checkpoint_obj);
+        }
+        free(checkpoint_keys[i]);
+    }
+    free(checkpoint_keys);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddItemToObject(response, "checkpoints", checkpoints_array);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
 // Thread argument structure
 typedef struct {
     int client_sock;
@@ -1084,6 +1554,16 @@ void handle_client(NameServer* ns, int client_sock, struct sockaddr_in client_ad
         handle_delete(ns, request, response);
     } else if (strcmp(action, "GET_FILE_FOR_EXEC") == 0) {
         handle_exec(ns, request, response);
+    } else if (strcmp(action, "CREATEFOLDER") == 0) {
+        handle_createfolder(ns, request, response);
+    } else if (strcmp(action, "MOVE") == 0) {
+        handle_move(ns, request, response);
+    } else if (strcmp(action, "VIEWFOLDER") == 0) {
+        handle_viewfolder(ns, request, response);
+    } else if (strcmp(action, "CHECKPOINT") == 0) {
+        handle_checkpoint(ns, request, response);
+    } else if (strcmp(action, "LISTCHECKPOINTS") == 0) {
+        handle_listcheckpoints(ns, request, response);
     } else {
         cJSON_AddStringToObject(response, "status", "error");
         cJSON_AddStringToObject(response, "reason", "unsupported action");
@@ -1162,6 +1642,7 @@ void destroy_nameserver(NameServer* ns) {
     destroy_hashmap(ns->storages, free_storage_info);
     destroy_hashmap(ns->file_index, free);
     destroy_hashmap(ns->users, NULL);
+    destroy_hashmap(ns->folders, free_folder_metadata);
     destroy_logger(ns->logger);
     pthread_mutex_destroy(&ns->lock);
     free(ns);

@@ -27,7 +27,17 @@ typedef struct {
     time_t last_modified;
     int word_count;
     int char_count;
+    char* folder;     // folder path (e.g., "/folder1/subfolder2")
+    HashMap* checkpoints;  // checkpoint_tag -> checkpoint_time
 } FileMetadata;
+
+// Folder metadata structure
+typedef struct {
+    char* foldername;
+    char* owner;
+    char* parent;     // parent folder path (NULL for root folders)
+    time_t created;
+} FolderMetadata;
 
 // Name server structure
 typedef struct {
@@ -38,6 +48,7 @@ typedef struct {
     HashMap* storages;      // storage_id -> StorageInfo
     HashMap* file_index;    // filename -> storage_id (O(1) lookup)
     HashMap* users;         // username -> 1 (set)
+    HashMap* folders;       // foldername -> FolderMetadata
     pthread_mutex_t lock;
     int next_storage_id;
 } NameServer;
@@ -60,6 +71,11 @@ void handle_update_stats(NameServer* ns, cJSON* request, cJSON* response);
 void handle_info(NameServer* ns, cJSON* request, cJSON* response);
 void handle_delete(NameServer* ns, cJSON* request, cJSON* response);
 void handle_exec(NameServer* ns, cJSON* request, cJSON* response);
+void handle_createfolder(NameServer* ns, cJSON* request, cJSON* response);
+void handle_move(NameServer* ns, cJSON* request, cJSON* response);
+void handle_viewfolder(NameServer* ns, cJSON* request, cJSON* response);
+void handle_checkpoint(NameServer* ns, cJSON* request, cJSON* response);
+void handle_listcheckpoints(NameServer* ns, cJSON* request, cJSON* response);
 void destroy_nameserver(NameServer* ns);
 
 #endif // NAMESERVER_H
