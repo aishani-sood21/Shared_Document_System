@@ -15,13 +15,18 @@ typedef struct {
     char* id;
     char* host;
     int port;
+    int is_active;         // 1 if server is active, 0 if failed
+    time_t last_heartbeat; // timestamp of last successful communication
+    int failure_count;     // number of consecutive failures
 } StorageInfo;
 
 // File metadata structure
 typedef struct {
     char* filename;
     char* owner;
-    StorageInfo* storage;
+    StorageInfo* primary_storage;    // primary storage server
+    StorageInfo** replica_storages;  // array of replica storage servers
+    int replica_count;               // number of replicas
     HashMap* access;  // username -> permissions (r/w)
     time_t last_access;
     time_t last_modified;
@@ -39,6 +44,16 @@ typedef struct {
     time_t created;
 } FolderMetadata;
 
+// Access request structure
+typedef struct {
+    char* requestor;    // username requesting access
+    char* filename;     // file they want access to
+    char* owner;        // file owner
+    time_t timestamp;   // when request was made
+    int read_request;   // 1 if requesting read access
+    int write_request;  // 1 if requesting write access
+} AccessRequest;
+
 // Name server structure
 typedef struct {
     int sockfd;
@@ -49,8 +64,11 @@ typedef struct {
     HashMap* file_index;    // filename -> storage_id (O(1) lookup)
     HashMap* users;         // username -> 1 (set)
     HashMap* folders;       // foldername -> FolderMetadata
+    HashMap* access_requests; // request_id -> AccessRequest
     pthread_mutex_t lock;
     int next_storage_id;
+    int replication_factor;   // number of replicas per file (default 2)
+    pthread_t heartbeat_thread; // thread for monitoring storage servers
 } NameServer;
 
 // Function prototypes
@@ -76,6 +94,17 @@ void handle_move(NameServer* ns, cJSON* request, cJSON* response);
 void handle_viewfolder(NameServer* ns, cJSON* request, cJSON* response);
 void handle_checkpoint(NameServer* ns, cJSON* request, cJSON* response);
 void handle_listcheckpoints(NameServer* ns, cJSON* request, cJSON* response);
+void handle_requestaccess(NameServer* ns, cJSON* request, cJSON* response);
+void handle_viewrequests(NameServer* ns, cJSON* request, cJSON* response);
+void handle_approverequest(NameServer* ns, cJSON* request, cJSON* response);
+void handle_denyrequest(NameServer* ns, cJSON* request, cJSON* response);
+void handle_heartbeat(NameServer* ns, cJSON* request, cJSON* response);
+void* heartbeat_monitor(void* arg);
+void detect_storage_failures(NameServer* ns);
+void replicate_to_storage(NameServer* ns, const char* filename, StorageInfo* target_storage);
+StorageInfo* select_replica_storage(NameServer* ns, FileMetadata* meta);
+void handle_storage_failure(NameServer* ns, StorageInfo* failed_storage);
+void handle_storage_recovery(NameServer* ns, StorageInfo* recovered_storage);
 void destroy_nameserver(NameServer* ns);
 
 #endif // NAMESERVER_H

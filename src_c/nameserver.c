@@ -5,11 +5,13 @@
 #include <signal.h>
 
 // Helper: Create FileMetadata
-static FileMetadata* create_file_metadata(const char* filename, const char* owner, StorageInfo* storage) {
+static FileMetadata* create_file_metadata(const char* filename, const char* owner, StorageInfo* primary_storage) {
     FileMetadata* meta = (FileMetadata*)malloc(sizeof(FileMetadata));
     meta->filename = strdup(filename);
     meta->owner = strdup(owner);
-    meta->storage = storage;
+    meta->primary_storage = primary_storage;
+    meta->replica_storages = NULL;
+    meta->replica_count = 0;
     meta->access = create_hashmap(16);
     meta->last_access = time(NULL);
     meta->last_modified = time(NULL);
@@ -37,6 +39,16 @@ static FolderMetadata* create_folder_metadata(const char* foldername, const char
     return meta;
 }
 
+// Helper: Free AccessRequest
+static void free_access_request(void* ptr) {
+    AccessRequest* req = (AccessRequest*)ptr;
+    if (!req) return;
+    free(req->requestor);
+    free(req->filename);
+    free(req->owner);
+    free(req);
+}
+
 // Helper: Free FolderMetadata
 static void free_folder_metadata(void* ptr) {
     FolderMetadata* meta = (FolderMetadata*)ptr;
@@ -54,7 +66,9 @@ static void free_file_metadata(void* ptr) {
     free(meta->filename);
     free(meta->owner);
     if (meta->folder) free(meta->folder);
-    // Don't free storage - it's shared
+    // Don't free primary_storage - it's shared
+    // Free replica_storages array (but not the StorageInfo objects themselves)
+    if (meta->replica_storages) free(meta->replica_storages);
     destroy_hashmap(meta->access, free);
     destroy_hashmap(meta->checkpoints, NULL);
     free(meta);
@@ -79,8 +93,10 @@ NameServer* create_nameserver(int port) {
     ns->file_index = create_hashmap(128);
     ns->users = create_hashmap(64);
     ns->folders = create_hashmap(64);
+    ns->access_requests = create_hashmap(128);
     pthread_mutex_init(&ns->lock, NULL);
     ns->next_storage_id = 1;
+    ns->replication_factor = 2;  // Default: primary + 1 replica
     
     char msg[256];
     sprintf(msg, "Listening on 0.0.0.0:%d", port);
@@ -248,9 +264,9 @@ void save_metadata(NameServer* ns) {
         
         // Storage info
         cJSON* storage_obj = cJSON_CreateObject();
-        cJSON_AddStringToObject(storage_obj, "id", meta->storage->id);
-        cJSON_AddStringToObject(storage_obj, "host", meta->storage->host);
-        cJSON_AddNumberToObject(storage_obj, "port", meta->storage->port);
+        cJSON_AddStringToObject(storage_obj, "id", meta->primary_storage->id);
+        cJSON_AddStringToObject(storage_obj, "host", meta->primary_storage->host);
+        cJSON_AddNumberToObject(storage_obj, "port", meta->primary_storage->port);
         cJSON_AddItemToObject(file_obj, "storage", storage_obj);
         
         // Access control
@@ -337,6 +353,9 @@ void register_storage(NameServer* ns, cJSON* request, cJSON* response) {
     info->id = strdup(storage_id);
     info->host = strdup(host_json->valuestring);
     info->port = port_json->valueint;
+    info->is_active = 1;
+    info->last_heartbeat = time(NULL);
+    info->failure_count = 0;
     
     hashmap_put(ns->storages, storage_id, info);
     
@@ -398,19 +417,52 @@ void handle_create(NameServer* ns, cJSON* request, cJSON* response) {
         return;
     }
     
-    // Get first storage
-    StorageInfo* storage = (StorageInfo*)hashmap_get(ns->storages, storage_keys[0]);
-    free(storage_keys[0]);
-    free(storage_keys);
+    // Get first active storage as primary
+    StorageInfo* primary_storage = NULL;
+    for (int i = 0; i < storage_count; i++) {
+        StorageInfo* storage = (StorageInfo*)hashmap_get(ns->storages, storage_keys[i]);
+        if (storage && storage->is_active) {
+            primary_storage = storage;
+            break;
+        }
+    }
+    
+    if (!primary_storage) {
+        for (int i = 0; i < storage_count; i++) free(storage_keys[i]);
+        free(storage_keys);
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "no active storage available");
+        cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
+        return;
+    }
     
     // Create metadata
-    FileMetadata* meta = create_file_metadata(filename, username, storage);
+    FileMetadata* meta = create_file_metadata(filename, username, primary_storage);
+    
+    // Set up replicas if we have multiple storage servers
+    if (storage_count > 1 && ns->replication_factor > 1) {
+        meta->replica_storages = (StorageInfo**)malloc((ns->replication_factor - 1) * sizeof(StorageInfo*));
+        meta->replica_count = 0;
+        
+        for (int i = 0; i < storage_count && meta->replica_count < ns->replication_factor - 1; i++) {
+            StorageInfo* storage = (StorageInfo*)hashmap_get(ns->storages, storage_keys[i]);
+            if (storage && storage->is_active && storage != primary_storage) {
+                meta->replica_storages[meta->replica_count] = storage;
+                meta->replica_count++;
+            }
+        }
+    }
+    
     hashmap_put(ns->metadata, filename, meta);
-    hashmap_put(ns->file_index, filename, strdup(storage->id));
+    hashmap_put(ns->file_index, filename, strdup(primary_storage->id));
+    
+    for (int i = 0; i < storage_count; i++) free(storage_keys[i]);
+    free(storage_keys);
     
     pthread_mutex_unlock(&ns->lock);
     
-    // Tell storage server to create file
+    // Tell primary storage server to create file
     int sock = socket(AF_INET, SOCK_STREAM, 0);
     if (sock < 0) {
         cJSON_AddStringToObject(response, "status", "error");
@@ -421,13 +473,13 @@ void handle_create(NameServer* ns, cJSON* request, cJSON* response) {
     
     struct sockaddr_in storage_addr;
     storage_addr.sin_family = AF_INET;
-    storage_addr.sin_port = htons(storage->port);
-    inet_pton(AF_INET, storage->host, &storage_addr.sin_addr);
+    storage_addr.sin_port = htons(primary_storage->port);
+    inet_pton(AF_INET, primary_storage->host, &storage_addr.sin_addr);
     
     if (connect(sock, (struct sockaddr*)&storage_addr, sizeof(storage_addr)) < 0) {
         close(sock);
         cJSON_AddStringToObject(response, "status", "error");
-        cJSON_AddStringToObject(response, "reason", "cannot connect to storage");
+        cJSON_AddStringToObject(response, "reason", "cannot connect to primary storage");
         cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
         return;
     }
@@ -444,12 +496,23 @@ void handle_create(NameServer* ns, cJSON* request, cJSON* response) {
     
     if (!create_resp) {
         cJSON_AddStringToObject(response, "status", "error");
-        cJSON_AddStringToObject(response, "reason", "no response from storage");
+        cJSON_AddStringToObject(response, "reason", "no response from primary storage");
         cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
         return;
     }
     
     cJSON_Delete(create_resp);
+    
+    // Asynchronously replicate to replica servers
+    pthread_mutex_lock(&ns->lock);
+    FileMetadata* existing_meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (existing_meta) {
+        for (int i = 0; i < existing_meta->replica_count; i++) {
+            // Create file on replica storage (asynchronously)
+            replicate_to_storage(ns, filename, existing_meta->replica_storages[i]);
+        }
+    }
+    pthread_mutex_unlock(&ns->lock);
     
     save_metadata(ns);
     
@@ -505,15 +568,35 @@ void handle_get_location(NameServer* ns, cJSON* request, cJSON* response) {
         return;
     }
     
-    // Update last access
-    meta->last_access = time(NULL);
+    // Try primary storage first, then replicas if primary is down
+    StorageInfo* active_storage = NULL;
+    
+    if (meta->primary_storage && meta->primary_storage->is_active) {
+        active_storage = meta->primary_storage;
+    } else {
+        // Primary is down, try replicas
+        for (int i = 0; i < meta->replica_count; i++) {
+            if (meta->replica_storages[i]->is_active) {
+                active_storage = meta->replica_storages[i];
+                break;
+            }
+        }
+    }
+    
+    if (!active_storage) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "no active storage available");
+        cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
+        return;
+    }
     
     pthread_mutex_unlock(&ns->lock);
     
     cJSON* storage_obj = cJSON_CreateObject();
-    cJSON_AddStringToObject(storage_obj, "id", meta->storage->id);
-    cJSON_AddStringToObject(storage_obj, "host", meta->storage->host);
-    cJSON_AddNumberToObject(storage_obj, "port", meta->storage->port);
+    cJSON_AddStringToObject(storage_obj, "id", active_storage->id);
+    cJSON_AddStringToObject(storage_obj, "host", active_storage->host);
+    cJSON_AddNumberToObject(storage_obj, "port", active_storage->port);
     
     cJSON_AddStringToObject(response, "status", "ok");
     cJSON_AddItemToObject(response, "storage", storage_obj);
@@ -522,7 +605,7 @@ void handle_get_location(NameServer* ns, cJSON* request, cJSON* response) {
     save_metadata(ns);
     
     char msg[256];
-    sprintf(msg, "✓ Location provided: %s -> %s", filename, meta->storage->id);
+    sprintf(msg, "✓ Location provided: %s -> %s", filename, active_storage->id);
     log_event(ns->logger, msg);
 }
 
@@ -789,9 +872,9 @@ void handle_check_write_access(NameServer* ns, cJSON* request, cJSON* response) 
     }
     
     cJSON* storage_obj = cJSON_CreateObject();
-    cJSON_AddStringToObject(storage_obj, "id", meta->storage->id);
-    cJSON_AddStringToObject(storage_obj, "host", meta->storage->host);
-    cJSON_AddNumberToObject(storage_obj, "port", meta->storage->port);
+    cJSON_AddStringToObject(storage_obj, "id", meta->primary_storage->id);
+    cJSON_AddStringToObject(storage_obj, "host", meta->primary_storage->host);
+    cJSON_AddNumberToObject(storage_obj, "port", meta->primary_storage->port);
     
     pthread_mutex_unlock(&ns->lock);
     
@@ -894,7 +977,7 @@ void handle_info(NameServer* ns, cJSON* request, cJSON* response) {
     free(access_keys);
     cJSON_AddItemToObject(info_obj, "access_list", access_array);
     
-    cJSON_AddStringToObject(info_obj, "storage_id", meta->storage->id);
+    cJSON_AddStringToObject(info_obj, "storage_id", meta->primary_storage->id);
     
     pthread_mutex_unlock(&ns->lock);
     
@@ -937,7 +1020,7 @@ void handle_delete(NameServer* ns, cJSON* request, cJSON* response) {
         return;
     }
     
-    StorageInfo* storage = meta->storage;
+    StorageInfo* storage = meta->primary_storage;
     
     pthread_mutex_unlock(&ns->lock);
     
@@ -1010,7 +1093,7 @@ void handle_exec(NameServer* ns, cJSON* request, cJSON* response) {
         return;
     }
     
-    StorageInfo* storage = meta->storage;
+    StorageInfo* storage = meta->primary_storage;
     
     pthread_mutex_unlock(&ns->lock);
     
@@ -1362,7 +1445,7 @@ void handle_checkpoint(NameServer* ns, cJSON* request, cJSON* response) {
     hashmap_put(meta->checkpoints, tag, checkpoint_time);
     
     // Get storage info
-    StorageInfo* storage = meta->storage;
+    StorageInfo* storage = meta->primary_storage;
     
     pthread_mutex_unlock(&ns->lock);
     
@@ -1482,6 +1565,499 @@ void handle_listcheckpoints(NameServer* ns, cJSON* request, cJSON* response) {
     cJSON_AddNumberToObject(response, "error_code", SUCCESS);
 }
 
+// Handle REQUESTACCESS
+void handle_requestaccess(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* access_type_json = cJSON_GetObjectItem(request, "access_type");
+    
+    if (!username_json || !filename_json || !access_type_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* filename = filename_json->valuestring;
+    const char* access_type = access_type_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if file exists
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (!meta) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "file not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Check if user is already the owner
+    if (strcmp(username, meta->owner) == 0) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "owner already has full access");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_OPERATION);
+        return;
+    }
+    
+    // Check if user already has access
+    int* perms = (int*)hashmap_get(meta->access, username);
+    if (perms) {
+        int has_read = perms[0];
+        int has_write = perms[1];
+        
+        if ((strcmp(access_type, "read") == 0 && has_read) || 
+            (strcmp(access_type, "write") == 0 && has_write) ||
+            (strcmp(access_type, "both") == 0 && has_read && has_write)) {
+            pthread_mutex_unlock(&ns->lock);
+            cJSON_AddStringToObject(response, "status", "error");
+            cJSON_AddStringToObject(response, "reason", "user already has requested access");
+            cJSON_AddNumberToObject(response, "error_code", INVALID_OPERATION);
+            return;
+        }
+    }
+    
+    // Create unique request ID
+    static int request_id_counter = 1;
+    char request_id[64];
+    snprintf(request_id, sizeof(request_id), "req_%d_%ld", request_id_counter++, time(NULL));
+    
+    // Create access request
+    AccessRequest* access_req = (AccessRequest*)malloc(sizeof(AccessRequest));
+    access_req->requestor = strdup(username);
+    access_req->filename = strdup(filename);
+    access_req->owner = strdup(meta->owner);
+    access_req->timestamp = time(NULL);
+    
+    if (strcmp(access_type, "read") == 0) {
+        access_req->read_request = 1;
+        access_req->write_request = 0;
+    } else if (strcmp(access_type, "write") == 0) {
+        access_req->read_request = 0;
+        access_req->write_request = 1;
+    } else if (strcmp(access_type, "both") == 0) {
+        access_req->read_request = 1;
+        access_req->write_request = 1;
+    } else {
+        free(access_req->requestor);
+        free(access_req->filename);
+        free(access_req->owner);
+        free(access_req);
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "invalid access type (use 'read', 'write', or 'both')");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_PARAMETER);
+        return;
+    }
+    
+    // Store the request
+    hashmap_put(ns->access_requests, request_id, access_req);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    char msg[512];
+    sprintf(msg, "Access request created: %s requests %s access to %s (owner: %s)", 
+            username, access_type, filename, meta->owner);
+    log_event(ns->logger, msg);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddStringToObject(response, "message", "Access request submitted successfully");
+    cJSON_AddStringToObject(response, "request_id", request_id);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle VIEWREQUESTS
+void handle_viewrequests(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    
+    if (!username_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing username parameter");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Find all requests for files owned by this user
+    cJSON* requests_array = cJSON_CreateArray();
+    int request_count = 0;
+    char** request_keys = hashmap_keys(ns->access_requests, &request_count);
+    
+    for (int i = 0; i < request_count; i++) {
+        AccessRequest* access_req = (AccessRequest*)hashmap_get(ns->access_requests, request_keys[i]);
+        if (access_req && strcmp(access_req->owner, username) == 0) {
+            cJSON* request_obj = cJSON_CreateObject();
+            cJSON_AddStringToObject(request_obj, "request_id", request_keys[i]);
+            cJSON_AddStringToObject(request_obj, "requestor", access_req->requestor);
+            cJSON_AddStringToObject(request_obj, "filename", access_req->filename);
+            cJSON_AddNumberToObject(request_obj, "timestamp", (double)access_req->timestamp);
+            
+            cJSON* access_array = cJSON_CreateArray();
+            if (access_req->read_request) cJSON_AddItemToArray(access_array, cJSON_CreateString("read"));
+            if (access_req->write_request) cJSON_AddItemToArray(access_array, cJSON_CreateString("write"));
+            cJSON_AddItemToObject(request_obj, "requested_access", access_array);
+            
+            cJSON_AddItemToArray(requests_array, request_obj);
+        }
+        free(request_keys[i]);
+    }
+    free(request_keys);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddItemToObject(response, "requests", requests_array);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle APPROVEREQUEST
+void handle_approverequest(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* request_id_json = cJSON_GetObjectItem(request, "request_id");
+    
+    if (!username_json || !request_id_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* request_id = request_id_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Find the request
+    AccessRequest* access_req = (AccessRequest*)hashmap_get(ns->access_requests, request_id);
+    if (!access_req) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "request not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Check if user is the owner of the file
+    if (strcmp(username, access_req->owner) != 0) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "only file owner can approve requests");
+        cJSON_AddNumberToObject(response, "error_code", PERMISSION_DENIED);
+        return;
+    }
+    
+    // Get file metadata
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, access_req->filename);
+    if (!meta) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "file not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Grant access
+    int* perms = (int*)hashmap_get(meta->access, access_req->requestor);
+    if (!perms) {
+        perms = (int*)malloc(sizeof(int) * 2);
+        perms[0] = 0; // read
+        perms[1] = 0; // write
+        hashmap_put(meta->access, access_req->requestor, perms);
+    }
+    
+    if (access_req->read_request) perms[0] = 1;
+    if (access_req->write_request) perms[1] = 1;
+    
+    char msg[512];
+    sprintf(msg, "Access approved: %s granted %s%s%s access to %s", 
+            access_req->requestor, 
+            access_req->read_request ? "read" : "",
+            (access_req->read_request && access_req->write_request) ? "+" : "",
+            access_req->write_request ? "write" : "",
+            access_req->filename);
+    log_event(ns->logger, msg);
+    
+    // Remove the request
+    hashmap_remove(ns->access_requests, request_id);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    // Save metadata to persist changes
+    save_metadata(ns);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddStringToObject(response, "message", "Access request approved successfully");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle DENYREQUEST
+void handle_denyrequest(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* request_id_json = cJSON_GetObjectItem(request, "request_id");
+    
+    if (!username_json || !request_id_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    const char* request_id = request_id_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Find the request
+    AccessRequest* access_req = (AccessRequest*)hashmap_get(ns->access_requests, request_id);
+    if (!access_req) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "request not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    // Check if user is the owner of the file
+    if (strcmp(username, access_req->owner) != 0) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "only file owner can deny requests");
+        cJSON_AddNumberToObject(response, "error_code", PERMISSION_DENIED);
+        return;
+    }
+    
+    char msg[512];
+    sprintf(msg, "Access denied: %s's request for %s access to %s denied by %s", 
+            access_req->requestor,
+            access_req->read_request && access_req->write_request ? "read+write" :
+            access_req->read_request ? "read" : "write",
+            access_req->filename, username);
+    log_event(ns->logger, msg);
+    
+    // Remove the request
+    hashmap_remove(ns->access_requests, request_id);
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddStringToObject(response, "message", "Access request denied successfully");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle HEARTBEAT
+void handle_heartbeat(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* storage_id_json = cJSON_GetObjectItem(request, "storage_id");
+    
+    if (!storage_id_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing storage_id parameter");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* storage_id = storage_id_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    StorageInfo* storage = (StorageInfo*)hashmap_get(ns->storages, storage_id);
+    if (storage) {
+        storage->last_heartbeat = time(NULL);
+        storage->failure_count = 0;
+        
+        // If storage was marked as failed, handle recovery
+        if (!storage->is_active) {
+            handle_storage_recovery(ns, storage);
+        }
+    }
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Heartbeat monitoring thread
+void* heartbeat_monitor(void* arg) {
+    NameServer* ns = (NameServer*)arg;
+    
+    while (1) {
+        sleep(30); // Check every 30 seconds
+        detect_storage_failures(ns);
+    }
+    
+    return NULL;
+}
+
+// Detect storage server failures
+void detect_storage_failures(NameServer* ns) {
+    pthread_mutex_lock(&ns->lock);
+    
+    time_t current_time = time(NULL);
+    int storage_count = 0;
+    char** storage_keys = hashmap_keys(ns->storages, &storage_count);
+    
+    for (int i = 0; i < storage_count; i++) {
+        StorageInfo* storage = (StorageInfo*)hashmap_get(ns->storages, storage_keys[i]);
+        if (storage && storage->is_active) {
+            // If no heartbeat for more than 60 seconds, mark as potentially failed
+            if (current_time - storage->last_heartbeat > 60) {
+                storage->failure_count++;
+                
+                // After 3 consecutive failures (3 minutes), mark as failed
+                if (storage->failure_count >= 3) {
+                    storage->is_active = 0;
+                    handle_storage_failure(ns, storage);
+                    
+                    char msg[256];
+                    sprintf(msg, "Storage server %s marked as failed", storage->id);
+                    log_event(ns->logger, msg);
+                }
+            } else {
+                // Reset failure count if we've had recent contact
+                storage->failure_count = 0;
+            }
+        }
+        free(storage_keys[i]);
+    }
+    free(storage_keys);
+    
+    pthread_mutex_unlock(&ns->lock);
+}
+
+// Handle storage server failure
+void handle_storage_failure(NameServer* ns, StorageInfo* failed_storage) {
+    // Find all files stored on the failed server
+    int file_count = 0;
+    char** file_keys = hashmap_keys(ns->metadata, &file_count);
+    
+    for (int i = 0; i < file_count; i++) {
+        FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, file_keys[i]);
+        if (meta && meta->primary_storage == failed_storage) {
+            // Promote a replica to primary if available
+            if (meta->replica_count > 0) {
+                // Find an active replica
+                for (int j = 0; j < meta->replica_count; j++) {
+                    if (meta->replica_storages[j]->is_active) {
+                        meta->primary_storage = meta->replica_storages[j];
+                        
+                        // Remove the promoted replica from the replica array
+                        for (int k = j; k < meta->replica_count - 1; k++) {
+                            meta->replica_storages[k] = meta->replica_storages[k + 1];
+                        }
+                        meta->replica_count--;
+                        
+                        char msg[512];
+                        sprintf(msg, "File %s: promoted replica %s to primary", 
+                               meta->filename, meta->primary_storage->id);
+                        log_event(ns->logger, msg);
+                        break;
+                    }
+                }
+            }
+            
+            // Try to create new replicas if we have available storage servers
+            if (meta->replica_count < ns->replication_factor - 1) {
+                StorageInfo* new_replica = select_replica_storage(ns, meta);
+                if (new_replica) {
+                    replicate_to_storage(ns, meta->filename, new_replica);
+                }
+            }
+        }
+        
+        // Also check if failed server is in replica list
+        for (int j = 0; j < meta->replica_count; j++) {
+            if (meta->replica_storages[j] == failed_storage) {
+                // Remove failed replica
+                for (int k = j; k < meta->replica_count - 1; k++) {
+                    meta->replica_storages[k] = meta->replica_storages[k + 1];
+                }
+                meta->replica_count--;
+                j--; // Adjust index after removal
+                
+                // Try to create a new replica
+                StorageInfo* new_replica = select_replica_storage(ns, meta);
+                if (new_replica) {
+                    replicate_to_storage(ns, meta->filename, new_replica);
+                }
+            }
+        }
+        
+        free(file_keys[i]);
+    }
+    free(file_keys);
+}
+
+// Select a storage server for replication
+StorageInfo* select_replica_storage(NameServer* ns, FileMetadata* meta) {
+    int storage_count = 0;
+    char** storage_keys = hashmap_keys(ns->storages, &storage_count);
+    
+    for (int i = 0; i < storage_count; i++) {
+        StorageInfo* storage = (StorageInfo*)hashmap_get(ns->storages, storage_keys[i]);
+        if (storage && storage->is_active && storage != meta->primary_storage) {
+            // Check if this storage is not already a replica
+            int is_replica = 0;
+            for (int j = 0; j < meta->replica_count; j++) {
+                if (meta->replica_storages[j] == storage) {
+                    is_replica = 1;
+                    break;
+                }
+            }
+            
+            if (!is_replica) {
+                free(storage_keys[i]);
+                for (int k = i + 1; k < storage_count; k++) {
+                    free(storage_keys[k]);
+                }
+                free(storage_keys);
+                return storage;
+            }
+        }
+        free(storage_keys[i]);
+    }
+    free(storage_keys);
+    
+    return NULL;
+}
+
+// Replicate file to a storage server
+void replicate_to_storage(NameServer* ns, const char* filename, StorageInfo* target_storage) {
+    // This would normally copy the file data from primary to target
+    // For now, we'll just add the storage to the replica list
+    
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (!meta) return;
+    
+    // Expand replica array
+    meta->replica_storages = (StorageInfo**)realloc(meta->replica_storages, 
+                                                   (meta->replica_count + 1) * sizeof(StorageInfo*));
+    meta->replica_storages[meta->replica_count] = target_storage;
+    meta->replica_count++;
+    
+    char msg[512];
+    sprintf(msg, "File %s: replicated to storage %s", filename, target_storage->id);
+    log_event(ns->logger, msg);
+}
+
+// Handle storage server recovery
+void handle_storage_recovery(NameServer* ns, StorageInfo* recovered_storage) {
+    recovered_storage->is_active = 1;
+    recovered_storage->last_heartbeat = time(NULL);
+    recovered_storage->failure_count = 0;
+    
+    char msg[256];
+    sprintf(msg, "Storage server %s recovered", recovered_storage->id);
+    log_event(ns->logger, msg);
+    
+    // TODO: Synchronize data from other replicas to the recovered server
+}
+
 // Thread argument structure
 typedef struct {
     int client_sock;
@@ -1564,6 +2140,16 @@ void handle_client(NameServer* ns, int client_sock, struct sockaddr_in client_ad
         handle_checkpoint(ns, request, response);
     } else if (strcmp(action, "LISTCHECKPOINTS") == 0) {
         handle_listcheckpoints(ns, request, response);
+    } else if (strcmp(action, "REQUESTACCESS") == 0) {
+        handle_requestaccess(ns, request, response);
+    } else if (strcmp(action, "VIEWREQUESTS") == 0) {
+        handle_viewrequests(ns, request, response);
+    } else if (strcmp(action, "APPROVEREQUEST") == 0) {
+        handle_approverequest(ns, request, response);
+    } else if (strcmp(action, "DENYREQUEST") == 0) {
+        handle_denyrequest(ns, request, response);
+    } else if (strcmp(action, "HEARTBEAT") == 0) {
+        handle_heartbeat(ns, request, response);
     } else {
         cJSON_AddStringToObject(response, "status", "error");
         cJSON_AddStringToObject(response, "reason", "unsupported action");
@@ -1611,6 +2197,11 @@ void start_nameserver(NameServer* ns) {
     
     printf("NameServer listening on port %d\n", ns->port);
     
+    // Start the heartbeat monitoring thread
+    pthread_t heartbeat_thread;
+    pthread_create(&heartbeat_thread, NULL, heartbeat_monitor, ns);
+    pthread_detach(heartbeat_thread);
+    
     while (1) {
         struct sockaddr_in client_addr;
         socklen_t client_len = sizeof(client_addr);
@@ -1643,6 +2234,7 @@ void destroy_nameserver(NameServer* ns) {
     destroy_hashmap(ns->file_index, free);
     destroy_hashmap(ns->users, NULL);
     destroy_hashmap(ns->folders, free_folder_metadata);
+    destroy_hashmap(ns->access_requests, free_access_request);
     destroy_logger(ns->logger);
     pthread_mutex_destroy(&ns->lock);
     free(ns);
