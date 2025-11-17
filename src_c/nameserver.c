@@ -83,6 +83,15 @@ static void free_storage_info(void* ptr) {
     free(info);
 }
 
+// Helper: Free ClientInfo
+static void free_client_info(void* ptr) {
+    ClientInfo* info = (ClientInfo*)ptr;
+    if (!info) return;
+    free(info->username);
+    free(info->ip_address);
+    free(info);
+}
+
 // Create name server
 NameServer* create_nameserver(int port) {
     NameServer* ns = (NameServer*)malloc(sizeof(NameServer));
@@ -94,6 +103,7 @@ NameServer* create_nameserver(int port) {
     ns->users = create_hashmap(64);
     ns->folders = create_hashmap(64);
     ns->access_requests = create_hashmap(128);
+    ns->clients = create_hashmap(64);
     pthread_mutex_init(&ns->lock, NULL);
     ns->next_storage_id = 1;
     ns->replication_factor = 2;  // Default: primary + 1 replica
@@ -152,9 +162,37 @@ void load_metadata(NameServer* ns) {
                     storage->id = strdup(cJSON_GetObjectItem(storage_json, "id")->valuestring);
                     storage->host = strdup(cJSON_GetObjectItem(storage_json, "host")->valuestring);
                     storage->port = cJSON_GetObjectItem(storage_json, "port")->valueint;
+                    storage->is_active = 0;  // Initially inactive until storage server registers
+                    storage->last_heartbeat = 0;
+                    storage->failure_count = 0;
                     
                     // Create metadata
                     FileMetadata* meta = create_file_metadata(filename, owner_json->valuestring, storage);
+                    
+                    // Load replicas if present
+                    cJSON* replicas_json = cJSON_GetObjectItem(file, "replicas");
+                    if (replicas_json && cJSON_IsArray(replicas_json)) {
+                        int replica_array_size = cJSON_GetArraySize(replicas_json);
+                        if (replica_array_size > 0) {
+                            meta->replica_storages = (StorageInfo**)malloc(replica_array_size * sizeof(StorageInfo*));
+                            meta->replica_count = 0;
+                            
+                            for (int r = 0; r < replica_array_size; r++) {
+                                cJSON* replica_obj = cJSON_GetArrayItem(replicas_json, r);
+                                if (replica_obj) {
+                                    StorageInfo* replica = (StorageInfo*)malloc(sizeof(StorageInfo));
+                                    replica->id = strdup(cJSON_GetObjectItem(replica_obj, "id")->valuestring);
+                                    replica->host = strdup(cJSON_GetObjectItem(replica_obj, "host")->valuestring);
+                                    replica->port = cJSON_GetObjectItem(replica_obj, "port")->valueint;
+                                    replica->is_active = 0;  // Initially inactive until storage server registers
+                                    replica->last_heartbeat = 0;
+                                    replica->failure_count = 0;
+                                    meta->replica_storages[meta->replica_count] = replica;
+                                    meta->replica_count++;
+                                }
+                            }
+                        }
+                    }
                     
                     // Load access control
                     if (access_json) {
@@ -269,6 +307,21 @@ void save_metadata(NameServer* ns) {
         cJSON_AddNumberToObject(storage_obj, "port", meta->primary_storage->port);
         cJSON_AddItemToObject(file_obj, "storage", storage_obj);
         
+        // Replica info
+        if (meta->replica_count > 0 && meta->replica_storages) {
+            cJSON* replicas_array = cJSON_CreateArray();
+            for (int j = 0; j < meta->replica_count; j++) {
+                if (meta->replica_storages[j]) {
+                    cJSON* replica_obj = cJSON_CreateObject();
+                    cJSON_AddStringToObject(replica_obj, "id", meta->replica_storages[j]->id);
+                    cJSON_AddStringToObject(replica_obj, "host", meta->replica_storages[j]->host);
+                    cJSON_AddNumberToObject(replica_obj, "port", meta->replica_storages[j]->port);
+                    cJSON_AddItemToArray(replicas_array, replica_obj);
+                }
+            }
+            cJSON_AddItemToObject(file_obj, "replicas", replicas_array);
+        }
+        
         // Access control
         cJSON* access_obj = cJSON_CreateObject();
         int access_count = 0;
@@ -336,6 +389,7 @@ void save_metadata(NameServer* ns) {
 void register_storage(NameServer* ns, cJSON* request, cJSON* response) {
     cJSON* host_json = cJSON_GetObjectItem(request, "host");
     cJSON* port_json = cJSON_GetObjectItem(request, "port");
+    cJSON* storage_id_json = cJSON_GetObjectItem(request, "storage_id");
     
     if (!host_json || !port_json) {
         cJSON_AddStringToObject(response, "status", "error");
@@ -346,8 +400,68 @@ void register_storage(NameServer* ns, cJSON* request, cJSON* response) {
     
     pthread_mutex_lock(&ns->lock);
     
+    // Use provided storage_id or generate a new one
     char storage_id[32];
-    sprintf(storage_id, "store%d", ns->next_storage_id++);
+    if (storage_id_json && storage_id_json->valuestring) {
+        strncpy(storage_id, storage_id_json->valuestring, sizeof(storage_id) - 1);
+        storage_id[sizeof(storage_id) - 1] = '\0';
+    } else {
+        sprintf(storage_id, "store%d", ns->next_storage_id++);
+    }
+    
+    // Check if this storage server is re-registering
+    StorageInfo* existing = (StorageInfo*)hashmap_get(ns->storages, storage_id);
+    if (existing) {
+        // Storage server is reconnecting - mark it as active
+        existing->is_active = 1;
+        existing->last_heartbeat = time(NULL);
+        existing->failure_count = 0;
+        
+        // Update all file metadata that references this storage to ensure pointers are correct
+        int file_count_reconnect;
+        char** file_keys_reconnect = hashmap_keys(ns->metadata, &file_count_reconnect);
+        for (int i = 0; i < file_count_reconnect; i++) {
+            FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, file_keys_reconnect[i]);
+            if (meta) {
+                // Update primary storage pointer if it matches
+                if (meta->primary_storage && strcmp(meta->primary_storage->id, storage_id) == 0) {
+                    if (meta->primary_storage != existing) {
+                        // Free the old pointer and use the active one
+                        if (meta->primary_storage != existing) {
+                            // Only free if it's truly a different object
+                            free(meta->primary_storage->id);
+                            free(meta->primary_storage->host);
+                            free(meta->primary_storage);
+                        }
+                        meta->primary_storage = existing;
+                    }
+                }
+                // Update replica storage pointers if they match
+                for (int j = 0; j < meta->replica_count; j++) {
+                    if (meta->replica_storages[j] && strcmp(meta->replica_storages[j]->id, storage_id) == 0) {
+                        if (meta->replica_storages[j] != existing) {
+                            free(meta->replica_storages[j]->id);
+                            free(meta->replica_storages[j]->host);
+                            free(meta->replica_storages[j]);
+                            meta->replica_storages[j] = existing;
+                        }
+                    }
+                }
+            }
+            free(file_keys_reconnect[i]);
+        }
+        free(file_keys_reconnect);
+        
+        char msg[256];
+        sprintf(msg, "Storage server reconnected: %s at %s:%d", storage_id, existing->host, existing->port);
+        log_event(ns->logger, msg);
+        
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "ok");
+        cJSON_AddStringToObject(response, "storage_id", storage_id);
+        cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+        return;
+    }
     
     StorageInfo* info = (StorageInfo*)malloc(sizeof(StorageInfo));
     info->id = strdup(storage_id);
@@ -358,6 +472,31 @@ void register_storage(NameServer* ns, cJSON* request, cJSON* response) {
     info->failure_count = 0;
     
     hashmap_put(ns->storages, storage_id, info);
+    
+    // Update any file metadata that references this storage ID to use the new active StorageInfo
+    int file_count;
+    char** file_keys = hashmap_keys(ns->metadata, &file_count);
+    for (int i = 0; i < file_count; i++) {
+        FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, file_keys[i]);
+        if (meta && meta->primary_storage && strcmp(meta->primary_storage->id, storage_id) == 0) {
+            // Free the old inactive storage info and point to the new active one
+            free(meta->primary_storage->id);
+            free(meta->primary_storage->host);
+            free(meta->primary_storage);
+            meta->primary_storage = info;
+        }
+        // Also update replicas
+        for (int j = 0; j < meta->replica_count; j++) {
+            if (meta->replica_storages[j] && strcmp(meta->replica_storages[j]->id, storage_id) == 0) {
+                free(meta->replica_storages[j]->id);
+                free(meta->replica_storages[j]->host);
+                free(meta->replica_storages[j]);
+                meta->replica_storages[j] = info;
+            }
+        }
+        free(file_keys[i]);
+    }
+    free(file_keys);
     
     pthread_mutex_unlock(&ns->lock);
     
@@ -503,16 +642,50 @@ void handle_create(NameServer* ns, cJSON* request, cJSON* response) {
     
     cJSON_Delete(create_resp);
     
-    // Asynchronously replicate to replica servers
+    // Replicate to replica servers synchronously
     pthread_mutex_lock(&ns->lock);
     FileMetadata* existing_meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
-    if (existing_meta) {
-        for (int i = 0; i < existing_meta->replica_count; i++) {
-            // Create file on replica storage (asynchronously)
-            replicate_to_storage(ns, filename, existing_meta->replica_storages[i]);
+    int replica_count_local = 0;
+    StorageInfo* replicas_to_sync[10];  // Max 10 replicas
+    
+    if (existing_meta && existing_meta->replica_count > 0) {
+        for (int i = 0; i < existing_meta->replica_count && i < 10; i++) {
+            replicas_to_sync[replica_count_local++] = existing_meta->replica_storages[i];
         }
     }
     pthread_mutex_unlock(&ns->lock);
+    
+    // Now replicate outside of the lock to avoid blocking
+    for (int i = 0; i < replica_count_local; i++) {
+        StorageInfo* replica = replicas_to_sync[i];
+        if (!replica || !replica->is_active) continue;
+        
+        int replica_sock = socket(AF_INET, SOCK_STREAM, 0);
+        if (replica_sock < 0) continue;
+        
+        struct sockaddr_in replica_addr;
+        replica_addr.sin_family = AF_INET;
+        replica_addr.sin_port = htons(replica->port);
+        inet_pton(AF_INET, replica->host, &replica_addr.sin_addr);
+        
+        if (connect(replica_sock, (struct sockaddr*)&replica_addr, sizeof(replica_addr)) == 0) {
+            cJSON* replica_req = cJSON_CreateObject();
+            cJSON_AddStringToObject(replica_req, "action", "CREATE_FILE");
+            cJSON_AddStringToObject(replica_req, "filename", filename);
+            
+            send_json(replica_sock, replica_req);
+            cJSON* replica_resp = recv_json(replica_sock);
+            
+            if (replica_resp) {
+                char msg[256];
+                sprintf(msg, "Replicated %s to %s", filename, replica->id);
+                log_event(ns->logger, msg);
+                cJSON_Delete(replica_resp);
+            }
+            cJSON_Delete(replica_req);
+        }
+        close(replica_sock);
+    }
     
     save_metadata(ns);
     
@@ -568,35 +741,34 @@ void handle_get_location(NameServer* ns, cJSON* request, cJSON* response) {
         return;
     }
     
-    // Try primary storage first, then replicas if primary is down
-    StorageInfo* active_storage = NULL;
+    // Return primary storage and all replicas for client-side failover
+    cJSON* storage_obj = cJSON_CreateObject();
     
-    if (meta->primary_storage && meta->primary_storage->is_active) {
-        active_storage = meta->primary_storage;
-    } else {
-        // Primary is down, try replicas
-        for (int i = 0; i < meta->replica_count; i++) {
-            if (meta->replica_storages[i]->is_active) {
-                active_storage = meta->replica_storages[i];
-                break;
-            }
-        }
+    // Add primary storage
+    if (meta->primary_storage) {
+        cJSON_AddStringToObject(storage_obj, "id", meta->primary_storage->id);
+        cJSON_AddStringToObject(storage_obj, "host", meta->primary_storage->host);
+        cJSON_AddNumberToObject(storage_obj, "port", meta->primary_storage->port);
+        cJSON_AddBoolToObject(storage_obj, "is_active", meta->primary_storage->is_active);
     }
     
-    if (!active_storage) {
-        pthread_mutex_unlock(&ns->lock);
-        cJSON_AddStringToObject(response, "status", "error");
-        cJSON_AddStringToObject(response, "reason", "no active storage available");
-        cJSON_AddNumberToObject(response, "error_code", STORAGE_SERVER_UNAVAILABLE);
-        return;
+    // Add replicas array for client-side fallback
+    if (meta->replica_count > 0) {
+        cJSON* replicas_array = cJSON_CreateArray();
+        for (int i = 0; i < meta->replica_count; i++) {
+            if (meta->replica_storages[i]) {
+                cJSON* replica_obj = cJSON_CreateObject();
+                cJSON_AddStringToObject(replica_obj, "id", meta->replica_storages[i]->id);
+                cJSON_AddStringToObject(replica_obj, "host", meta->replica_storages[i]->host);
+                cJSON_AddNumberToObject(replica_obj, "port", meta->replica_storages[i]->port);
+                cJSON_AddBoolToObject(replica_obj, "is_active", meta->replica_storages[i]->is_active);
+                cJSON_AddItemToArray(replicas_array, replica_obj);
+            }
+        }
+        cJSON_AddItemToObject(storage_obj, "replicas", replicas_array);
     }
     
     pthread_mutex_unlock(&ns->lock);
-    
-    cJSON* storage_obj = cJSON_CreateObject();
-    cJSON_AddStringToObject(storage_obj, "id", active_storage->id);
-    cJSON_AddStringToObject(storage_obj, "host", active_storage->host);
-    cJSON_AddNumberToObject(storage_obj, "port", active_storage->port);
     
     cJSON_AddStringToObject(response, "status", "ok");
     cJSON_AddItemToObject(response, "storage", storage_obj);
@@ -605,7 +777,7 @@ void handle_get_location(NameServer* ns, cJSON* request, cJSON* response) {
     save_metadata(ns);
     
     char msg[256];
-    sprintf(msg, "✓ Location provided: %s -> %s", filename, active_storage->id);
+    sprintf(msg, "✓ Location provided: %s -> %s", filename, meta->primary_storage ? meta->primary_storage->id : "unknown");
     log_event(ns->logger, msg);
 }
 
@@ -1850,6 +2022,146 @@ void handle_denyrequest(NameServer* ns, cJSON* request, cJSON* response) {
     cJSON_AddNumberToObject(response, "error_code", SUCCESS);
 }
 
+// Handle REGISTER_CLIENT
+void handle_register_client(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    cJSON* ip_json = cJSON_GetObjectItem(request, "ip_address");
+    cJSON* nm_port_json = cJSON_GetObjectItem(request, "nm_port");
+    cJSON* ss_port_json = cJSON_GetObjectItem(request, "ss_port");
+    
+    if (!username_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing username");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    // Check if client already registered
+    ClientInfo* existing = (ClientInfo*)hashmap_get(ns->clients, username);
+    int is_new_user = 0;
+    
+    if (existing) {
+        // Session restore - update activity status
+        existing->is_active = 1;
+        existing->connected_at = time(NULL);
+        
+        char msg[256];
+        sprintf(msg, "👤 Client session restored: %s from %s", username, existing->ip_address);
+        log_event(ns->logger, msg);
+        
+        cJSON_AddStringToObject(response, "status", "ok");
+        cJSON_AddStringToObject(response, "message", "Session restored");
+        cJSON_AddBoolToObject(response, "is_new_user", 0);
+    } else {
+        // New user - create ClientInfo
+        ClientInfo* info = (ClientInfo*)malloc(sizeof(ClientInfo));
+        info->username = strdup(username);
+        info->ip_address = ip_json ? strdup(ip_json->valuestring) : strdup("unknown");
+        info->nm_port = nm_port_json ? nm_port_json->valueint : 0;
+        info->ss_port = ss_port_json ? ss_port_json->valueint : 0;
+        info->connected_at = time(NULL);
+        info->is_active = 1;
+        
+        hashmap_put(ns->clients, username, info);
+        
+        // Also add to users set if not already there
+        if (!hashmap_get(ns->users, username)) {
+            hashmap_put(ns->users, username, (void*)1);
+            is_new_user = 1;
+        }
+        
+        char msg[256];
+        sprintf(msg, "👤 New client registered: %s from %s", username, info->ip_address);
+        log_event(ns->logger, msg);
+        
+        cJSON_AddStringToObject(response, "status", "ok");
+        cJSON_AddStringToObject(response, "message", "Client registered successfully");
+        cJSON_AddBoolToObject(response, "is_new_user", is_new_user);
+    }
+    
+    pthread_mutex_unlock(&ns->lock);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle DISCONNECT_CLIENT
+void handle_disconnect_client(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* username_json = cJSON_GetObjectItem(request, "username");
+    
+    if (!username_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing username");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* username = username_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    ClientInfo* info = (ClientInfo*)hashmap_get(ns->clients, username);
+    if (info) {
+        info->is_active = 0;
+        
+        char msg[256];
+        sprintf(msg, "👤 Client disconnected: %s", username);
+        log_event(ns->logger, msg);
+    }
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddStringToObject(response, "message", "Client disconnected");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Handle GET_REPLICAS - Returns list of replica servers for a file
+void handle_get_replicas(NameServer* ns, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    
+    if (!filename_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing filename");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    
+    pthread_mutex_lock(&ns->lock);
+    
+    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
+    if (!meta) {
+        pthread_mutex_unlock(&ns->lock);
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "file not found");
+        cJSON_AddNumberToObject(response, "error_code", FILE_NOT_FOUND);
+        return;
+    }
+    
+    cJSON* replicas_array = cJSON_CreateArray();
+    
+    // Add replica servers
+    for (int i = 0; i < meta->replica_count; i++) {
+        if (meta->replica_storages[i] && meta->replica_storages[i]->is_active) {
+            cJSON* replica = cJSON_CreateObject();
+            cJSON_AddStringToObject(replica, "id", meta->replica_storages[i]->id);
+            cJSON_AddStringToObject(replica, "host", meta->replica_storages[i]->host);
+            cJSON_AddNumberToObject(replica, "port", meta->replica_storages[i]->port);
+            cJSON_AddItemToArray(replicas_array, replica);
+        }
+    }
+    
+    pthread_mutex_unlock(&ns->lock);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddItemToObject(response, "replicas", replicas_array);
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
 // Handle HEARTBEAT
 void handle_heartbeat(NameServer* ns, cJSON* request, cJSON* response) {
     cJSON* storage_id_json = cJSON_GetObjectItem(request, "storage_id");
@@ -1964,8 +2276,16 @@ void handle_storage_failure(NameServer* ns, StorageInfo* failed_storage) {
             // Try to create new replicas if we have available storage servers
             if (meta->replica_count < ns->replication_factor - 1) {
                 StorageInfo* new_replica = select_replica_storage(ns, meta);
-                if (new_replica) {
-                    replicate_to_storage(ns, meta->filename, new_replica);
+                if (new_replica && meta->replica_storages) {
+                    // Add new replica without realloc - check capacity first
+                    if (meta->replica_count < ns->replication_factor - 1) {
+                        meta->replica_storages[meta->replica_count] = new_replica;
+                        meta->replica_count++;
+                        
+                        char msg[256];
+                        sprintf(msg, "Added replica %s for file %s", new_replica->id, meta->filename);
+                        log_event(ns->logger, msg);
+                    }
                 }
             }
         }
@@ -1982,8 +2302,17 @@ void handle_storage_failure(NameServer* ns, StorageInfo* failed_storage) {
                 
                 // Try to create a new replica
                 StorageInfo* new_replica = select_replica_storage(ns, meta);
-                if (new_replica) {
-                    replicate_to_storage(ns, meta->filename, new_replica);
+                if (new_replica && meta->replica_storages) {
+                    // Add new replica safely
+                    if (meta->replica_count < ns->replication_factor - 1) {
+                        meta->replica_storages[meta->replica_count] = new_replica;
+                        meta->replica_count++;
+                        
+                        char msg[256];
+                        sprintf(msg, "Replaced failed replica with %s for file %s", 
+                               new_replica->id, meta->filename);
+                        log_event(ns->logger, msg);
+                    }
                 }
             }
         }
@@ -2024,25 +2353,6 @@ StorageInfo* select_replica_storage(NameServer* ns, FileMetadata* meta) {
     free(storage_keys);
     
     return NULL;
-}
-
-// Replicate file to a storage server
-void replicate_to_storage(NameServer* ns, const char* filename, StorageInfo* target_storage) {
-    // This would normally copy the file data from primary to target
-    // For now, we'll just add the storage to the replica list
-    
-    FileMetadata* meta = (FileMetadata*)hashmap_get(ns->metadata, filename);
-    if (!meta) return;
-    
-    // Expand replica array
-    meta->replica_storages = (StorageInfo**)realloc(meta->replica_storages, 
-                                                   (meta->replica_count + 1) * sizeof(StorageInfo*));
-    meta->replica_storages[meta->replica_count] = target_storage;
-    meta->replica_count++;
-    
-    char msg[512];
-    sprintf(msg, "File %s: replicated to storage %s", filename, target_storage->id);
-    log_event(ns->logger, msg);
 }
 
 // Handle storage server recovery
@@ -2150,6 +2460,12 @@ void handle_client(NameServer* ns, int client_sock, struct sockaddr_in client_ad
         handle_denyrequest(ns, request, response);
     } else if (strcmp(action, "HEARTBEAT") == 0) {
         handle_heartbeat(ns, request, response);
+    } else if (strcmp(action, "REGISTER_CLIENT") == 0) {
+        handle_register_client(ns, request, response);
+    } else if (strcmp(action, "DISCONNECT_CLIENT") == 0) {
+        handle_disconnect_client(ns, request, response);
+    } else if (strcmp(action, "GET_REPLICAS") == 0) {
+        handle_get_replicas(ns, request, response);
     } else {
         cJSON_AddStringToObject(response, "status", "error");
         cJSON_AddStringToObject(response, "reason", "unsupported action");

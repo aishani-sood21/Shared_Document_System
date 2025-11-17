@@ -43,6 +43,7 @@ StorageServer* create_storageserver(const char* host, int port, const char* ns_h
     StorageServer* ss = (StorageServer*)malloc(sizeof(StorageServer));
     ss->host = strdup(host);
     ss->port = port;
+    ss->storage_id = NULL;  // Will be set during registration
     ss->logger = create_logger("StorageServer", SS_LOG_FILE);
     ss->nameserver_host = strdup(ns_host);
     ss->nameserver_port = ns_port;
@@ -84,6 +85,7 @@ int register_with_nameserver(StorageServer* ss) {
     
     cJSON* request = cJSON_CreateObject();
     cJSON_AddStringToObject(request, "action", "REGISTER_STORAGE");
+    cJSON_AddStringToObject(request, "storage_id", ss->storage_id);  // Send the storage ID
     cJSON_AddStringToObject(request, "host", ss->host);
     cJSON_AddNumberToObject(request, "port", ss->port);
     
@@ -96,6 +98,7 @@ int register_with_nameserver(StorageServer* ss) {
         cJSON* storage_id = cJSON_GetObjectItem(response, "storage_id");
         if (storage_id) {
             printf("Registered storage: %s\n", storage_id->valuestring);
+            ss->storage_id = strdup(storage_id->valuestring);  // Store the storage ID
         }
         cJSON_Delete(response);
         close(sock);
@@ -442,6 +445,9 @@ void handle_unlock_sentence(StorageServer* ss, cJSON* request, cJSON* response) 
     write_file_content(filepath, new_content);
     free(new_content);
     free_string_array(sentences);
+    
+    // Trigger asynchronous replication (non-blocking)
+    trigger_async_replication(ss, filename);
     
     // Update file stats in nameserver
     int word_count = 0;
@@ -889,6 +895,9 @@ void handle_client(StorageServer* ss, int client_sock, struct sockaddr_in client
         } else if (strcmp(action, "LISTCHECKPOINTS") == 0) {
             handle_listcheckpoints(ss, request, response);
             send_json(client_sock, response);
+        } else if (strcmp(action, "REPLICATE_FILE") == 0) {
+            handle_replicate_file(ss, request, response);
+            send_json(client_sock, response);
         } else {
             cJSON_AddStringToObject(response, "status", "error");
             cJSON_AddStringToObject(response, "reason", "unknown action");
@@ -899,6 +908,190 @@ void handle_client(StorageServer* ss, int client_sock, struct sockaddr_in client
         cJSON_Delete(response);
         cJSON_Delete(request);
     }
+}
+
+// Heartbeat thread function
+void* heartbeat_thread(void* arg) {
+    StorageServer* ss = (StorageServer*)arg;
+    
+    while (1) {
+        sleep(30); // Send heartbeat every 30 seconds
+        
+        int sock = socket(AF_INET, SOCK_STREAM, 0);
+        if (sock < 0) {
+            continue; // Skip this heartbeat if socket creation fails
+        }
+        
+        struct sockaddr_in ns_addr;
+        ns_addr.sin_family = AF_INET;
+        ns_addr.sin_port = htons(ss->nameserver_port);
+        inet_pton(AF_INET, ss->nameserver_host, &ns_addr.sin_addr);
+        
+        if (connect(sock, (struct sockaddr*)&ns_addr, sizeof(ns_addr)) == 0) {
+            cJSON* request = cJSON_CreateObject();
+            cJSON_AddStringToObject(request, "action", "HEARTBEAT");
+            cJSON_AddStringToObject(request, "storage_id", ss->storage_id);
+            
+            send_json(sock, request);
+            
+            // Don't wait for response, just close
+            cJSON_Delete(request);
+        }
+        
+        close(sock);
+    }
+    
+    return NULL;
+}
+
+// Handle REPLICATE_FILE - Receive replicated file content
+void handle_replicate_file(StorageServer* ss, cJSON* request, cJSON* response) {
+    cJSON* filename_json = cJSON_GetObjectItem(request, "filename");
+    cJSON* content_json = cJSON_GetObjectItem(request, "content");
+    
+    if (!filename_json || !content_json) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "missing parameters");
+        cJSON_AddNumberToObject(response, "error_code", MISSING_PARAMETER);
+        return;
+    }
+    
+    const char* filename = filename_json->valuestring;
+    const char* content = content_json->valuestring;
+    
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
+    // Write replicated content
+    if (write_file_content(filepath, content) < 0) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "write failed");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_REQUEST);
+        return;
+    }
+    
+    char msg[256];
+    sprintf(msg, "✓ File replicated: %s (%zu bytes)", filename, strlen(content));
+    log_event(ss->logger, msg);
+    
+    cJSON_AddStringToObject(response, "status", "ok");
+    cJSON_AddNumberToObject(response, "error_code", SUCCESS);
+}
+
+// Async replication thread argument
+typedef struct {
+    char* filename;
+    char* host;
+    int port;
+    StorageServer* ss;
+} ReplicationArgs;
+
+// Async replication thread
+void* async_replicate_thread(void* arg) {
+    ReplicationArgs* args = (ReplicationArgs*)arg;
+    
+    // Connect to replica storage
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) {
+        free(args->filename);
+        free(args->host);
+        free(args);
+        return NULL;
+    }
+    
+    struct sockaddr_in replica_addr;
+    replica_addr.sin_family = AF_INET;
+    replica_addr.sin_port = htons(args->port);
+    inet_pton(AF_INET, args->host, &replica_addr.sin_addr);
+    
+    if (connect(sock, (struct sockaddr*)&replica_addr, sizeof(replica_addr)) == 0) {
+        // Read the file content
+        char filepath[512];
+        snprintf(filepath, sizeof(filepath), "%s/%s", DATA_DIR, args->filename);
+        char* content = read_file_content(filepath);
+        
+        if (content) {
+            // Send REPLICATE_FILE command
+            cJSON* request = cJSON_CreateObject();
+            cJSON_AddStringToObject(request, "action", "REPLICATE_FILE");
+            cJSON_AddStringToObject(request, "filename", args->filename);
+            cJSON_AddStringToObject(request, "content", content);
+            
+            send_json(sock, request);
+            cJSON* response = recv_json(sock);
+            
+            if (response) {
+                cJSON_Delete(response);
+            }
+            cJSON_Delete(request);
+            free(content);
+        }
+    }
+    
+    close(sock);
+    free(args->filename);
+    free(args->host);
+    free(args);
+    return NULL;
+}
+
+// Trigger asynchronous replication
+void trigger_async_replication(StorageServer* ss, const char* filename) {
+    // Ask nameserver for replicas
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) return;
+    
+    struct sockaddr_in ns_addr;
+    ns_addr.sin_family = AF_INET;
+    ns_addr.sin_port = htons(ss->nameserver_port);
+    inet_pton(AF_INET, ss->nameserver_host, &ns_addr.sin_addr);
+    
+    if (connect(sock, (struct sockaddr*)&ns_addr, sizeof(ns_addr)) < 0) {
+        close(sock);
+        return;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "GET_REPLICAS");
+    cJSON_AddStringToObject(request, "filename", filename);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) return;
+    
+    cJSON* replicas = cJSON_GetObjectItem(response, "replicas");
+    if (replicas && cJSON_IsArray(replicas)) {
+        int count = cJSON_GetArraySize(replicas);
+        for (int i = 0; i < count; i++) {
+            cJSON* replica = cJSON_GetArrayItem(replicas, i);
+            cJSON* host_json = cJSON_GetObjectItem(replica, "host");
+            cJSON* port_json = cJSON_GetObjectItem(replica, "port");
+            cJSON* id_json = cJSON_GetObjectItem(replica, "id");
+            
+            // Skip if it's this server
+            if (id_json && ss->storage_id && strcmp(id_json->valuestring, ss->storage_id) == 0) {
+                continue;
+            }
+            
+            if (host_json && port_json) {
+                // Create replication thread
+                ReplicationArgs* args = (ReplicationArgs*)malloc(sizeof(ReplicationArgs));
+                args->filename = strdup(filename);
+                args->host = strdup(host_json->valuestring);
+                args->port = port_json->valueint;
+                args->ss = ss;
+                
+                pthread_t thread;
+                pthread_create(&thread, NULL, async_replicate_thread, args);
+                pthread_detach(thread);
+            }
+        }
+    }
+    
+    cJSON_Delete(response);
 }
 
 // Start storage server
@@ -928,6 +1121,11 @@ void start_storageserver(StorageServer* ss) {
     }
     
     printf("StorageServer listening on port %d\n", ss->port);
+    
+    // Start heartbeat thread
+    pthread_t hb_thread;
+    pthread_create(&hb_thread, NULL, heartbeat_thread, ss);
+    pthread_detach(hb_thread);
     
     while (1) {
         struct sockaddr_in client_addr;
@@ -972,13 +1170,17 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     
-    //char* storage_id = argv[1];  // Not used yet but available
+    char* storage_id = argv[1];
     char* host = argv[2];
     int port = atoi(argv[3]);
     char* ns_host = argv[4];
     int ns_port = atoi(argv[5]);
     
     StorageServer* ss = create_storageserver(host, port, ns_host, ns_port);
+    
+    // Set the storage ID before registration
+    if (ss->storage_id) free(ss->storage_id);
+    ss->storage_id = strdup(storage_id);
     
     if (register_with_nameserver(ss) < 0) {
         fprintf(stderr, "Failed to register with nameserver\n");

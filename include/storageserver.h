@@ -33,6 +33,7 @@ typedef struct {
     int sockfd;
     int port;
     char* host;
+    char* storage_id;        // Storage ID assigned by nameserver
     DocsLogger* logger;
     char* nameserver_host;
     int nameserver_port;

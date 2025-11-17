@@ -115,15 +115,15 @@ make
 ./bin/nameserver 8000
 
 # Terminal 2: Storage Server 1
-./bin/storageserver 9001 127.0.0.1 8000
+./bin/storageserver 1 127.0.0.1 9001 127.0.0.1 8000
 
 # Terminal 3: Storage Server 2 (for replication)
-./bin/storageserver 9002 127.0.0.1 8000
+./bin/storageserver 127.0.0.1 9002 127.0.0.1 8000
 ```
 
 ### Use Client
 ```bash
-./bin/client <username> <COMMAND> [args...]
+./bin/client
 ```
 
 ## 📝 Command Reference
@@ -184,12 +184,57 @@ ETIRW
 ./bin/client alice VIEWFOLDER projects
 ```
 
-### Checkpoints (Bonus)
+### Checkpoints (Bonus) - Version Control
 ```bash
+# Create a checkpoint (save current file state with a tag)
 ./bin/client alice CHECKPOINT file.txt v1.0
+
+# List all checkpoints for a file
 ./bin/client alice LISTCHECKPOINTS file.txt
+
+# View checkpoint content without modifying current file
 ./bin/client alice VIEWCHECKPOINT file.txt v1.0
+
+# Revert file to a previous checkpoint
 ./bin/client alice REVERT file.txt v1.0
+```
+
+**Checkpoint Workflow Example:**
+```bash
+# 1. Create file and add content
+CREATE myproject.txt
+WRITE myproject.txt
+# Enter: Initial version of my project
+# Press Ctrl+D
+
+# 2. Save first checkpoint
+CHECKPOINT myproject.txt milestone1
+
+# 3. Make changes
+WRITE myproject.txt
+# Enter: Added new features to the project
+# Press Ctrl+D
+
+# 4. Save second checkpoint
+CHECKPOINT myproject.txt milestone2
+
+# 5. Make more changes
+WRITE myproject.txt
+# Enter: Final version with bug fixes
+# Press Ctrl+D
+
+# 6. View all saved versions
+LISTCHECKPOINTS myproject.txt
+# Output shows: milestone1, milestone2 with timestamps
+
+# 7. Compare versions
+READ myproject.txt                      # Current version
+VIEWCHECKPOINT myproject.txt milestone1 # First version
+VIEWCHECKPOINT myproject.txt milestone2 # Second version
+
+# 8. Rollback to previous version if needed
+REVERT myproject.txt milestone1
+READ myproject.txt  # Now shows first version content
 ```
 
 ### Access Requests (Bonus)
@@ -202,32 +247,81 @@ ETIRW
 
 ## 🧪 Testing
 
-### Run All Tests
+### Automated Tests
 ```bash
 # Clean restart servers first
-rm -f metadata.json users.json folders.json && rm -rf data/* checkpoints/* history/*
-./bin/nameserver 8000 &
-./bin/storageserver 9001 127.0.0.1 8000 &
-./bin/storageserver 9002 127.0.0.1 8000 &
+pkill -f bin/nameserver; pkill -f bin/storageserver
+rm -f metadata.json users.json folders.json nameserver.log storageserver.log
+rm -rf data/* checkpoints/* history/*
+
+# Start servers
+./bin/nameserver &
+sleep 2
+./bin/storageserver store1 127.0.0.1 9001 127.0.0.1 8000 &
+./bin/storageserver store2 127.0.0.1 9002 127.0.0.1 8000 &
 sleep 2
 
-# Quick functional tests
-./quick_test.sh
-
-# Comprehensive system tests
-./test_complete_system.sh
-
-# Bonus features test
-./test_bonus_full.sh
-
-# Replication and fault tolerance test
-./test_replication_fault_tolerance.sh
+# Run test scripts
+./tests/quick_test.sh                    # Quick smoke tests
+./tests/test_complete_system.sh          # Comprehensive tests
+./tests/test_failover.sh                 # Fault tolerance tests
 ```
 
-### Manual Testing
-See `DEMO_COMMANDS.md` for step-by-step demonstration commands and `MANUAL_TESTING_COMPLETE.txt` for comprehensive manual testing guide.
+### Manual Testing - Checkpoint Functionality
 
+**Test 1: Basic Checkpoint Creation**
+```bash
+./bin/client
+CREATE test.txt
+WRITE test.txt
+# Enter: This is version 1
+# Press Ctrl+D
 
+CHECKPOINT test.txt v1
+# Expected: ✓ Checkpoint 'v1' created successfully
+```
+
+**Test 2: List and View Checkpoints**
+```bash
+WRITE test.txt
+# Enter: This is version 2
+CHECKPOINT test.txt v2
+
+LISTCHECKPOINTS test.txt
+# Expected: Shows v1, v2 with timestamps
+
+VIEWCHECKPOINT test.txt v1
+# Expected: Shows "This is version 1"
+
+READ test.txt
+# Expected: Shows "This is version 2" (current version unchanged)
+```
+
+**Test 3: Revert to Checkpoint**
+```bash
+REVERT test.txt v1
+READ test.txt
+# Expected: Now shows "This is version 1"
+```
+
+**Test 4: Error Cases**
+```bash
+VIEWCHECKPOINT test.txt nonexistent
+# Expected: ✗ Error: Checkpoint not found
+
+LISTCHECKPOINTS nonexistent.txt
+# Expected: ✗ Error: File not found
+```
+
+For comprehensive manual testing guide, see inline examples above and test the complete workflow.
+
+### Manual Testing - Fault Tolerance
+```bash
+# Start servers, create file with replicas
+# Kill primary storage server
+# Read file - should automatically use replica
+# Check nameserver.log for failure detection
+```
 
 ## 🔑 Key Features
 
@@ -340,11 +434,21 @@ char* join_sentences(char** sentences, int num_sentences);
 - Folders: `folders.json`
 
 ### Replication & Fault Tolerance
-- Asynchronous file replication across storage servers
-- Heartbeat-based health monitoring (every 5 seconds)
-- Automatic failure detection with configurable thresholds
-- Replica promotion on primary failure
-- Recovery protocol for returning servers
+- **Asynchronous file replication** across storage servers
+- **Heartbeat-based health monitoring** (every 5 seconds)
+- **Fast failure detection** (15-second timeout, configurable)
+- **Client-side failover** - tries replicas if primary fails
+- **Automatic replica promotion** on primary failure
+- **Recovery protocol** for returning servers
+- **Metadata-driven replication** - replica info persisted in metadata.json
+
+**How it Works:**
+1. When a file is created, replicas are assigned to other storage servers
+2. Storage servers send heartbeats every 5 seconds
+3. NameServer detects failure if no heartbeat for 15 seconds
+4. On read/write, client tries primary first, then falls back to replicas
+5. Failed storage marked inactive; replicas promoted to primary
+6. When storage recovers and reconnects, it's resynchronized automatically
 
 
   
@@ -356,14 +460,17 @@ char* join_sentences(char** sentences, int num_sentences);
 - **Asynchronous Replication**: Non-blocking file copying for performance
 - **Sentence-Level Granularity**: Balance between concurrency and complexity
 - **cJSON Library**: Robust JSON parsing for protocol implementation
-- **Heartbeat Interval**: 5 seconds for reasonable failure detection
+- **Fast Heartbeat Interval**: 5 seconds for quick failure detection (15s timeout)
+- **Client-Side Failover**: Client tries replicas if primary unreachable
+- **Metadata Persistence**: Replica information saved for recovery scenarios
 
 ### Known Limitations
-- Name Server failure requires manual restart (by design)
+- Name Server failure requires manual restart (by design - single coordinator)
 - Undo history stored on storage servers (not replicated)
-- No lock timeout mechanism (requires manual intervention)
+- No lock timeout mechanism (requires manual intervention for deadlocks)
 - Maximum 10 storage servers supported
 - Checkpoint storage on primary server only
+- Replica sync is async (brief inconsistency window possible)
 
 ## 👥 Authors
 

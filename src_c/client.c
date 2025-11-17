@@ -53,6 +53,72 @@ Client* create_client(const char* username, const char* ns_host, int ns_port) {
     return client;
 }
 
+// Register client with nameserver
+int register_client(Client* client) {
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        return -1;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "REGISTER_CLIENT");
+    cJSON_AddStringToObject(request, "username", client->username);
+    cJSON_AddStringToObject(request, "ip_address", "127.0.0.1");
+    cJSON_AddNumberToObject(request, "nm_port", 0);  // Not used in current implementation
+    cJSON_AddNumberToObject(request, "ss_port", 0);  // Not used in current implementation
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (!response) {
+        return -1;
+    }
+    
+    cJSON* status = cJSON_GetObjectItem(response, "status");
+    cJSON* is_new_user = cJSON_GetObjectItem(response, "is_new_user");
+    
+    int success = 0;
+    if (status && strcmp(status->valuestring, "ok") == 0) {
+        success = 1;
+        
+        if (is_new_user && cJSON_IsTrue(is_new_user)) {
+            printf(COLOR_GREEN "✓ Welcome! Your account has been created.\n" COLOR_RESET);
+        } else {
+            printf(COLOR_GREEN "✓ Welcome back! Your session has been restored.\n" COLOR_RESET);
+        }
+    }
+    
+    cJSON_Delete(response);
+    return success ? 0 : -1;
+}
+
+// Disconnect client from nameserver
+int disconnect_client(Client* client) {
+    int sock = connect_to_nameserver(client);
+    if (sock < 0) {
+        return -1;
+    }
+    
+    cJSON* request = cJSON_CreateObject();
+    cJSON_AddStringToObject(request, "action", "DISCONNECT_CLIENT");
+    cJSON_AddStringToObject(request, "username", client->username);
+    
+    send_json(sock, request);
+    cJSON* response = recv_json(sock);
+    
+    cJSON_Delete(request);
+    close(sock);
+    
+    if (response) {
+        cJSON_Delete(response);
+    }
+    
+    return 0;
+}
+
 // Handle VIEW
 void handle_view(Client* client, char* args) {
     int sock = connect_to_nameserver(client);
@@ -170,13 +236,33 @@ void handle_read(Client* client, char* filename) {
     cJSON* storage = cJSON_GetObjectItem(loc_resp, "storage");
     cJSON* host = cJSON_GetObjectItem(storage, "host");
     cJSON* port = cJSON_GetObjectItem(storage, "port");
+    cJSON* replicas = cJSON_GetObjectItem(storage, "replicas");
     
-    // Connect to storage
+    // Try to connect to primary storage
     int ss_sock = connect_to_storage(host->valuestring, port->valueint);
+    
+    // If primary connection fails, try replicas
+    if (ss_sock < 0 && replicas && cJSON_IsArray(replicas)) {
+        int replica_count = cJSON_GetArraySize(replicas);
+        for (int i = 0; i < replica_count && ss_sock < 0; i++) {
+            cJSON* replica = cJSON_GetArrayItem(replicas, i);
+            cJSON* replica_host = cJSON_GetObjectItem(replica, "host");
+            cJSON* replica_port = cJSON_GetObjectItem(replica, "port");
+            
+            if (replica_host && replica_port) {
+                printf(COLOR_YELLOW "⚠ Primary storage unavailable, trying replica %d...\n" COLOR_RESET, i + 1);
+                ss_sock = connect_to_storage(replica_host->valuestring, replica_port->valueint);
+                if (ss_sock >= 0) {
+                    printf(COLOR_GREEN "✓ Connected to replica storage\n" COLOR_RESET);
+                }
+            }
+        }
+    }
+    
     cJSON_Delete(loc_resp);
     
     if (ss_sock < 0) {
-        PRINT_ERROR("Could not connect to storage server");
+        PRINT_ERROR("Could not connect to storage server or any replicas");
         return;
     }
     
@@ -335,7 +421,7 @@ void handle_write(Client* client, char* args) {
     }
     cJSON_Delete(lock_resp);
     
-    printf("Locked sentence. Enter updates, one per line: \"<word_index> <content>\". End with ETIRW");
+    printf("Locked sentence. Enter updates, one per line: \"<word_index> <content>\". End with ETIRW\n");
     
     // Read updates
     char line[1024];
@@ -382,7 +468,7 @@ void handle_write(Client* client, char* args) {
     if (unlock_resp) cJSON_Delete(unlock_resp);
     
     close(ss_sock);
-    printf("Unlocked and update complete");
+    printf("Unlocked and update complete\n");
     fflush(stdout);
 }
 
@@ -1632,19 +1718,42 @@ void destroy_client(Client* client) {
 int main(int argc, char* argv[]) {
     char username[64];
     
-    if (argc > 1) {
-        strncpy(username, argv[1], sizeof(username) - 1);
-    } else {
-        printf("Enter username: ");
-        if (!fgets(username, sizeof(username), stdin)) {
-            fprintf(stderr, "Error reading username");
-            return 1;
-        }
-        username[strcspn(username, "\n")] = 0;
+    // Always ask for username interactively (as per specification)
+    printf("\n");
+    printf(COLOR_BOLD COLOR_MAGENTA "╔════════════════════════════════════════════════════════════╗\n" COLOR_RESET);
+    printf(COLOR_BOLD COLOR_MAGENTA "║" COLOR_RESET COLOR_BOLD COLOR_CYAN "              📁 Welcome to Docs++ v2.0 📁               " COLOR_BOLD COLOR_MAGENTA "║\n" COLOR_RESET);
+    printf(COLOR_BOLD COLOR_MAGENTA "║" COLOR_RESET COLOR_CYAN "     Distributed Collaborative Document System              " COLOR_BOLD COLOR_MAGENTA "║\n" COLOR_RESET);
+    printf(COLOR_BOLD COLOR_MAGENTA "╚════════════════════════════════════════════════════════════╝\n" COLOR_RESET);
+    printf("\n");
+    
+    printf(COLOR_CYAN "Enter your username: " COLOR_RESET);
+    if (!fgets(username, sizeof(username), stdin)) {
+        fprintf(stderr, COLOR_RED "Error reading username\n" COLOR_RESET);
+        return 1;
+    }
+    username[strcspn(username, "\n")] = 0;
+    
+    if (strlen(username) == 0) {
+        fprintf(stderr, COLOR_RED "Username cannot be empty\n" COLOR_RESET);
+        return 1;
     }
     
     Client* client = create_client(username, NS_DEFAULT_HOST, NS_DEFAULT_PORT);
+    
+    // Register with nameserver
+    if (register_client(client) < 0) {
+        fprintf(stderr, COLOR_RED "✗ Failed to register with nameserver\n" COLOR_RESET);
+        fprintf(stderr, COLOR_DIM "Make sure nameserver is running on %s:%d\n" COLOR_RESET, 
+                NS_DEFAULT_HOST, NS_DEFAULT_PORT);
+        destroy_client(client);
+        return 1;
+    }
+    
     run_client(client);
+    
+    // Disconnect from nameserver
+    disconnect_client(client);
+    
     destroy_client(client);
     
     return 0;

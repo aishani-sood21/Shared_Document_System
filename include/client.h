@@ -60,5 +60,7 @@ void handle_viewrequests(Client* client);
 void handle_approverequest(Client* client, char* request_id);
 void handle_denyrequest(Client* client, char* request_id);
 void destroy_client(Client* client);
+int register_client(Client* client);
+int disconnect_client(Client* client);
 
 #endif // CLIENT_H

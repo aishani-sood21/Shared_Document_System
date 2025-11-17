@@ -1,6 +1,0 @@
-2025-11-15 02:55:14 | StorageServer | INFO | ====================================
-2025-11-15 02:55:14 | StorageServer | INFO | StorageServer starting...
-2025-11-15 02:55:14 | StorageServer | INFO | Listening on 0.0.0.0:9000
-2025-11-15 02:55:14 | StorageServer | INFO | ====================================
-2025-11-15 02:57:02 | StorageServer | INFO | REQUEST | CREATE_FILE | from 127.0.0.1:40616 | user=N/A | {"action":"CREATE_FILE","filename":"hello1.txt"}
-2025-11-15 02:57:02 | StorageServer | INFO | ✓ File created: hello1.txt

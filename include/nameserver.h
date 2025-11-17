@@ -54,6 +54,16 @@ typedef struct {
     int write_request;  // 1 if requesting write access
 } AccessRequest;
 
+// Client info structure
+typedef struct {
+    char* username;
+    char* ip_address;
+    int nm_port;       // port for NM connection
+    int ss_port;       // port for SS connection
+    time_t connected_at;
+    int is_active;
+} ClientInfo;
+
 // Name server structure
 typedef struct {
     int sockfd;
@@ -65,6 +75,7 @@ typedef struct {
     HashMap* users;         // username -> 1 (set)
     HashMap* folders;       // foldername -> FolderMetadata
     HashMap* access_requests; // request_id -> AccessRequest
+    HashMap* clients;       // username -> ClientInfo
     pthread_mutex_t lock;
     int next_storage_id;
     int replication_factor;   // number of replicas per file (default 2)
@@ -98,6 +109,9 @@ void handle_requestaccess(NameServer* ns, cJSON* request, cJSON* response);
 void handle_viewrequests(NameServer* ns, cJSON* request, cJSON* response);
 void handle_approverequest(NameServer* ns, cJSON* request, cJSON* response);
 void handle_denyrequest(NameServer* ns, cJSON* request, cJSON* response);
+void handle_register_client(NameServer* ns, cJSON* request, cJSON* response);
+void handle_disconnect_client(NameServer* ns, cJSON* request, cJSON* response);
+void handle_get_replicas(NameServer* ns, cJSON* request, cJSON* response);
 void handle_heartbeat(NameServer* ns, cJSON* request, cJSON* response);
 void* heartbeat_monitor(void* arg);
 void detect_storage_failures(NameServer* ns);
