@@ -144,18 +144,28 @@ make
 ```
 
 ### WRITE (Interactive)
+
+**Important: Indexing Convention**
+- **Sentences**: Use 0-based indexing (first sentence = 0, second = 1, etc.)
+- **Words**: Use 1-based indexing (first word = 1, second = 2, etc.)
+
 ```bash
-./bin/client alice WRITE file.txt 0
-# Then enter word updates:
-0 Hello
-1 world.
-2 This
-3 is
-4 e.g.
-5 a
-6 test.
-ETIRW
+./bin/client alice WRITE file.txt 0    # Edit sentence 0 (first sentence)
+# Then enter word updates with 1-based word indices:
+1 Hello      # Insert at position 1 (first word)
+2 world.     # Insert at position 2 (second word)
+3 This       # Insert at position 3 (third word)
+4 is
+5 e.g.
+6 a
+7 test.
+ETIRW        # End write session
 ```
+
+**Notes:**
+- Words are inserted at the specified position, shifting existing words to the right
+- Delimiters (. ! ?) in content create new sentences
+- Each word insertion is independent within the same WRITE session
 
 ### INFO / UNDO
 ```bash
@@ -324,6 +334,19 @@ For comprehensive manual testing guide, see inline examples above and test the c
 ```
 
 ## 🔑 Key Features
+
+### Indexing Convention
+**Important:** The system uses different indexing schemes for sentences and words:
+- **Sentences**: 0-based indexing (sentence 0 = first sentence, sentence 1 = second, etc.)
+- **Words**: 1-based indexing (word 1 = first word, word 2 = second, etc.)
+
+Example:
+```bash
+WRITE file.txt 0      # Edit first sentence (0-based)
+1 First               # Insert at word position 1 (1-based)
+2 Second              # Insert at word position 2
+ETIRW
+```
 
 ### Sentence-Level Locking
 - Multiple users edit different sentences concurrently

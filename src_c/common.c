@@ -126,6 +126,11 @@ StringArray* split_sentences(const char* text) {
             add_string(sentences, current);
             idx = 0;
             memset(current, 0, sizeof(current));
+            
+            // Skip leading whitespace after delimiter
+            while (text[i + 1] == ' ' || text[i + 1] == '\t') {
+                i++;
+            }
         }
     }
     
@@ -148,6 +153,42 @@ StringArray* split_sentences(const char* text) {
     return sentences;
 }
 
+// Split text into words (whitespace-separated)
+StringArray* split_words(const char* text) {
+    if (!text) return create_string_array(10);
+    
+    StringArray* words = create_string_array(10);
+    char current[MAX_LINE] = {0};
+    int idx = 0;
+    
+    for (int i = 0; text[i] != '\0'; i++) {
+        // Skip leading whitespace
+        if ((text[i] == ' ' || text[i] == '\t' || text[i] == '\n') && idx == 0) {
+            continue;
+        }
+        
+        // Word boundary - whitespace
+        if (text[i] == ' ' || text[i] == '\t' || text[i] == '\n') {
+            if (idx > 0) {
+                current[idx] = '\0';
+                add_string(words, current);
+                idx = 0;
+                memset(current, 0, sizeof(current));
+            }
+        } else {
+            current[idx++] = text[i];
+        }
+    }
+    
+    // Add final word if exists
+    if (idx > 0) {
+        current[idx] = '\0';
+        add_string(words, current);
+    }
+    
+    return words;
+}
+
 // Join sentences back into text
 char* join_sentences(StringArray* sentences) {
     if (!sentences || sentences->count == 0) {
@@ -157,6 +198,9 @@ char* join_sentences(StringArray* sentences) {
     int total_len = 0;
     for (int i = 0; i < sentences->count; i++) {
         total_len += strlen(sentences->items[i]);
+        if (i < sentences->count - 1) {
+            total_len++; // Space between sentences
+        }
     }
     
     char* result = (char*)malloc(total_len + 1);
@@ -164,6 +208,9 @@ char* join_sentences(StringArray* sentences) {
     
     for (int i = 0; i < sentences->count; i++) {
         strcat(result, sentences->items[i]);
+        if (i < sentences->count - 1) {
+            strcat(result, " "); // Add space between sentences
+        }
     }
     
     return result;

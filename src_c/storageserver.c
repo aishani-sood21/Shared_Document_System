@@ -229,7 +229,32 @@ void handle_lock_sentence(StorageServer* ss, cJSON* request, cJSON* response) {
     int sentence = sentence_json->valueint;
     const char* username = username_json->valuestring;
     
+    char filepath[512];
+    get_file_path(filename, filepath, sizeof(filepath));
+    
     pthread_mutex_lock(&ss->lock);
+    
+    // Validate sentence index
+    char* file_content = read_file_content(filepath);
+    if (file_content) {
+        StringArray* sentences = split_sentences(file_content);
+        int sentence_count = sentences->count;
+        free_string_array(sentences);
+        free(file_content);
+        
+        // Allow writing to sentence_count (appending), but not beyond
+        if (sentence > sentence_count) {
+            pthread_mutex_unlock(&ss->lock);
+            cJSON_AddStringToObject(response, "status", "error");
+            cJSON_AddStringToObject(response, "reason", "sentence index out of range");
+            cJSON_AddNumberToObject(response, "error_code", INVALID_REQUEST);
+            
+            char msg[256];
+            sprintf(msg, "✗ Lock denied: %s sent=%d out of range (max: %d)", filename, sentence, sentence_count);
+            log_event(ss->logger, msg);
+            return;
+        }
+    }
     
     // Get or create file locks
     HashMap* file_locks = (HashMap*)hashmap_get(ss->locks, filename);
@@ -281,8 +306,6 @@ void handle_lock_sentence(StorageServer* ss, cJSON* request, cJSON* response) {
     lock->username = strdup(username);
     
     // Save current content for undo
-    char filepath[512];
-    get_file_path(filename, filepath, sizeof(filepath));
     char* content = read_file_content(filepath);
     if (content) {
         UndoNode* node = (UndoNode*)malloc(sizeof(UndoNode));
@@ -303,6 +326,28 @@ void handle_lock_sentence(StorageServer* ss, cJSON* request, cJSON* response) {
         edit = (PendingEdit*)malloc(sizeof(PendingEdit));
         edit->words = create_string_array(10);
         edit->leading = 1;
+        
+        // Load existing sentence content into words array
+        char* existing_content = read_file_content(filepath);
+        if (existing_content) {
+            StringArray* sentences = split_sentences(existing_content);
+            
+            if (sentence < sentences->count) {
+                // Split the sentence into words
+                char* sent_text = sentences->items[sentence];
+                
+                char* word_copy = strdup(sent_text);
+                char* token = strtok(word_copy, " ");
+                while (token) {
+                    add_string(edit->words, token);
+                    token = strtok(NULL, " ");
+                }
+                free(word_copy);
+            }
+            free_string_array(sentences);
+            free(existing_content);
+        }
+        
         hashmap_put(file_pending, sent_key, edit);
     }
     
@@ -335,6 +380,18 @@ void handle_update_word(StorageServer* ss, cJSON* request, cJSON* response) {
     int word_index = word_index_json->valueint;
     const char* content = content_json->valuestring;
     
+    // Validate word index (1-based, must be >= 1)
+    // word_index 1 means first word, 2 means second word, etc.
+    if (word_index < 1) {
+        cJSON_AddStringToObject(response, "status", "error");
+        cJSON_AddStringToObject(response, "reason", "word index must be >= 1 (1-based indexing)");
+        cJSON_AddNumberToObject(response, "error_code", INVALID_REQUEST);
+        return;
+    }
+    
+    // Convert from 1-based to 0-based indexing for internal array
+    int array_index = word_index - 1;
+    
     pthread_mutex_lock(&ss->lock);
     
     HashMap* file_pending = (HashMap*)hashmap_get(ss->pending_edits, filename);
@@ -358,16 +415,58 @@ void handle_update_word(StorageServer* ss, cJSON* request, cJSON* response) {
         return;
     }
     
-    // Expand words array if needed
-    while (word_index >= edit->words->count) {
+    // Split the content into individual words
+    StringArray* new_words = split_words(content);
+    
+    // Calculate how many words need to be shifted
+    int old_count = edit->words->count;
+    int num_to_insert = new_words->count;
+    
+    // Determine the final size needed
+    // If inserting beyond current end, just expand to fit
+    // If inserting in middle, need room for existing + new
+    int min_required = array_index + num_to_insert;
+    int new_count;
+    
+    if (array_index <= old_count) {
+        // Inserting within or at end of existing words - need to shift
+        new_count = old_count + num_to_insert;
+    } else {
+        // Inserting beyond current end - just need to reach target + new words
+        new_count = min_required;
+    }
+    
+    // Expand array to accommodate new words
+    while (edit->words->count < new_count) {
         add_string(edit->words, "");
     }
     
-    // Update word
-    if (edit->words->items[word_index]) {
-        free(edit->words->items[word_index]);
+    // Shift existing words to the right to make space
+    // Only shift if we're inserting within the existing range
+    if (array_index < old_count) {
+        // Start from the end and move backwards to avoid overwriting
+        for (int i = old_count - 1; i >= array_index; i--) {
+            int new_pos = i + num_to_insert;
+            if (edit->words->items[new_pos]) {
+                free(edit->words->items[new_pos]);
+            }
+            edit->words->items[new_pos] = edit->words->items[i];
+            edit->words->items[i] = NULL;
+        }
     }
-    edit->words->items[word_index] = strdup(content);
+    
+    // Insert new words at the target positions
+    for (int i = 0; i < new_words->count; i++) {
+        int target_index = array_index + i;
+        if (target_index < edit->words->count) {
+            if (edit->words->items[target_index]) {
+                free(edit->words->items[target_index]);
+            }
+            edit->words->items[target_index] = strdup(new_words->items[i]);
+        }
+    }
+    
+    free_string_array(new_words);
     
     pthread_mutex_unlock(&ss->lock);
     
@@ -411,11 +510,16 @@ void handle_unlock_sentence(StorageServer* ss, cJSON* request, cJSON* response) 
         
         PendingEdit* edit = (PendingEdit*)hashmap_get(file_pending, sent_key);
         if (edit && edit->words->count > 0) {
-            // Apply pending edits - join words
+            // Apply pending edits - join words (skip empty strings)
             char new_sentence[4096] = {0};
+            int added_any = 0;
             for (int i = 0; i < edit->words->count; i++) {
-                if (i > 0) strcat(new_sentence, " ");
-                strcat(new_sentence, edit->words->items[i]);
+                // Skip empty strings to avoid extra spaces
+                if (edit->words->items[i] && strlen(edit->words->items[i]) > 0) {
+                    if (added_any) strcat(new_sentence, " ");
+                    strcat(new_sentence, edit->words->items[i]);
+                    added_any = 1;
+                }
             }
             
             // Replace or append sentence

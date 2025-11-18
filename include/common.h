@@ -31,6 +31,7 @@ typedef struct {
 int send_json(int sockfd, cJSON* json);
 cJSON* recv_json(int sockfd);
 StringArray* split_sentences(const char* text);
+StringArray* split_words(const char* text);
 char* join_sentences(StringArray* sentences);
 void free_string_array(StringArray* arr);
 StringArray* create_string_array(int capacity);
