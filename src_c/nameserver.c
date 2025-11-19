@@ -796,8 +796,14 @@ void handle_view(NameServer* ns, cJSON* request, cJSON* response) {
     const char* username = username_json->valuestring;
     const char* flags = flags_json ? flags_json->valuestring : "";
     
-    int show_all = strstr(flags, "-a") != NULL;
-    int show_details = strstr(flags, "-l") != NULL;
+    int show_all = strstr(flags, "-a") != NULL || strstr(flags, "a") != NULL;
+    int show_details = strstr(flags, "-l") != NULL || strstr(flags, "l") != NULL;
+    
+    // Debug log
+    char log_msg[256];
+    snprintf(log_msg, sizeof(log_msg), "VIEW flags='%s' show_all=%d show_details=%d", 
+             flags, show_all, show_details);
+    log_event(ns->logger, log_msg);
     
     cJSON* files_array = cJSON_CreateArray();
     
@@ -812,6 +818,8 @@ void handle_view(NameServer* ns, cJSON* request, cJSON* response) {
         
         // Check if user has access or show_all flag
         int* perms = (int*)hashmap_get(meta->access, username);
+        
+        // If not showing all files, skip files without read permission
         if (!show_all && (!perms || !perms[0])) {
             free(file_keys[i]);
             continue;
@@ -820,6 +828,7 @@ void handle_view(NameServer* ns, cJSON* request, cJSON* response) {
         cJSON* file_obj = cJSON_CreateObject();
         cJSON_AddStringToObject(file_obj, "filename", meta->filename);
         
+        // Show details if -l flag is present (works with or without -a)
         if (show_details) {
             cJSON_AddStringToObject(file_obj, "owner", meta->owner);
             cJSON_AddNumberToObject(file_obj, "word_count", meta->word_count);
@@ -927,8 +936,9 @@ void handle_addaccess(NameServer* ns, cJSON* request, cJSON* response) {
     
     if (strcmp(mode, "R") == 0) {
         perms[0] = 1;  // read
+        perms[1] = 0;  // no write
     } else if (strcmp(mode, "W") == 0) {
-        perms[0] = 1;  // read
+        perms[0] = 1;  // read (write implies read)
         perms[1] = 1;  // write
     } else {
         pthread_mutex_unlock(&ns->lock);
@@ -936,6 +946,15 @@ void handle_addaccess(NameServer* ns, cJSON* request, cJSON* response) {
         cJSON_AddStringToObject(response, "reason", "invalid mode");
         cJSON_AddNumberToObject(response, "error_code", INVALID_PARAMETER);
         return;
+    }
+    
+    // Verify permissions were set
+    int* verify = (int*)hashmap_get(meta->access, target);
+    if (verify) {
+        char log_msg[512];
+        snprintf(log_msg, sizeof(log_msg), "Access granted: %s -> %s (mode=%s, read=%d, write=%d)", 
+                 filename, target, mode, verify[0], verify[1]);
+        log_event(ns->logger, log_msg);
     }
     
     pthread_mutex_unlock(&ns->lock);
@@ -1027,6 +1046,18 @@ void handle_check_write_access(NameServer* ns, cJSON* request, cJSON* response) 
     }
     
     int* perms = (int*)hashmap_get(meta->access, username);
+    
+    // Log the permission check for debugging
+    char log_msg[512];
+    if (perms) {
+        snprintf(log_msg, sizeof(log_msg), "CHECK_WRITE_ACCESS: %s for %s - perms found: read=%d, write=%d", 
+                 filename, username, perms[0], perms[1]);
+    } else {
+        snprintf(log_msg, sizeof(log_msg), "CHECK_WRITE_ACCESS: %s for %s - NO permissions found", 
+                 filename, username);
+    }
+    log_event(ns->logger, log_msg);
+    
     if (!perms || !perms[0]) {
         pthread_mutex_unlock(&ns->lock);
         cJSON_AddStringToObject(response, "status", "error");
@@ -1123,6 +1154,7 @@ void handle_info(NameServer* ns, cJSON* request, cJSON* response) {
     cJSON_AddStringToObject(info_obj, "owner", meta->owner);
     cJSON_AddNumberToObject(info_obj, "word_count", meta->word_count);
     cJSON_AddNumberToObject(info_obj, "char_count", meta->char_count);
+    cJSON_AddNumberToObject(info_obj, "size", meta->char_count); // Size in bytes (same as char_count)
     
     char time_buf[64];
     struct tm* tm_info = localtime(&meta->last_access);

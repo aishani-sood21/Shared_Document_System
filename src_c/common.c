@@ -57,7 +57,7 @@ cJSON* recv_json(int sockfd) {
     
     // Set socket timeout to avoid indefinite blocking
     struct timeval tv;
-    tv.tv_sec = 10;  // 10 second timeout for large responses
+    tv.tv_sec = 60;  // 60 second timeout - enough for presentations/demos
     tv.tv_usec = 0;
     setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
     

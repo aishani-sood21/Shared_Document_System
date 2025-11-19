@@ -164,25 +164,25 @@ void handle_view(Client* client, char* args) {
                 cJSON* file = cJSON_GetArrayItem(files, i);
                 cJSON* filename = cJSON_GetObjectItem(file, "filename");
                 
-                // Show details if present
+                // Check if details are present (owner, word_count, etc.)
                 cJSON* owner = cJSON_GetObjectItem(file, "owner");
-                if (owner) {
+                cJSON* wc = cJSON_GetObjectItem(file, "word_count");
+                cJSON* cc = cJSON_GetObjectItem(file, "char_count");
+                cJSON* la = cJSON_GetObjectItem(file, "last_access");
+                
+                // Show details if any detail field is present
+                if (owner || wc || cc || la) {
                     // Detailed view with -l flag
-                    cJSON* wc = cJSON_GetObjectItem(file, "word_count");
-                    cJSON* cc = cJSON_GetObjectItem(file, "char_count");
-                    cJSON* la = cJSON_GetObjectItem(file, "last_access");
-                    cJSON* lm = cJSON_GetObjectItem(file, "last_modified");
-                    
                     // Format: -rw- owner filename size words date
                     printf(COLOR_MAGENTA "-rw-" COLOR_RESET "  " COLOR_CYAN "%-12s" COLOR_RESET " " COLOR_BOLD "%-20s" COLOR_RESET " %4d bytes  %4d words  " COLOR_DIM "%s\n" COLOR_RESET, 
-                           owner->valuestring,
-                           filename->valuestring,
+                           owner ? owner->valuestring : "unknown",
+                           filename ? filename->valuestring : "unknown",
                            cc ? cc->valueint : 0,
                            wc ? wc->valueint : 0,
                            la ? la->valuestring : "unknown");
                 } else {
                     // Simple view without -l flag
-                    printf(COLOR_BOLD COLOR_CYAN "  • %s\n" COLOR_RESET, filename->valuestring);
+                    printf(COLOR_BOLD COLOR_CYAN "  • %s\n" COLOR_RESET, filename ? filename->valuestring : "unknown");
                 }
             }
             printf("");
@@ -425,9 +425,18 @@ void handle_write(Client* client, char* args) {
     
     // Read updates
     char line[1024];
+    int input_failed = 0;
     while (1) {
         if (!fgets(line, sizeof(line), stdin)) {
-            PRINT_ERROR("failed to read input");
+            // Check if it's EOF (not an error, just end of input)
+            if (feof(stdin)) {
+                printf("\n");
+                PRINT_INFO("Input ended. Auto-completing WRITE with ETIRW...");
+                input_failed = 0;  // Not a failure, just EOF
+            } else {
+                PRINT_ERROR("failed to read input");
+                input_failed = 1;
+            }
             break;
         }
         
@@ -575,6 +584,7 @@ void handle_info(Client* client, char* filename) {
         
         cJSON* fn = cJSON_GetObjectItem(info, "filename");
         cJSON* owner = cJSON_GetObjectItem(info, "owner");
+        cJSON* size = cJSON_GetObjectItem(info, "size");
         cJSON* wc = cJSON_GetObjectItem(info, "word_count");
         cJSON* cc = cJSON_GetObjectItem(info, "char_count");
         cJSON* la = cJSON_GetObjectItem(info, "last_access");
@@ -582,25 +592,33 @@ void handle_info(Client* client, char* filename) {
         cJSON* access_list = cJSON_GetObjectItem(info, "access_list");
         cJSON* storage_id = cJSON_GetObjectItem(info, "storage_id");
         
-        printf("File: %s\n", fn->valuestring);
-        printf("Owner: %s\n", owner->valuestring);
-        printf("Word Count: %d\n", wc->valueint);
-        printf("Character Count: %d\n", cc->valueint);
-        printf("Last Access: %s\n", la->valuestring);
-        printf("Last Modified: %s\n", lm->valuestring);
+        printf("\n" COLOR_BOLD COLOR_CYAN "📄 File Information\n" COLOR_RESET);
+        printf(COLOR_DIM "────────────────────────────────────────────────────────────\n" COLOR_RESET);
+        printf(COLOR_BOLD "File:            " COLOR_RESET "%s\n", fn->valuestring);
+        printf(COLOR_BOLD "Owner:           " COLOR_RESET "%s\n", owner->valuestring);
+        printf(COLOR_BOLD "Size:            " COLOR_RESET "%d bytes\n", size ? size->valueint : (cc ? cc->valueint : 0));
+        printf(COLOR_BOLD "Word Count:      " COLOR_RESET "%d words\n", wc->valueint);
+        printf(COLOR_BOLD "Character Count: " COLOR_RESET "%d characters\n", cc->valueint);
+        printf(COLOR_BOLD "Last Access:     " COLOR_RESET "%s\n", la->valuestring);
+        printf(COLOR_BOLD "Last Modified:   " COLOR_RESET "%s\n", lm->valuestring);
+        printf(COLOR_BOLD "Storage ID:      " COLOR_RESET "%s\n", storage_id->valuestring);
         
-        printf("Access List: ");
+        printf(COLOR_BOLD "Access List:     " COLOR_RESET);
         if (cJSON_IsArray(access_list)) {
             int size = cJSON_GetArraySize(access_list);
-            for (int i = 0; i < size; i++) {
-                cJSON* item = cJSON_GetArrayItem(access_list, i);
-                printf("%s", item->valuestring);
-                if (i < size - 1) printf(", ");
+            if (size == 0) {
+                printf("(none)\n");
+            } else {
+                printf("\n");
+                for (int i = 0; i < size; i++) {
+                    cJSON* item = cJSON_GetArrayItem(access_list, i);
+                    printf("                 • %s\n", item->valuestring);
+                }
             }
+        } else {
+            printf("(none)\n");
         }
-        printf("");
-        
-        printf("Storage ID: %s\n", storage_id->valuestring);
+        printf(COLOR_DIM "────────────────────────────────────────────────────────────\n" COLOR_RESET);
     } else {
         cJSON* reason = cJSON_GetObjectItem(response, "reason");
         PRINT_ERROR("%s\n", reason ? reason->valuestring : "unknown");
@@ -712,7 +730,7 @@ void handle_stream(Client* client, char* filename) {
         cJSON* done = cJSON_GetObjectItem(word_resp, "done");
         if (done && cJSON_IsTrue(done)) {
             cJSON_Delete(word_resp);
-            printf("\nstream ended");
+            printf("\nstream ended\n");
             break;
         }
         
@@ -891,18 +909,30 @@ void handle_exec(Client* client, char* filename) {
         cJSON* stderr_json = cJSON_GetObjectItem(response, "stderr");
         cJSON* returncode = cJSON_GetObjectItem(response, "returncode");
         
-        printf("=== STDOUT ===");
-        printf("%s", stdout_json->valuestring);
+        // Print output with better formatting
+        printf("\n" COLOR_BOLD COLOR_CYAN "╔════════════════════════════════════════════════════════════╗\n");
+        printf("║                  📋 EXEC Output                        ║\n");
+        printf("╚════════════════════════════════════════════════════════════╝" COLOR_RESET "\n\n");
         
-        if (stderr_json && strlen(stderr_json->valuestring) > 0) {
-            printf("\n=== STDERR ===");
-            printf("%s", stderr_json->valuestring);
+        if (stdout_json && strlen(stdout_json->valuestring) > 0) {
+            printf("%s", stdout_json->valuestring);
+            if (stdout_json->valuestring[strlen(stdout_json->valuestring) - 1] != '\n') {
+                printf("\n");
+            }
         }
         
-        printf("\n=== Exit Code: %d ===\n", returncode->valueint);
+        if (stderr_json && strlen(stderr_json->valuestring) > 0) {
+            printf("\n" COLOR_RED "╔═══ STDERR ═══╗" COLOR_RESET "\n");
+            printf("%s", stderr_json->valuestring);
+            if (stderr_json->valuestring[strlen(stderr_json->valuestring) - 1] != '\n') {
+                printf("\n");
+            }
+        }
+        
+        printf("\n" COLOR_DIM "Exit Code: %d" COLOR_RESET "\n", returncode->valueint);
     } else {
         cJSON* reason = cJSON_GetObjectItem(response, "reason");
-        PRINT_ERROR("%s\n", reason ? reason->valuestring : "unknown");
+        PRINT_ERROR("%s", reason ? reason->valuestring : "unknown");
     }
     
     cJSON_Delete(response);
@@ -1006,7 +1036,7 @@ void handle_viewfolder(Client* client, char* foldername) {
     
     int sock = connect_to_nameserver(client);
     if (sock < 0) {
-        PRINT_ERROR("could not connect to nameserver");
+        PRINT_ERROR("could not connect to nameserver\n");
         return;
     }
     
@@ -1029,14 +1059,14 @@ void handle_viewfolder(Client* client, char* foldername) {
     cJSON* status = cJSON_GetObjectItem(response, "status");
     if (status && strcmp(status->valuestring, "ok") == 0) {
         printf("Contents of folder: %s\n", foldername);
-        printf("======================================");
-        
+        printf("======================================\n");
+
         // Display subfolders
         cJSON* subfolders = cJSON_GetObjectItem(response, "subfolders");
         if (subfolders && cJSON_IsArray(subfolders)) {
             int subfolder_count = cJSON_GetArraySize(subfolders);
             if (subfolder_count > 0) {
-                printf("Subfolders:");
+                printf("Subfolders:\n");
                 for (int i = 0; i < subfolder_count; i++) {
                     cJSON* subfolder = cJSON_GetArrayItem(subfolders, i);
                     cJSON* name = cJSON_GetObjectItem(subfolder, "foldername");
@@ -1044,7 +1074,7 @@ void handle_viewfolder(Client* client, char* foldername) {
                     printf("  [DIR]  %-30s  (owner: %s)\n", 
                            name->valuestring, owner->valuestring);
                 }
-                printf("");
+                printf("\n");
             }
         }
         
@@ -1053,7 +1083,7 @@ void handle_viewfolder(Client* client, char* foldername) {
         if (files && cJSON_IsArray(files)) {
             int file_count = cJSON_GetArraySize(files);
             if (file_count > 0) {
-                printf("Files:");
+                printf("Files:\n");
                 for (int i = 0; i < file_count; i++) {
                     cJSON* file = cJSON_GetArrayItem(files, i);
                     cJSON* name = cJSON_GetObjectItem(file, "filename");
@@ -1067,7 +1097,7 @@ void handle_viewfolder(Client* client, char* foldername) {
                            owner->valuestring);
                 }
             } else {
-                printf("No files in this folder");
+                printf("No files in this folder\n");
             }
         }
     } else {
@@ -1432,7 +1462,7 @@ void handle_viewrequests(Client* client) {
         if (requests && cJSON_IsArray(requests)) {
             int count = cJSON_GetArraySize(requests);
             if (count == 0) {
-                printf("No pending access requests for your files");
+                printf("No pending access requests for your files\n");
             } else {
                 printf("Pending Access Requests:");
                 printf("===================================================================");
@@ -1463,7 +1493,7 @@ void handle_viewrequests(Client* client) {
                     }
                     printf("\n  Time: %s\n\n", time_str);
                 }
-                printf("Use APPROVEREQUEST <request_id> or DENYREQUEST <request_id>");
+                printf("Use APPROVEREQUEST <request_id> or DENYREQUEST <request_id>\n");
             }
         }
     } else {
@@ -1621,7 +1651,7 @@ void run_client(Client* client) {
             
             printf("\n" COLOR_BOLD COLOR_MAGENTA "📋 View & List:\n" COLOR_RESET);
             printf("  " COLOR_CYAN "VIEW" COLOR_RESET " [-a] [-l] [-al]       - View files\n");
-            printf("  " COLOR_CYAN "LIST" COLOR_RESET "                       - List accessible files\n");
+            printf("  " COLOR_CYAN "LIST" COLOR_RESET "                       - List all the users\n");
             
             printf("\n" COLOR_BOLD COLOR_MAGENTA "🔐 Access Control:\n" COLOR_RESET);
             printf("  " COLOR_CYAN "ADDACCESS" COLOR_RESET " -R/-W <file> <user>     - Grant access\n");

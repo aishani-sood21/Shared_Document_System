@@ -1,48 +1,67 @@
 # Docs++ - Distributed Collaborative Document System
 
-A distributed file system implemented in C with multi-client support, real-time collaboration, sentence-level locking, and fault tolerance.
+A distributed file system implemented in C with multi-client support, real-time collaboration, sentence-level locking, and comprehensive access control.
 
 ## 🎯 Overview
 
-Docs++ is a network file system (NFS) inspired distributed document editing platform built from scratch in C. It features a Name Server for coordination, multiple Storage Servers for data redundancy, and a CLI client for user interaction. The system supports collaborative editing with fine-grained locking, version control through checkpoints, hierarchical folder organization, and automatic failover for high availability.
+Docs++ is a network file system (NFS) inspired distributed document editing platform built from scratch in C. It features a Name Server for coordination, multiple Storage Servers for data redundancy, and a CLI client for user interaction. The system supports collaborative editing with fine-grained locking, hierarchical folder organization, checkpoint-based version control, and access request workflows.
 
 **Course:** Operating Systems & Networks (OSN)  
+**Team:** The Context Switchers  
 **Language:** C  
 **Architecture:** Client-Server with Replication  
-**Key Features:** Multi-threading, Socket Programming, Distributed Systems
+**Key Technologies:** Multi-threading, Socket Programming, Distributed Systems
 
 ---
 
 ## ✨ Features Implemented
 
-### Core Functionality (11 Commands)
+### Core Functionality (150 marks)
 - ✅ **CREATE** - Create new files with ownership
 - ✅ **READ** - Read file contents with permission checks
-- ✅ **WRITE** - Sentence-level locked collaborative editing
+- ✅ **WRITE** - Sentence-level locked collaborative editing with word-level insertion
+  - 0-based sentence indexing
+  - 1-based word indexing within sentences
+  - Delimiter handling (. ! ?) creates new sentences
+  - Multiple insertions per WRITE session
 - ✅ **DELETE** - Remove files (owner only)
-- ✅ **LIST** - View accessible files
-- ✅ **VIEW** - Metadata viewer (-a all, -l long, -al combined)
-- ✅ **INFO** - Detailed file information
-- ✅ **STREAM** - Real-time word-by-word streaming
-- ✅ **UNDO** - Revert last write operation
-- ✅ **ADDACCESS** - Grant read/write permissions (-R/-W)
-- ✅ **REMACCESS** - Revoke user access
-- ✅ **EXEC** - Execute file contents on Name Server
+- ✅ **VIEW** - List files with flexible viewing options
+  - `VIEW` - User's accessible files
+  - `VIEW -a` - All files in system
+  - `VIEW -l` - Detailed view with metadata
+  - `VIEW -al` - All files with full details
+- ✅ **INFO** - Detailed file information (size, owner, word/char count, timestamps, access list)
+- ✅ **LIST** - View all registered users
+- ✅ **STREAM** - Real-time word-by-word content streaming (0.1s delay)
+- ✅ **UNDO** - Revert last write operation (file-level, not user-specific)
+- ✅ **ADDACCESS** - Grant read/write permissions
+  - `-R` flag for read-only access
+  - `-W` flag for read+write access
+- ✅ **REMACCESS** - Revoke all access from user
+- ✅ **EXEC** - Execute file contents as shell commands on Name Server
 
-### Bonus Features (45 Points)
+### System Requirements (40 marks)
+- ✅ **Data Persistence** - Metadata and user data stored in JSON files
+- ✅ **Access Control** - Owner-based permissions, read/write separation
+- ✅ **Logging** - Comprehensive request/response logging with timestamps
+- ✅ **Error Handling** - Universal error codes, clear error messages
+- ✅ **Efficient Search** - Hashmap-based O(1) file/user lookups
+
+### Bonus Features (50 marks)
 - ✅ **Hierarchical Folders** (10pts) - CREATEFOLDER, MOVE, VIEWFOLDER
 - ✅ **Checkpoints** (15pts) - CHECKPOINT, VIEWCHECKPOINT, REVERT, LISTCHECKPOINTS
 - ✅ **Access Requests** (5pts) - REQUESTACCESS, VIEWREQUESTS, APPROVEREQUEST, DENYREQUEST
-- ✅ **Fault Tolerance** (15pts) - Replication, failure detection, automatic recovery
+- ✅ **Fault Tolerance** (15pts) - Asynchronous replication, failure detection, automatic recovery
+- ✅ **Enhanced Features** (5pts) - Beautiful CLI with colors, formatted output, user-friendly interface
 
 ### Advanced Capabilities
-- 🔒 **Sentence-Level Locking** - Fine-grained concurrent access
-- 🔄 **Asynchronous Replication** - Data redundancy across storage servers
+- 🔒 **Sentence-Level Locking** - Concurrent writes to different sentences
+- 🔄 **Asynchronous Replication** - Non-blocking data redundancy
 - 💾 **Automatic Failover** - Replica promotion on primary failure
-- 📊 **Heartbeat Monitoring** - Health tracking and failure detection
-- 🗂️ **Folder Hierarchy** - Organize files in nested directories
-- 📌 **Version Control** - Checkpoint system for version management
-- 🔐 **Request-Based Access** - Owner approval workflow for file access
+- 📊 **Heartbeat Monitoring** - 30-second health checks, failure detection
+- 🗂️ **Folder Hierarchy** - Nested directory structure with path resolution
+- 📌 **Version Control** - Tag-based checkpoints for rollback
+- 🔐 **Request Workflow** - Owner approval/denial for access requests
 
 ---
 
@@ -50,8 +69,8 @@ Docs++ is a network file system (NFS) inspired distributed document editing plat
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        Clients (CLI)                         │
-│                  alice, bob, carol, charlie                  │
+│                        Clients (CLI)                        │
+│                  alice, bob, carol, charlie                 │
 └────────────┬──────────────┬──────────────┬──────────────────┘
              │              │              │
              ▼              ▼              ▼
