@@ -514,6 +514,11 @@ char* join_sentences(char** sentences, int num_sentences);
 - Checkpoint storage on primary server only
 - Replica sync is async (brief inconsistency window possible)
 
+
+
+
+llm link-  https://gemini.google.com/share/a097ba6d50d9
+
 ## 👥 Authors
 
 **The Context Switchers Team**  
