@@ -1747,6 +1747,18 @@ void destroy_client(Client* client) {
 // Main function
 int main(int argc, char* argv[]) {
     char username[64];
+    char* ns_host = NS_DEFAULT_HOST;
+    int ns_port = NS_DEFAULT_PORT;
+    
+    // Optional: Accept nameserver host and port as command-line arguments
+    // Usage: ./bin/client [nameserver_host] [nameserver_port]
+    // If not provided, defaults to 127.0.0.1:8000 (backwards compatible)
+    if (argc > 1) {
+        ns_host = argv[1];
+    }
+    if (argc > 2) {
+        ns_port = atoi(argv[2]);
+    }
     
     // Always ask for username interactively (as per specification)
     printf("\n");
@@ -1755,6 +1767,12 @@ int main(int argc, char* argv[]) {
     printf(COLOR_BOLD COLOR_MAGENTA "║" COLOR_RESET COLOR_CYAN "     Distributed Collaborative Document System              " COLOR_BOLD COLOR_MAGENTA "║\n" COLOR_RESET);
     printf(COLOR_BOLD COLOR_MAGENTA "╚════════════════════════════════════════════════════════════╝\n" COLOR_RESET);
     printf("\n");
+    
+    // Show connection info if non-default nameserver
+    if (argc > 1) {
+        printf(COLOR_DIM "Connecting to NameServer at %s:%d\n" COLOR_RESET, ns_host, ns_port);
+        printf("\n");
+    }
     
     printf(COLOR_CYAN "Enter your username: " COLOR_RESET);
     if (!fgets(username, sizeof(username), stdin)) {
@@ -1768,13 +1786,13 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     
-    Client* client = create_client(username, NS_DEFAULT_HOST, NS_DEFAULT_PORT);
+    Client* client = create_client(username, ns_host, ns_port);
     
     // Register with nameserver
     if (register_client(client) < 0) {
         fprintf(stderr, COLOR_RED "✗ Failed to register with nameserver\n" COLOR_RESET);
         fprintf(stderr, COLOR_DIM "Make sure nameserver is running on %s:%d\n" COLOR_RESET, 
-                NS_DEFAULT_HOST, NS_DEFAULT_PORT);
+                client->ns_host, client->ns_port);
         destroy_client(client);
         return 1;
     }
